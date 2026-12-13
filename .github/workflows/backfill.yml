@@ -36,7 +36,9 @@ concurrency:
 
 jobs:
   backfill:
-    runs-on: ubuntu-latest
+    # data.gov.in refuses non-Indian IPs: set repo variable MANDI_RUNNER (e.g. "self-hosted")
+    # to run on a runner in India. See docs/capture_from_india.md.
+    runs-on: ${{ vars.MANDI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 350
     env:
       DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}

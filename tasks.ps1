@@ -25,6 +25,7 @@ $targets = [ordered]@{
         if (Test-Path "data\raw\.git") { Run "git -C data/raw pull --ff-only origin raw-snapshots" }
         else { $o = git remote get-url origin; Run "git clone --depth 1 --branch raw-snapshots $o data/raw" }
     }
+    "capture"   = { Run "python scripts/capture_push.py" }
     "ingest"    = {
         $d = if ($Date) { $Date } else { python -c "from ingestion.snapshot import today_ist; print(today_ist())" }
         Run "python -m ingestion.snapshot --date $d"

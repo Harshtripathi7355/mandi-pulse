@@ -36,7 +36,12 @@ concurrency:
 
 jobs:
   snapshot:
-    runs-on: ubuntu-latest
+    # data.gov.in refuses non-Indian IPs: set repo variable MANDI_RUNNER (e.g. "self-hosted")
+    # to run on a runner in India. See docs/capture_from_india.md.
+    # Scheduled runs on GitHub-hosted (US) runners always fail, so skip them until an
+    # Indian runner is configured; manual and push-triggered runs still go ahead.
+    if: github.event_name != 'schedule' || vars.MANDI_RUNNER != ''
+    runs-on: ${{ vars.MANDI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 60
     env:
       DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}

@@ -17,9 +17,12 @@ filled in only from real captured data, so they are empty until history accumula
 
 ## Architecture
 
+data.gov.in refuses connections from outside India (GitHub-hosted runners included), so the
+collector runs on a machine in India; see [docs/capture_from_india.md](docs/capture_from_india.md).
+
 ```mermaid
 flowchart LR
-    A[data.gov.in OGD API<br/>Current Daily Price] -->|cron 2x/day| B[Snapshot collector<br/>GitHub Actions]
+    A[data.gov.in OGD API<br/>Current Daily Price] -->|cron 2x/day| B[Snapshot collector<br/>machine in India:<br/>scheduled task or self-hosted runner]
     B -->|json.gz + manifest per ingest_date| C[(raw-snapshots branch<br/>raw zone)]
     C --> D[load_raw<br/>DuckDB raw schema]
     D --> ER[Entity resolution<br/>blocking + rapidfuzz + review]
@@ -84,6 +87,7 @@ cp .env.example .env                 # add DATA_GOV_IN_API_KEY
 python -m venv .venv && source .venv/bin/activate
 make install                         # Windows: .\tasks.ps1 install
 
+make capture                         # from India only: capture today, push to raw-snapshots
 make sync-raw                        # pull the daily captures (branch raw-snapshots)
 make build                           # load → entity resolution → dbt build → export
 make app                             # Streamlit on http://localhost:8501

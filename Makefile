@@ -4,7 +4,7 @@ DATE    ?= $(shell $(PY) -c "from ingestion.snapshot import today_ist; print(tod
 DBT_DIR := dbt/mandi
 export MANDI_DUCKDB_PATH ?= $(CURDIR)/data/warehouse/mandi.duckdb
 
-.PHONY: help install sync-raw ingest load er geocode reference dbt export build backfill test \
+.PHONY: help install sync-raw capture ingest load er geocode reference dbt export build backfill test \
         lint e2e fixtures app docs up down clean
 
 help:            ## list targets
@@ -17,6 +17,9 @@ install:         ## install everything into the active venv
 sync-raw:        ## pull the GitHub Actions captures (branch raw-snapshots) into data/raw
 	@if [ -d data/raw/.git ]; then git -C data/raw pull --ff-only origin raw-snapshots; \
 	else git clone --depth 1 --branch raw-snapshots $$(git remote get-url origin) data/raw; fi
+
+capture:         ## capture today from India and push it to the raw-snapshots branch
+	$(PY) scripts/capture_push.py
 
 ingest:          ## capture the API now for DATE (default: today IST) and load it
 	$(PY) -m ingestion.snapshot --date $(DATE)
