@@ -1,0 +1,73 @@
+name: backfill
+
+# Manually triggered historical backfill into the raw-snapshots branch
+# (source folder `backfill_variety/`). Run api-recon first to learn the field names.
+on:
+  workflow_dispatch:
+    inputs:
+      resource_id:
+        description: "data.gov.in resource id of the historical dataset"
+        required: true
+      commodity_field:
+        description: "filter field for commodity (from api-recon)"
+        required: true
+      date_field:
+        description: "filter field for arrival date (from api-recon)"
+        required: true
+      date_format:
+        description: "date format the filter expects"
+        default: "%d/%m/%Y"
+      start:
+        description: "first date (YYYY-MM-DD)"
+        required: true
+      end:
+        description: "last date (YYYY-MM-DD)"
+        required: true
+      commodities:
+        description: "space-separated commodity names (Agmarknet spelling)"
+        default: "Wheat Onion Tomato Potato Soyabean Mustard Cotton Paddy(Dhan)(Common)"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-snapshot   # shares the raw-snapshots branch with the daily capture
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Check out raw-snapshots
+        env:
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: git clone --depth 1 --branch raw-snapshots "$REPO_URL" data/raw
+      - name: Backfill
+        run: |
+          read -r -a COMMODITIES <<< "${{ inputs.commodities }}"
+          python -m ingestion.backfill_historical run \
+            --resource-id "${{ inputs.resource_id }}" \
+            --commodity-field "${{ inputs.commodity_field }}" \
+            --date-field "${{ inputs.date_field }}" \
+            --date-format "${{ inputs.date_format }}" \
+            --start "${{ inputs.start }}" --end "${{ inputs.end }}" \
+            --raw-dir data/raw --commodities "${COMMODITIES[@]}" | tee backfill.log
+      - name: Commit
+        if: always()
+        run: |
+          cd data/raw
+          git config user.name "mandi-pulse-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "backfill ${{ inputs.start }}..${{ inputs.end }}: $(tail -1 ../../backfill.log)"
+          for i in 1 2 3 4; do git push origin raw-snapshots && break; sleep $((i*10)); git pull --rebase origin raw-snapshots || true; done

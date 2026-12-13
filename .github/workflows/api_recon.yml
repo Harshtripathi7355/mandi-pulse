@@ -1,0 +1,48 @@
+name: api-recon
+
+# Phase 0 recon from GitHub's network: is the API reachable, what does the envelope look like,
+# which fields does a resource have? Results are written as annotations + the job summary.
+on:
+  workflow_dispatch:
+    inputs:
+      resource_id:
+        description: "data.gov.in resource id"
+        required: true
+        default: "9ef84268-d588-465a-a308-a864a43d0070"
+  push:
+    branches: [main]
+    paths: [".github/workflows/api_recon.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+      RESOURCE_ID: ${{ inputs.resource_id || '9ef84268-d588-465a-a308-a864a43d0070' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Check secret
+        run: |
+          if [ -z "$DATA_GOV_IN_API_KEY" ]; then
+            echo "::error::Repository secret DATA_GOV_IN_API_KEY is not set."; exit 1
+          fi
+      - name: Recon
+        run: |
+          python -m ingestion.backfill_historical recon --resource-id "$RESOURCE_ID" > recon.json
+          python - <<'PY'
+          import json
+          r = json.load(open("recon.json"))
+          print(f"::notice title=recon {r.get('title')}::total={r.get('total')} updated={r.get('updated')} fields={r.get('fields')}")
+          for i, rec in enumerate(r.get("sample", [])):
+              print(f"::notice title=sample record {i}::{json.dumps(rec, ensure_ascii=False)[:900]}")
+          PY
+          { echo '```json'; cat recon.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
