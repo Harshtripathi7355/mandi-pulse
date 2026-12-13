@@ -17,7 +17,8 @@ vars:
   # "Better price nearby" search radius in km.
   nearby_radius_km: 50
   # ASSUMPTION (see docs/assumptions.md): road freight cost, Rs per quintal per km.
-  transport_cost_per_qtl_km: 0.25
+  # 0.7 = Rs 7 per tonne-km, the DPIIT/NCAER (2025) truck cost for trips up to 50 km.
+  transport_cost_per_qtl_km: 0.7
   # Anomaly rule: modal price this many times above/below the trailing 30-day median.
   anomaly_ratio: 5
   # Price dispersion: minimum markets for a coefficient of variation to be reported.
