@@ -1,0 +1,33 @@
+name: net-probe
+
+# Diagnostic: can GitHub-hosted runners reach the data.gov.in / Agmarknet hosts?
+# Results are posted as annotations (readable without logging in). No secrets are used.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/net_probe.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe hosts
+        run: |
+          echo "::notice title=runner egress::$(curl -s -m 10 https://ipinfo.io/json | tr -d '\n' | tr -s ' ')"
+          for url in \
+            https://api.data.gov.in/ \
+            http://api.data.gov.in/ \
+            https://www.data.gov.in/ \
+            https://data.gov.in/ \
+            https://agmarknet.gov.in/ \
+            https://enam.gov.in/ ; do
+            host=$(echo "$url" | cut -d/ -f3)
+            ip=$(getent hosts "$host" | awk '{print $1}' | head -1)
+            out=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{time_total}s' "$url" 2>&1; echo " exit=$?")
+            echo "::notice title=$url::ip=$ip result=$out"
+          done
