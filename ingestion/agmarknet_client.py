@@ -30,6 +30,8 @@ from tenacity import (
 from tenacity.wait import wait_base
 
 log = logging.getLogger(__name__)
+# httpx logs every request URL at INFO, and the URL carries the api-key query parameter.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 BASE_URL = "https://api.data.gov.in/resource"
 

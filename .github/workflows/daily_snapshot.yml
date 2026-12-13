@@ -74,7 +74,13 @@ jobs:
       - name: Capture snapshot
         id: snap
         run: |
-          python -m ingestion.snapshot --raw-dir data/raw ${{ inputs.date && format('--date {0}', inputs.date) || '' }} | tee snapshot.log
+          set -o pipefail
+          python -m ingestion.snapshot --raw-dir data/raw ${{ inputs.date && format('--date {0}', inputs.date) || '' }} \
+            2> >(tee snapshot.err >&2) | tee snapshot.log
+
+      - name: Annotate snapshot log
+        if: always() && steps.snap.outcome != 'skipped'
+        run: python scripts/annotate_log.py "snapshot" snapshot.log snapshot.err
 
       - name: Commit snapshot
         if: always() && steps.snap.outcome == 'success'

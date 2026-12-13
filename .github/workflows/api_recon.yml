@@ -38,7 +38,8 @@ jobs:
           fi
       - name: Recon
         run: |
-          python -m ingestion.backfill_historical recon --resource-id "$RESOURCE_ID" > recon.json
+          python -m ingestion.backfill_historical recon --resource-id "$RESOURCE_ID" > recon.json 2> recon.err \
+            || { python scripts/annotate_log.py "recon" recon.err; exit 1; }
           python - <<'PY'
           import json
           r = json.load(open("recon.json"))
