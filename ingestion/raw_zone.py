@@ -89,12 +89,16 @@ def read_manifest(path: Path) -> dict[str, Any]:
     return json.loads((path / MANIFEST_NAME).read_text())
 
 
+def read_part_file(path: Path) -> list[dict[str, Any]]:
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
 def read_partition(path: Path) -> list[dict[str, Any]]:
     manifest = read_manifest(path)
     out: list[dict[str, Any]] = []
     for part in manifest["parts"]:
-        with gzip.open(path / part, "rt", encoding="utf-8") as fh:
-            out.extend(json.loads(line) for line in fh if line.strip())
+        out.extend(read_part_file(path / part))
     return out
 
 
