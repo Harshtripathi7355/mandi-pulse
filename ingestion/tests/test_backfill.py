@@ -85,3 +85,41 @@ def test_recon_reports_fields():
     out = recon(_client())
     assert out["fields"] == ["State", "Arrival_Date"]
     assert out["total"] == 99
+
+
+@respx.mock
+def test_run_days_parallel_continues_past_a_failed_day(tmp_path):
+    import argparse
+
+    from ingestion.backfill_historical import run_days
+    from ingestion.raw_zone import list_partitions
+
+    def side_effect(request):
+        day = request.url.params["filters[Arrival_Date]"]
+        if day == "02/01/2024":
+            return httpx.Response(403, text="forbidden")  # not retryable: fails at once
+        return httpx.Response(200, json=envelope([make_record(1, arrival_date=day)], 1, 0))
+
+    respx.get(URL).mock(side_effect=side_effect)
+    args = argparse.Namespace(
+        resource_id=RID,
+        timeout=5.0,
+        workers=3,
+        raw_dir=tmp_path,
+        commodities=["Onion"],
+        source="backfill_variety",
+        commodity_field="Commodity",
+        date_field="Arrival_Date",
+        date_format="%d/%m/%Y",
+        refetch=False,
+        start=date(2024, 1, 1),
+        end=date(2024, 1, 4),
+    )
+    totals = run_days("k", args)
+    assert totals == {"days": 4, "rows": 3, "empty": 0, "skipped": 0, "failed": 1}
+    written = [p.name for p in list_partitions(tmp_path, "backfill_variety")]
+    assert written == [f"ingest_date=2024-01-0{d}" for d in (1, 3, 4)]
+
+    # a re-run only fetches the failed day
+    respx.get(URL).mock(return_value=httpx.Response(200, json=envelope([make_record(1)], 1, 0)))
+    assert run_days("k", args)["skipped"] == 3

@@ -47,7 +47,14 @@ def ensure_checkout(raw_dir: Path) -> None:
     git("clone", "--depth", "1", "--branch", BRANCH, remote, str(raw_dir))
 
 
+# Never commit a partition that is still being written (temp dir) or a leftover backup.
+RAW_GITIGNORE = ".tmp-*/\n*.old/\n"
+
+
 def commit_and_push(raw_dir: Path, message: str) -> None:
+    ignore = raw_dir / ".gitignore"
+    if not ignore.exists() or ignore.read_text() != RAW_GITIGNORE:
+        ignore.write_text(RAW_GITIGNORE)
     git("add", "-A", cwd=raw_dir)
     if git("diff", "--cached", "--quiet", cwd=raw_dir, check=False).returncode == 0:
         print("No change in snapshot.")

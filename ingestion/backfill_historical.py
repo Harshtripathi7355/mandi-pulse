@@ -23,6 +23,8 @@ import argparse
 import json
 import logging
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -130,35 +132,78 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--source", default="backfill_variety")
     b.add_argument("--raw-dir", type=Path, default=settings.raw_dir)
     b.add_argument("--refetch", action="store_true", help="overwrite days already backfilled")
+    b.add_argument("--workers", type=int, default=3, help="days fetched in parallel")
+    # data.gov.in answers in about a second but sometimes never answers a request at all;
+    # a short read timeout plus the client's retries beats waiting 60 s for each of those.
+    b.add_argument("--timeout", type=float, default=15.0, help="per-request timeout (s)")
     args = parser.parse_args(argv)
 
     if not settings.api_key:
         log.error("DATA_GOV_IN_API_KEY is not set")
         return 1
-    with AgmarknetClient(settings.api_key, args.resource_id, page_size=1000) as client:
-        if args.cmd == "recon":
+    if args.cmd == "recon":
+        with AgmarknetClient(settings.api_key, args.resource_id, page_size=1000) as client:
             print(json.dumps(recon(client), indent=2, ensure_ascii=False))
-            return 0
-        totals = {"days": 0, "rows": 0, "empty": 0, "skipped": 0}
-        for day in daterange(args.start, args.end):
-            status, n = backfill_day(
-                client,
-                args.raw_dir,
-                day,
-                args.commodities,
-                source=args.source,
-                commodity_field=args.commodity_field,
-                date_field=args.date_field,
-                date_format=args.date_format,
-                skip_existing=not args.refetch,
+        return 0
+
+    totals = run_days(settings.api_key, args)
+    print(json.dumps(totals))
+    return 1 if totals["failed"] else 0
+
+
+def run_days(api_key: str, args: argparse.Namespace) -> dict[str, int]:
+    """Backfill every day in [start, end] with ``args.workers`` days in flight.
+
+    Each worker thread keeps its own HTTP client. A day whose requests keep failing is logged
+    and left unwritten (a re-run picks it up); it does not stop the other days.
+    """
+    local = threading.local()
+    clients: list[AgmarknetClient] = []
+    lock = threading.Lock()
+
+    def client() -> AgmarknetClient:
+        if getattr(local, "client", None) is None:
+            local.client = AgmarknetClient(
+                api_key, args.resource_id, page_size=1000, timeout=args.timeout
             )
-            totals["days"] += 1
-            totals["rows"] += n
-            totals["empty"] += status == "empty"
-            totals["skipped"] += status == "skipped"
-            log.info("%s %s rows=%s", day, status, n)
-        print(json.dumps(totals))
-    return 0
+            with lock:
+                clients.append(local.client)
+        return local.client
+
+    def work(day: date) -> tuple[str, int]:
+        return backfill_day(
+            client(),
+            args.raw_dir,
+            day,
+            args.commodities,
+            source=args.source,
+            commodity_field=args.commodity_field,
+            date_field=args.date_field,
+            date_format=args.date_format,
+            skip_existing=not args.refetch,
+        )
+
+    totals = {"days": 0, "rows": 0, "empty": 0, "skipped": 0, "failed": 0}
+    try:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {pool.submit(work, d): d for d in daterange(args.start, args.end)}
+            for fut in as_completed(futures):
+                day = futures[fut]
+                totals["days"] += 1
+                try:
+                    status, n = fut.result()
+                except Exception as exc:  # noqa: BLE001 - one bad day must not stop the rest
+                    totals["failed"] += 1
+                    log.error("%s failed: %s: %s", day, type(exc).__name__, exc)
+                    continue
+                totals["rows"] += n
+                totals["empty"] += status == "empty"
+                totals["skipped"] += status == "skipped"
+                log.info("%s %s rows=%s", day, status, n)
+    finally:
+        for c in clients:
+            c.close()
+    return totals
 
 
 if __name__ == "__main__":
