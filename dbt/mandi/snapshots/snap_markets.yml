@@ -9,4 +9,6 @@ snapshots:
       unique_key: canonical_market_id
       strategy: check
       check_cols: [market_name_canonical, district_name, state_name, lat, lon]
-      hard_deletes: ignore
+      # a canonical id that disappears (entity resolution re-mapped its spellings) is closed,
+      # so is_current never points at a market that no longer exists
+      hard_deletes: invalidate

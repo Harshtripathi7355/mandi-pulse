@@ -41,6 +41,8 @@ _QUALIFIERS = {
     "fruit_veg": re.compile(r"\bf\s*(?:&|and)\s*v\b|\bfruits?\b|\bvegetables?\b|\bveg\b"),
     "grain": re.compile(r"\bgrain\b|\banaj\b"),
     "uzhavar_sandhai": re.compile(r"\buzhavar\s+sandhai\b"),
+    # a sub yard is a separate site of the same APMC: "Vankaner" vs "Vankaner(Sub yard)"
+    "sub_yard": re.compile(r"\bsub[\s-]*(?:market\s+)?yard\b"),
 }
 # Numbering tokens ("Mannargudi I" vs "Mannargudi II", "Sector 21" vs "Sector 26").
 _NUMERALS = re.compile(r"^(?:[0-9]+|i|ii|iii|iv|v|vi|vii|viii|ix|x)$")
@@ -79,7 +81,7 @@ def normalize_market_name(name: str | None) -> str:
 
 
 def market_qualifiers(name: str | None) -> frozenset[str]:
-    """Yard-type qualifiers present in a raw name (fruit_veg, grain, uzhavar_sandhai)."""
+    """Yard-type qualifiers present in a raw name (fruit_veg, grain, uzhavar_sandhai, sub_yard)."""
     text = " ".join(_ascii_lower(name or "").replace("(", " ").replace(")", " ").split())
     return frozenset(q for q, pattern in _QUALIFIERS.items() if pattern.search(text))
 

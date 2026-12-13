@@ -3,7 +3,14 @@ from __future__ import annotations
 import pytest
 
 from entity_resolution.geocode import GeocodeCache, geocode_markets
-from entity_resolution.match_markets import RawMarket, _decision_key, resolve, score
+from entity_resolution.match_markets import (
+    RawMarket,
+    _decision_key,
+    load_state_names,
+    resolve,
+    score,
+    standard_state,
+)
 from entity_resolution.normalize import (
     has_boilerplate,
     market_id,
@@ -57,6 +64,8 @@ def test_score_numbering_and_yard_type():
     assert score("Athur(Uzhavar Sandhai )", "Mettur(Uzhavar Sandhai )") < 75
     assert score("Mecheri(Uzhavar Sandhai)", "Mecheri (Uzhavar Sandhai )") == 100
     assert score("Fatehabad", "Fatehabad (F & V)") <= 90
+    # a sub yard is a separate site (real data, Gujarat/Morbi, scored 100 before)
+    assert 75 <= score("Vankaner", "Vankaner(Sub yard)") <= 90
 
 
 def _m(market, n=1, state="Haryana", district="Sirsa"):
@@ -66,6 +75,15 @@ def _m(market, n=1, state="Haryana", district="Sirsa"):
 def test_blocking_never_merges_across_districts():
     aliases, _ = resolve([_m("Sirsa"), _m("Sirsa", district="Hisar")])
     assert len({a.canonical_market_id for a in aliases}) == 2
+
+
+def test_state_names_seed_unifies_source_spellings():
+    # the daily API says "Keralam", the historical resource "Kerala": one block, one state
+    names = load_state_names()
+    assert standard_state("Keralam", names) == standard_state("Kerala", names) == "Kerala"
+    assert standard_state(" keralam ", names) == "Kerala"
+    assert standard_state("Uttrakhand", names) == "Uttarakhand"
+    assert standard_state("Punjab", names) == "Punjab"
 
 
 def test_auto_merge_review_and_singletons():

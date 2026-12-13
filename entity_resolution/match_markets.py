@@ -45,6 +45,8 @@ log = logging.getLogger("match_markets")
 ER_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = ER_DIR / "output"
 DECISIONS_FILE = ER_DIR / "review_decisions.csv"
+# Shared with dbt (stg_agmarknet__prices): "Keralam" and "Kerala" are the same state.
+STATE_NAMES_FILE = ER_DIR.parent / "dbt" / "mandi" / "seeds" / "state_names.csv"
 
 AUTO_THRESHOLD = 92.0
 REVIEW_THRESHOLD = 75.0
@@ -244,8 +246,24 @@ def resolve(
     return aliases, review_pairs
 
 
-def read_raw_markets(db_path: Path) -> list[RawMarket]:
+def load_state_names(path: Path = STATE_NAMES_FILE) -> dict[str, str]:
+    """Upper-cased raw state name -> standard state name (same mapping as dbt staging)."""
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {
+            " ".join(r["state_key"].split()).upper(): r["state_name"] for r in csv.DictReader(fh)
+        }
+
+
+def standard_state(state: str, names: dict[str, str]) -> str:
+    return names.get(" ".join(state.split()).upper(), state)
+
+
+def read_raw_markets(db_path: Path, state_names: dict[str, str] | None = None) -> list[RawMarket]:
     import duckdb
+
+    names = load_state_names() if state_names is None else state_names
 
     con = duckdb.connect(str(db_path), read_only=True)
     try:
@@ -263,7 +281,7 @@ def read_raw_markets(db_path: Path) -> list[RawMarket]:
         ).fetchall()
     finally:
         con.close()
-    return [RawMarket(s, d, m, n) for s, d, m, n in rows]
+    return [RawMarket(standard_state(s, names), d, m, n) for s, d, m, n in rows]
 
 
 def write_outputs(aliases: list[Alias], pairs: list[Pair], out_dir: Path) -> None:

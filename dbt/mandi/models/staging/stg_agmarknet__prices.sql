@@ -1,17 +1,25 @@
 -- Typed, trimmed, standardised API records. One row per raw record (no dedupe here).
+-- State names are standardised with the state_names seed (the daily API says "Keralam", the
+-- historical resource "Kerala"); entity resolution reads the same seed, so keys agree.
 with source as (
-    select * from {{ source('raw', 'agmarknet_prices') }}
+    select
+        s.*,
+        coalesce(n.state_name, {{ clean_text('s.state') }}) as state_std
+    from {{ source('raw', 'agmarknet_prices') }} as s
+    left join {{ ref('state_names') }} as n
+        on {{ text_key('s.state') }} = n.state_key
 )
 
 select
-    {{ clean_text('state') }}                         as state,
+    state_std                                         as state,
+    {{ clean_text('state') }}                         as state_raw,
     {{ clean_text('district') }}                      as district,
     {{ clean_text('market') }}                        as market,
     {{ clean_text('commodity') }}                     as commodity,
     coalesce({{ clean_text('variety') }}, 'Other')   as variety,
     coalesce({{ clean_text('grade') }}, 'FAQ')        as grade,
 
-    {{ text_key('state') }}                           as state_key,
+    {{ text_key('state_std') }}                       as state_key,
     {{ text_key('district') }}                        as district_key,
     {{ text_key('market') }}                          as market_key,
     {{ text_key('commodity') }}                       as commodity_key,
