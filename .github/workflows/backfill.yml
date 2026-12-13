@@ -1,19 +1,19 @@
 name: backfill
 
 # Manually triggered historical backfill into the raw-snapshots branch
-# (source folder `backfill_variety/`). Run api-recon first to learn the field names.
+# (source folder `backfill_variety/`). Defaults were confirmed against the API on 2026-12-13.
 on:
   workflow_dispatch:
     inputs:
       resource_id:
         description: "data.gov.in resource id of the historical dataset"
-        required: true
+        default: "35985678-0d79-46b4-9ed6-6f13308a1d24"
       commodity_field:
-        description: "filter field for commodity (from api-recon)"
-        required: true
+        description: "filter field for commodity"
+        default: "Commodity"
       date_field:
-        description: "filter field for arrival date (from api-recon)"
-        required: true
+        description: "filter field for arrival date"
+        default: "Arrival_Date"
       date_format:
         description: "date format the filter expects"
         default: "%d/%m/%Y"
@@ -25,7 +25,8 @@ on:
         required: true
       commodities:
         description: "space-separated commodity names (Agmarknet spelling)"
-        default: "Wheat Onion Tomato Potato Soyabean Mustard Cotton Paddy(Dhan)(Common)"
+        # Paddy is "Paddy(Dhan)(Common)" until 2024 and "Paddy(Common)" from 2025: ask for both.
+        default: "Wheat Onion Tomato Potato Soyabean Mustard Cotton Paddy(Dhan)(Common) Paddy(Common)"
 
 permissions:
   contents: write

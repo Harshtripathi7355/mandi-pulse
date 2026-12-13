@@ -5,8 +5,9 @@ Each (arrival date) is written as one raw partition under its own source name
 (default ``backfill_variety``), so backfilled rows are always distinguishable from daily captures
 and re-running a date overwrites it (idempotent).
 
-The resource id and its filter field names are arguments, not guesses: run ``recon`` first to
-see the resource's fields, then pass the right names.
+Defaults are the "Variety-wise Daily Market Prices Data of Commodity" resource and its filter
+fields as confirmed with ``recon`` on 2026-12-13 (fields Arrival_Date, Commodity, Commodity_Code,
+District, Grade, Market, Max_Price, Min_Price, Modal_Price, State, Variety).
 
 Usage::
 
@@ -25,7 +26,7 @@ import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-from ingestion.agmarknet_client import AgmarknetClient
+from ingestion.agmarknet_client import HISTORICAL_VARIETY_RESOURCE, AgmarknetClient
 from ingestion.config import get_settings
 from ingestion.raw_zone import partition_dir, records_checksum, write_partition
 
@@ -33,7 +34,8 @@ log = logging.getLogger("backfill")
 
 DEFAULT_COMMODITIES = [
     "Wheat",
-    "Paddy(Dhan)(Common)",
+    "Paddy(Dhan)(Common)",  # spelling until 2024
+    "Paddy(Common)",  # spelling from 2025
     "Onion",
     "Tomato",
     "Potato",
@@ -116,12 +118,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Historical backfill")
     sub = parser.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("recon")
-    r.add_argument("--resource-id", required=True)
+    r.add_argument("--resource-id", default=HISTORICAL_VARIETY_RESOURCE)
     b = sub.add_parser("run")
-    b.add_argument("--resource-id", required=True)
+    b.add_argument("--resource-id", default=HISTORICAL_VARIETY_RESOURCE)
     b.add_argument("--commodities", nargs="+", default=DEFAULT_COMMODITIES)
-    b.add_argument("--commodity-field", required=True)
-    b.add_argument("--date-field", required=True)
+    b.add_argument("--commodity-field", default="Commodity")
+    b.add_argument("--date-field", default="Arrival_Date")
     b.add_argument("--date-format", default="%d/%m/%Y")
     b.add_argument("--start", type=date.fromisoformat, required=True)
     b.add_argument("--end", type=date.fromisoformat, required=True)

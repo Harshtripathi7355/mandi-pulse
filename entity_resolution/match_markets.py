@@ -35,7 +35,9 @@ from entity_resolution.normalize import (
     display_name,
     has_boilerplate,
     market_id,
+    market_qualifiers,
     normalize_market_name,
+    numeral_tokens,
 )
 
 log = logging.getLogger("match_markets")
@@ -84,13 +86,25 @@ class Pair:
     score: float
 
 
+# Upper bound for pairs whose yard-type qualifiers or numbering differ on one side only: they
+# can reach the review queue but are never merged without a human decision.
+QUALIFIER_CAP = 90.0
+
+
 def score(a: str, b: str) -> float:
     na, nb = normalize_market_name(a), normalize_market_name(b)
     if not na or not nb:
         return 0.0
+    num_a, num_b = numeral_tokens(a), numeral_tokens(b)
+    if num_a and num_b and num_a != num_b:
+        return 0.0  # "Mannargudi I" vs "Mannargudi II": different markets
     if na == nb:
-        return 100.0
-    return round(0.6 * fuzz.token_sort_ratio(na, nb) + 0.4 * fuzz.partial_ratio(na, nb), 2)
+        s = 100.0
+    else:
+        s = round(0.6 * fuzz.token_sort_ratio(na, nb) + 0.4 * fuzz.partial_ratio(na, nb), 2)
+    if num_a != num_b or market_qualifiers(a) != market_qualifiers(b):
+        s = min(s, QUALIFIER_CAP)
+    return s
 
 
 class _UnionFind:

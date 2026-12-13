@@ -37,8 +37,9 @@ BASE_URL = "https://api.data.gov.in/resource"
 
 # "Current Daily Price of Various Commodities from Various Markets (Mandi)"
 CURRENT_DAILY_PRICE_RESOURCE = "9ef84268-d588-465a-a308-a864a43d0070"
-# The historical "Variety-wise Daily Market Prices Data of Commodity" resource is read with the
-# same client: pass its resource id (see docs/data_profile.md) via --resource-id.
+# "Variety-wise Daily Market Prices Data of Commodity": history since 2006, filterable by
+# Commodity and Arrival_Date (dd/mm/yyyy). Used by ingestion.backfill_historical.
+HISTORICAL_VARIETY_RESOURCE = "35985678-0d79-46b4-9ed6-6f13308a1d24"
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 

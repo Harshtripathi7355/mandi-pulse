@@ -17,6 +17,8 @@ from entity_resolution.normalize import (
     [
         ("SIRSA APMC", "sirsa"),
         ("Fatehabad (F&V)", "fatehabad"),
+        ("Fatehabad (F & V)", "fatehabad"),
+        ("Athur(Uzhavar Sandhai )", "athur"),
         ("Lasalgaon(Niphad)", "lasalgaon niphad"),
         ("  Kurukshetra   Grain Market ", "kurukshetra"),
         ("Azadpur Market Yard", "azadpur"),
@@ -43,6 +45,18 @@ def test_score_exact_after_normalisation():
     assert score("Sirsa", "SIRSA APMC") == 100
     assert 75 <= score("Sirsa", "Sirasa") < 100
     assert score("Sirsa", "Hisar") < 75
+
+
+def test_score_numbering_and_yard_type():
+    # different numbering: never the same market
+    assert score("Mannargudi I(Uzhavar Sandhai )", "Mannargudi II(Uzhavar Sandhai )") == 0
+    # same town, different yard type: review band at most, never auto-merged
+    assert 75 <= score("Sendhwa APMC", "Sendhwa(F&V) APMC") <= 90
+    assert score("Faridabad APMC", "New Grain Market , Faridabad APMC") <= 90
+    # the shared Uzhavar Sandhai suffix no longer makes different towns look alike
+    assert score("Athur(Uzhavar Sandhai )", "Mettur(Uzhavar Sandhai )") < 75
+    assert score("Mecheri(Uzhavar Sandhai)", "Mecheri (Uzhavar Sandhai )") == 100
+    assert score("Fatehabad", "Fatehabad (F & V)") <= 90
 
 
 def _m(market, n=1, state="Haryana", district="Sirsa"):
@@ -131,6 +145,18 @@ def test_geocode_uses_cache_state_check_and_fallback(tmp_path):
     rows2 = geocode_markets(markets, GeocodeCache(tmp_path / "cache.csv"), fake_fetch)
     assert calls == []  # everything served from the cache
     assert rows2 == rows
+
+
+def test_geocode_query_cleaning():
+    from entity_resolution.geocode import _state_matches, canonical_state, place_name
+
+    assert place_name("Sendhwa(F&V) APMC") == "Sendhwa"
+    assert place_name("Athur(Uzhavar Sandhai )") == "Athur"
+    assert place_name("Kozhikode(Calicut)") == "Kozhikode"
+    assert place_name("Azadpur") == "Azadpur"
+    assert canonical_state("NCT of Delhi") == "Delhi"
+    assert _state_matches({"address": {"state": "Delhi"}}, "NCT of Delhi")
+    assert _state_matches({"address": {"state": "Kerala"}}, "Keralam")
 
 
 def test_geocode_limit_keeps_markets_pending(tmp_path):

@@ -25,6 +25,7 @@ REPO_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_DIR))
 
 from ingestion.config import get_settings  # noqa: E402
+from ingestion.raw_zone import list_partitions  # noqa: E402
 from ingestion.snapshot import EXIT_OK  # noqa: E402
 from ingestion.snapshot import main as snapshot_main  # noqa: E402
 
@@ -73,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     if code != EXIT_OK:
         return code
     if not args.no_push:
-        days = sorted(p.name.split("=", 1)[1] for p in raw_dir.glob("agmarknet/ingest_date=*"))
+        days = [p.name.split("=", 1)[1] for p in list_partitions(raw_dir, "agmarknet")]
         commit_and_push(raw_dir, f"snapshot: {days[-1] if days else '?'} (local capture)")
     return EXIT_OK
 

@@ -21,6 +21,7 @@ import argparse
 import csv
 import json
 import logging
+import re
 import sys
 import time
 from collections.abc import Callable
@@ -31,6 +32,7 @@ import httpx
 from rapidfuzz import fuzz
 
 from entity_resolution.match_markets import OUTPUT_DIR
+from entity_resolution.normalize import normalize_market_name
 
 log = logging.getLogger("geocode")
 
@@ -98,9 +100,36 @@ class GeocodeCache:
                 w.writerow(self.rows[q])
 
 
+# Agmarknet state spellings that differ from OpenStreetMap's.
+STATE_ALIASES = {
+    "nct of delhi": "Delhi",
+    "keralam": "Kerala",
+    "chattisgarh": "Chhattisgarh",
+    "pondicherry": "Puducherry",
+    "orissa": "Odisha",
+    "uttaranchal": "Uttarakhand",
+}
+_BRACKETED = re.compile(r"\(.*?\)")
+
+
+def canonical_state(state: str) -> str:
+    return STATE_ALIASES.get(" ".join(state.lower().split()), state)
+
+
+def place_name(name: str) -> str:
+    """Searchable place name: bracketed parts and yard boilerplate removed.
+
+    "Sendhwa(F&V) APMC" -> "Sendhwa", "Athur(Uzhavar Sandhai )" -> "Athur",
+    "Kozhikode(Calicut)" -> "Kozhikode". Falls back to the raw name if nothing is left.
+    """
+    core = normalize_market_name(_BRACKETED.sub(" ", name)) or normalize_market_name(name)
+    return " ".join(w.capitalize() for w in core.split()) or name.strip()
+
+
 def _state_matches(hit: dict[str, Any], state: str) -> bool:
     got = (hit.get("address") or {}).get("state", "")
-    return bool(got) and fuzz.token_sort_ratio(got.lower(), state.lower()) >= 80
+    want = canonical_state(state)
+    return bool(got) and fuzz.token_sort_ratio(got.lower(), want.lower()) >= 80
 
 
 def lookup(query: str, state: str, cache: GeocodeCache, fetch: Fetcher) -> dict[str, str]:
@@ -122,8 +151,10 @@ def geocode_markets(
     out = []
     new_requests = 0
     for m in markets:
-        q_market = f"{m['canonical_market_name']}, {m['district']}, {m['state']}, India"
-        q_district = f"{m['district']}, {m['state']}, India"
+        state = canonical_state(m["state"])
+        district = place_name(m["district"])
+        q_market = f"{place_name(m['canonical_market_name'])}, {district}, {state}, India"
+        q_district = f"{district}, {state}, India"
         budget_left = limit is None or new_requests < limit
         if not budget_left and cache.get(q_market) is None:
             # out of request budget this run: keep the market listed, geocode next run

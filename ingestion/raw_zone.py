@@ -15,8 +15,10 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import shutil
 import tempfile
+import time
 from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
@@ -38,6 +40,26 @@ def records_checksum(records: Iterable[dict[str, Any]]) -> str:
         digest.update(line.encode("utf-8"))
         digest.update(b"\n")
     return digest.hexdigest()
+
+
+_PARTITION_NAME = re.compile(r"^ingest_date=\d{4}-\d{2}-\d{2}$")
+
+
+def _retry_on_lock(fn, *args, attempts: int = 20, delay: float = 0.25) -> None:
+    """Run a rename/delete, retrying while Windows reports the path as in use.
+
+    On Windows a directory cannot be renamed or removed while another process (antivirus, the
+    search indexer, an editor) has a file in it open; the lock is usually released within
+    a second.
+    """
+    for attempt in range(attempts):
+        try:
+            fn(*args)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(delay)
 
 
 def write_partition(
@@ -73,12 +95,12 @@ def write_partition(
         if target.exists():
             backup = target.with_name(target.name + ".old")
             if backup.exists():
-                shutil.rmtree(backup)
-            os.replace(target, backup)
-            os.replace(tmp, target)
-            shutil.rmtree(backup)
+                _retry_on_lock(shutil.rmtree, backup)
+            _retry_on_lock(os.replace, target, backup)
+            _retry_on_lock(os.replace, tmp, target)
+            _retry_on_lock(shutil.rmtree, backup)
         else:
-            os.replace(tmp, target)
+            _retry_on_lock(os.replace, tmp, target)
     finally:
         if tmp.exists():
             shutil.rmtree(tmp, ignore_errors=True)
@@ -107,5 +129,8 @@ def list_partitions(raw_dir: Path, source: str) -> list[Path]:
     if not base.exists():
         return []
     return sorted(
-        p for p in base.glob("ingest_date=*") if p.is_dir() and (p / MANIFEST_NAME).exists()
+        p
+        for p in base.glob("ingest_date=*")
+        # exact names only: a leftover "ingest_date=...old" backup must never be loaded twice
+        if _PARTITION_NAME.match(p.name) and p.is_dir() and (p / MANIFEST_NAME).exists()
     )

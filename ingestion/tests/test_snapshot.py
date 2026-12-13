@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+import shutil
 from datetime import date
 
 import httpx
@@ -88,3 +90,29 @@ def test_max_pages_marks_sample(tmp_path, paged_api):
     )
     assert manifest["status"] == "sample"
     assert read_manifest(partition_dir(tmp_path, "agmarknet", D))["rows"] == 3
+
+
+def test_list_partitions_ignores_leftover_backups(tmp_path):
+    from ingestion.raw_zone import write_partition
+
+    write_partition(tmp_path, "agmarknet", D, [make_record(1)], {"status": "success"})
+    leftover = partition_dir(tmp_path, "agmarknet", D).with_name(f"ingest_date={D}.old")
+    shutil.copytree(partition_dir(tmp_path, "agmarknet", D), leftover)
+    assert [p.name for p in list_partitions(tmp_path, "agmarknet")] == [f"ingest_date={D}"]
+
+
+def test_write_partition_retries_while_locked(tmp_path, monkeypatch):
+    import ingestion.raw_zone as rz
+
+    real_replace, calls = os.replace, []
+
+    def flaky_replace(src, dst):
+        calls.append(src)
+        if len(calls) < 3:
+            raise PermissionError("[WinError 5] Access is denied")
+        real_replace(src, dst)
+
+    monkeypatch.setattr(rz.os, "replace", flaky_replace)
+    monkeypatch.setattr(rz.time, "sleep", lambda s: None)
+    target = rz.write_partition(tmp_path, "agmarknet", D, [make_record(1)], {"status": "success"})
+    assert len(calls) == 3 and len(read_partition(target)) == 1

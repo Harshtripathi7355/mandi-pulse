@@ -29,7 +29,21 @@ STOP_PHRASES = [
     "agricultural produce market committee",
     "krishi upaj mandi",
     "krishi utpanna bazar samiti",
+    # Tamil Nadu farmers' markets: "Athur(Uzhavar Sandhai )". The shared suffix made unrelated
+    # towns look alike (Athur vs Mettur scored 91), so it is compared as a qualifier instead.
+    "uzhavar sandhai",
 ]
+
+# Yard-type qualifiers. Two names that differ only in these are usually different yards in the
+# same town (Sendhwa APMC vs Sendhwa(F&V) APMC), so such pairs go to human review instead of
+# being merged automatically.
+_QUALIFIERS = {
+    "fruit_veg": re.compile(r"\bf\s*(?:&|and)\s*v\b|\bfruits?\b|\bvegetables?\b|\bveg\b"),
+    "grain": re.compile(r"\bgrain\b|\banaj\b"),
+    "uzhavar_sandhai": re.compile(r"\buzhavar\s+sandhai\b"),
+}
+# Numbering tokens ("Mannargudi I" vs "Mannargudi II", "Sector 21" vs "Sector 26").
+_NUMERALS = re.compile(r"^(?:[0-9]+|i|ii|iii|iv|v|vi|vii|viii|ix|x)$")
 STOP_TOKENS = {
     "apmc",
     "mandi",
@@ -56,12 +70,23 @@ def _ascii_lower(text: str) -> str:
 def normalize_market_name(name: str | None) -> str:
     if not name:
         return ""
-    text = _ascii_lower(name).replace("&", " and ").replace("f and v", " ")
+    text = " ".join(_ascii_lower(name).replace("&", " and ").split()).replace("f and v", " ")
     text = text.replace("(", " ").replace(")", " ")
     for phrase in STOP_PHRASES:
         text = text.replace(phrase, " ")
     tokens = [t for t in _NON_ALNUM.split(text) if t and t not in STOP_TOKENS]
     return " ".join(tokens)
+
+
+def market_qualifiers(name: str | None) -> frozenset[str]:
+    """Yard-type qualifiers present in a raw name (fruit_veg, grain, uzhavar_sandhai)."""
+    text = " ".join(_ascii_lower(name or "").replace("(", " ").replace(")", " ").split())
+    return frozenset(q for q, pattern in _QUALIFIERS.items() if pattern.search(text))
+
+
+def numeral_tokens(name: str | None) -> frozenset[str]:
+    """Numbering tokens left after normalisation ("i", "ii", "21" ...)."""
+    return frozenset(t for t in normalize_market_name(name).split() if _NUMERALS.match(t))
 
 
 def slug(text: str | None) -> str:

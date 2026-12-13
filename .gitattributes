@@ -1,0 +1,6 @@
+# Keep LF in the repository and in working trees on every OS (CI, dbt, bash scripts).
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.gz binary
+*.parquet binary
+*.duckdb binary
