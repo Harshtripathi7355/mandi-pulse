@@ -20,7 +20,7 @@
     "max_price",
     "modal_price"
   ],
-  "finished_at": "2026-12-13T16:04:23.717322+00:00",
+  "finished_at": "2026-12-13T16:14:36.078053+00:00",
   "ingest_date": "2026-12-13",
   "pages": 10,
   "parts": [
@@ -37,7 +37,7 @@
   "resource_id": "9ef84268-d588-465a-a308-a864a43d0070",
   "rows": 9014,
   "source": "agmarknet",
-  "started_at": "2026-12-13T16:04:13.410288+00:00",
+  "started_at": "2026-12-13T16:14:24.939151+00:00",
   "status": "success",
   "total_reported": 9014
 }
