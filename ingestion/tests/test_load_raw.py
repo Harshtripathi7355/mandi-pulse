@@ -70,3 +70,12 @@ def test_reload_single_date_replaces_only_that_date(tmp_path):
 
 def test_missing_raw_dir_loads_nothing(tmp_path):
     assert load_all(tmp_path / "w.duckdb", tmp_path / "nope") == 0
+
+
+def test_load_reference_handles_missing_and_empty_files(tmp_path):
+    from ingestion.load_reference import load_reference
+
+    empty = tmp_path / "empty.csv"
+    empty.write_text("canonical_market_id,lat,lon,geocode_confidence,geocode_query\n")
+    out = load_reference(tmp_path / "w.duckdb", tmp_path / "missing.csv", empty)
+    assert out == {"aliases": 0, "geocodes": 0}

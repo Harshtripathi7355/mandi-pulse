@@ -28,6 +28,11 @@ def _read(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(fh))
 
 
+def _insert_many(con, sql: str, rows: list) -> None:
+    if rows:  # duckdb's executemany rejects an empty parameter list
+        con.executemany(sql, rows)
+
+
 def _key(r: dict[str, str]) -> tuple[str, str, str]:
     return (
         r["state"].strip().upper(),
@@ -51,7 +56,8 @@ def load_reference(db_path: Path, aliases_csv: Path | None, geocodes_csv: Path |
         con.execute("BEGIN")
         if aliases_csv is not None:
             con.execute("DELETE FROM raw.market_aliases")
-            con.executemany(
+            _insert_many(
+                con,
                 "INSERT INTO raw.market_aliases VALUES (?, ?, ?, ?, ?, ?, ?)",
                 [
                     [
@@ -88,7 +94,7 @@ def load_reference(db_path: Path, aliases_csv: Path | None, geocodes_csv: Path |
                         r.get("geocode_query"),
                     ]
                 )
-            con.executemany("INSERT INTO raw.market_geocodes VALUES (?, ?, ?, ?, ?)", rows)
+            _insert_many(con, "INSERT INTO raw.market_geocodes VALUES (?, ?, ?, ?, ?)", rows)
         con.execute("COMMIT")
     finally:
         con.close()

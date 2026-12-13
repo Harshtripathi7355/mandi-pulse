@@ -1,0 +1,15 @@
+state,district,market,canonical_market_id,canonical_market_name,method,score
+Haryana,Fatehabad,Fatehabad,haryana__fatehabad__fatehabad,Fatehabad,representative,100.0
+Haryana,Fatehabad,Fatehabad (F&V),haryana__fatehabad__fatehabad,Fatehabad,fuzzy_merge,100.0
+Haryana,Hisar,Hisar,haryana__hisar__hisar,Hisar,singleton,100.0
+Haryana,Sirsa,Ellenabad,haryana__sirsa__ellenabad,Ellenabad,singleton,100.0
+Haryana,Sirsa,Kalanwali,haryana__sirsa__kalanwali,Kalanwali,singleton,100.0
+Haryana,Sirsa,SIRSA APMC,haryana__sirsa__sirsa-apmc,Sirsa APMC,singleton,100.0
+Haryana,Sirsa,Sirasa,haryana__sirsa__sirasa,Sirasa,singleton,100.0
+Madhya Pradesh,Dewas,Dewas,madhya-pradesh__dewas__dewas,Dewas,singleton,100.0
+Madhya Pradesh,Indore,Indore,madhya-pradesh__indore__indore,Indore,singleton,100.0
+Madhya Pradesh,Ujjain,Ujjain,madhya-pradesh__ujjain__ujjain,Ujjain,singleton,100.0
+Maharashtra,Nashik,Lasalgaon,maharashtra__nashik__lasalgaon,Lasalgaon,singleton,100.0
+Maharashtra,Nashik,Lasalgaon(Niphad),maharashtra__nashik__lasalgaon-niphad,Lasalgaon(Niphad),singleton,100.0
+Maharashtra,Nashik,Nashik,maharashtra__nashik__nashik,Nashik,singleton,100.0
+Maharashtra,Nashik,Pimpalgaon,maharashtra__nashik__pimpalgaon,Pimpalgaon,singleton,100.0

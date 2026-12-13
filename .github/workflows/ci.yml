@@ -28,3 +28,28 @@ jobs:
         run: pytest
       - name: dbt build on synthetic fixtures (twice, idempotency check)
         run: ./scripts/e2e_fixtures.sh
+
+  airflow-dag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Airflow (with constraints) + Cosmos + project
+        run: |
+          AIRFLOW_VERSION=2.10.5
+          pip install "apache-airflow==${AIRFLOW_VERSION}" "astronomer-cosmos>=1.9,<2" \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-3.12.txt"
+          pip install -e ".[dbt,dev]"
+      - name: DAG import, structure and task tests
+        env:
+          AIRFLOW_HOME: ${{ runner.temp }}/airflow
+          AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+          AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/dags
+          AIRFLOW__COSMOS__ENABLE_DATASET_ALIAS: "False"
+        run: |
+          airflow db migrate
+          pytest dags/tests -q -p no:cacheprovider

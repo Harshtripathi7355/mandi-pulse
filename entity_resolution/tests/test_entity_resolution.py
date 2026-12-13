@@ -146,3 +146,24 @@ def test_geocode_limit_keeps_markets_pending(tmp_path):
     rows = geocode_markets(markets, GeocodeCache(tmp_path / "c.csv"), lambda q: [], limit=1)
     assert len(rows) == 3
     assert [r["geocode_confidence"] for r in rows] == ["not_found", "pending", "pending"]
+
+
+def test_evaluation_metrics_and_sampling():
+    from entity_resolution.evaluate import candidate_pairs, metrics, sample_pairs
+
+    rows = [
+        {"score": 100, "label": "Y"},  # tp
+        {"score": 95, "label": "N"},  # fp
+        {"score": 80, "label": "Y"},  # fn at 92
+        {"score": 40, "label": "N"},  # tn
+    ]
+    m = metrics(rows, 92)
+    assert (m["tp"], m["fp"], m["fn"], m["tn"]) == (1, 1, 1, 1)
+    assert m["precision"] == 0.5 and m["recall"] == 0.5 and m["f1"] == 0.5
+
+    markets = [_m(x) for x in ["Sirsa", "SIRSA APMC", "Sirasa", "Ellenabad", "Kalanwali"]]
+    pairs = candidate_pairs(markets + [_m("Hisar", district="Hisar")])
+    assert len(pairs) == 10  # C(5,2) within Sirsa; Hisar is alone in its block
+    sample = sample_pairs(pairs, 4)
+    assert len(sample) == 4
+    assert sample == sorted(sample, key=lambda p: -p[2])

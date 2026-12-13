@@ -1,25 +1,144 @@
-# mandi-pulse — Mandi Price Intelligence
+# mandi-pulse · Mandi Price Intelligence
 
-> Turning Agmarknet's messy, ever-changing mandi price feed into a clean, historical,
-> entity-resolved warehouse — and telling a farmer where within 50 km they could get a better price.
+> Agmarknet publishes India's mandi prices every day, and forgets them the next. This project
+> captures them daily, builds the history the API does not keep, cleans and entity-resolves it
+> into a star schema, and answers two questions for a farmer and an analyst:
+> **"Where within 50 km is my crop selling for more?"** and
+> **"How much of this crop is trading below MSP, and where?"**
 
-**Status:** under active construction (Phase 0–1: daily capture + ingestion). This README is
-filled in with real, measured numbers as the phases land — no placeholder metrics.
+[![ci](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![daily-snapshot](../../actions/workflows/daily_snapshot.yml/badge.svg)](../../actions/workflows/daily_snapshot.yml)
 
-## Daily capture
+**Status (Dec 2026):** the full pipeline is built and tested end to end on synthetic fixtures;
+daily capture of the real API is wired up. The numbers in [Key numbers](#key-numbers) are
+filled in only from real captured data, so they are empty until history accumulates.
 
-The data.gov.in *Current Daily Price* API keeps no history, so a GitHub Actions cron
-(`.github/workflows/daily_snapshot.yml`) captures a full snapshot twice a day and commits it to the
-orphan branch [`raw-snapshots`](../../tree/raw-snapshots).
+---
 
-It needs one repository secret: `DATA_GOV_IN_API_KEY` (Settings → Secrets and variables → Actions).
+## Architecture
 
-## Local quick start
+```mermaid
+flowchart LR
+    A[data.gov.in OGD API<br/>Current Daily Price] -->|cron 2x/day| B[Snapshot collector<br/>GitHub Actions]
+    B -->|json.gz + manifest per ingest_date| C[(raw-snapshots branch<br/>raw zone)]
+    C --> D[load_raw<br/>DuckDB raw schema]
+    D --> ER[Entity resolution<br/>blocking + rapidfuzz + review]
+    ER --> D
+    S[Seeds: MSP, commodity map,<br/>crop seasons] --> E
+    D --> E[dbt: staging → intermediate → marts<br/>SCD2 snapshot, incremental fact]
+    E --> Q{dbt tests +<br/>quality gate}
+    Q -->|pass| F[(Marts → Parquet)]
+    Q -->|hard-rule rows| X[quarantine_prices]
+    F --> G[Streamlit app<br/>Kisaan · Analyst · Data health]
+    AF[Airflow mandi_daily<br/>Cosmos] -.orchestrates.-> D & ER & E & Q & F
+```
+
+| Layer | What | Where |
+|---|---|---|
+| Raw / bronze | API records exactly as received, never modified | branch `raw-snapshots`: `agmarknet/ingest_date=YYYY-MM-DD/part-000.json.gz` + `_manifest.json`; DuckDB `raw.*` |
+| Staging | typed, trimmed, standardised | `stg_agmarknet__prices`, `stg_market_aliases`, `stg_market_geocodes` |
+| Intermediate | entity resolution, validation, dedupe, anomaly flag | `int_prices__resolved → __validated → __deduped → __flagged`, `int_markets` |
+| Marts | star schema + analysis | `fct_mandi_price_daily`, `dim_market` (SCD2), `dim_commodity`, `dim_date`, `quarantine_prices`, `mart_*` |
+
+Design decisions are recorded as ADRs: [DuckDB](docs/adr/ADR-001-duckdb-over-postgres.md) ·
+[quarantine, don't delete](docs/adr/ADR-002-quarantine-instead-of-delete.md) ·
+[Actions for capture, Airflow for processing](docs/adr/ADR-003-actions-for-capture-airflow-for-processing.md) ·
+[entity resolution](docs/adr/ADR-004-entity-resolution-design.md). Modelling assumptions
+(transport cost, MSP mapping, seasons) are in [docs/assumptions.md](docs/assumptions.md).
+
+## Data model
+
+Grain of `fct_mandi_price_daily`: **one row per arrival_date × canonical market × commodity ×
+variety × grade** (prices in Rs/quintal).
+
+```
+dim_date (date_key, date, day_of_week, month, year, crop_season)
+dim_market (market_sk, market_id_canonical, market_name_canonical, district_name, state_name,
+            lat, lon, geocode_confidence, valid_from, valid_to, is_current)        ← SCD Type 2
+dim_commodity (commodity_sk, commodity_canonical, commodity_group, variety, grade, unit,
+               is_msp_crop, msp_crop_key)
+fct_mandi_price_daily (price_key, date_key, market_sk, market_id_canonical, commodity_sk,
+                       min/max/modal_price, price_spread, is_price_anomaly, dq_flags,
+                       ingest_date, source, source_file)                ← incremental, 3-day lookback
+quarantine_prices (... + failed_rule, detected_at)
+mart_nearby_better_price · mart_below_msp · mart_price_dispersion · mart_data_health_daily
+```
+
+## Data quality
+
+| Rule | Type | Action |
+|---|---|---|
+| price missing / ≤ 0, `min ≤ modal ≤ max` violated, unparseable or future date | hard | → `quarantine_prices` |
+| duplicate natural key | hard | dedupe, latest valid capture wins |
+| modal 5× above/below trailing 30-day median (commodity × state) | soft | flag + dbt `warn`, excluded from analysis marts |
+| staged rows = passed + quarantined | invariant | dbt test (error) |
+| capture < 50% of trailing 7-day average | pipeline | Airflow `validate_raw` fails, alert |
+| > 10% of a day quarantined | pipeline | Airflow `quality_gate` fails, alert |
+| source freshness > 2 days / > 4 days | pipeline | dbt source freshness warn / error |
+| unseen market name | info | counted in data health, ER review queue |
+
+## How to run
 
 ```bash
-cp .env.example .env            # put your data.gov.in key in .env
-uv venv && source .venv/bin/activate
-uv pip install -e ".[dev,dbt,app]"
-python -m ingestion.snapshot --max-pages 1   # smoke-test the API
-pytest
+cp .env.example .env                 # add DATA_GOV_IN_API_KEY
+python -m venv .venv && source .venv/bin/activate
+make install                         # Windows: .\tasks.ps1 install
+
+make sync-raw                        # pull the daily captures (branch raw-snapshots)
+make build                           # load → entity resolution → dbt build → export
+make app                             # Streamlit on http://localhost:8501
+
+make up                              # Airflow on http://localhost:8080 (docker compose)
+make test lint e2e                   # unit tests, linters, full pipeline twice on fixtures
 ```
+
+Other targets: `make ingest` (capture now), `make geocode` (Nominatim, cached, 1 req/s),
+`make docs` (dbt docs site), `make backfill`. On Windows every target is available as
+`.\tasks.ps1 <target>`.
+
+Entity-resolution workflow: `make er` writes `entity_resolution/output/review_queue.csv`;
+copy decided rows (Y/N) into `entity_resolution/review_decisions.csv` and re-run. To measure
+quality, `python -m entity_resolution.evaluate sample` writes ~200 pairs to label and
+`python -m entity_resolution.evaluate score` reports precision / recall / F1.
+
+## Testing
+
+* **pytest**: API client (pagination, retries on 429/5xx/transport errors, error envelopes),
+  raw-zone idempotency, loader, entity resolution, geocoding cache/fallback, DAG structure and
+  task gates.
+* **dbt tests**: uniqueness of the grain, relationships, accepted ranges, row conservation,
+  hard rules on the fact, anomaly warnings.
+* **End to end** (`scripts/e2e_fixtures.sh`, in CI): the whole pipeline runs twice on a
+  *synthetic* fixture set with deliberately broken rows and spelling variants; the second run
+  must leave the fact table bit-for-bit identical.
+
+## Key numbers
+
+Measured from real captures only. Filled in as history accumulates (see
+`docs/data_profile.md`).
+
+| Metric | Value |
+|---|---|
+| Rows processed | – |
+| Days of history captured | – |
+| Raw market names → canonical markets | – |
+| Entity-resolution precision / recall / F1 (labelled pairs) | – |
+| dbt models / tests | 17 models · 1 snapshot · 37 data tests (incl. 3 singular) |
+| Rows quarantined | – |
+| Pipeline runtime | – |
+
+## Limitations
+
+* History starts on the day capture started; earlier data needs a backfill from the historical
+  data.gov.in resource or Agmarknet reports (not done yet).
+* "Net gain" uses an **unverified placeholder** transport cost (docs/assumptions.md).
+* Below-MSP is an indicator: MSP is defined for FAQ grade, mandi trades include all qualities.
+* Geocoding with Nominatim is approximate; markets that fall back to the district centroid are
+  marked `geocode_confidence = district_centroid`.
+
+## Data sources & attribution
+
+* Agmarknet daily prices – Directorate of Marketing & Inspection, via
+  [data.gov.in](https://data.gov.in) (Government Open Data License – India).
+* Minimum Support Prices – CACP / PIB press releases.
+* Geocoding and map tiles – © OpenStreetMap contributors (Nominatim, used within its usage policy).
