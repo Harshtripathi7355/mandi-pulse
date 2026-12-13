@@ -1,0 +1,148 @@
+from __future__ import annotations
+
+import pytest
+
+from entity_resolution.geocode import GeocodeCache, geocode_markets
+from entity_resolution.match_markets import RawMarket, _decision_key, resolve, score
+from entity_resolution.normalize import (
+    has_boilerplate,
+    market_id,
+    normalize_market_name,
+    slug,
+)
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("SIRSA APMC", "sirsa"),
+        ("Fatehabad (F&V)", "fatehabad"),
+        ("Lasalgaon(Niphad)", "lasalgaon niphad"),
+        ("  Kurukshetra   Grain Market ", "kurukshetra"),
+        ("Azadpur Market Yard", "azadpur"),
+        ("", ""),
+        (None, ""),
+    ],
+)
+def test_normalize(raw, expected):
+    assert normalize_market_name(raw) == expected
+
+
+def test_market_id_and_slug():
+    assert market_id("Madhya Pradesh", "Dewas", "Dewas") == "madhya-pradesh__dewas__dewas"
+    assert slug("Lasalgaon(Niphad)") == "lasalgaon-niphad"
+    assert slug("Bélgaum") == "belgaum"
+
+
+def test_has_boilerplate():
+    assert has_boilerplate("Sirsa APMC")
+    assert not has_boilerplate("Lasalgaon(Niphad)")
+
+
+def test_score_exact_after_normalisation():
+    assert score("Sirsa", "SIRSA APMC") == 100
+    assert 75 <= score("Sirsa", "Sirasa") < 100
+    assert score("Sirsa", "Hisar") < 75
+
+
+def _m(market, n=1, state="Haryana", district="Sirsa"):
+    return RawMarket(state, district, market, n)
+
+
+def test_blocking_never_merges_across_districts():
+    aliases, _ = resolve([_m("Sirsa"), _m("Sirsa", district="Hisar")])
+    assert len({a.canonical_market_id for a in aliases}) == 2
+
+
+def test_auto_merge_review_and_singletons():
+    aliases, review = resolve([_m("Sirsa", 10), _m("SIRSA APMC", 3), _m("Sirasa"), _m("Ellenabad")])
+    ids = {a.market: a.canonical_market_id for a in aliases}
+    assert ids["Sirsa"] == ids["SIRSA APMC"] == "haryana__sirsa__sirsa"
+    assert ids["Sirasa"] != ids["Sirsa"]  # in the review band, not auto-merged
+    assert ids["Ellenabad"] == "haryana__sirsa__ellenabad"
+    assert {(p.market_a, p.market_b) for p in review} == {
+        ("Sirasa", "SIRSA APMC"),
+        ("Sirasa", "Sirsa"),
+    }
+
+
+def test_review_queue_skips_pairs_merged_transitively():
+    decisions = {_decision_key("Haryana", "Sirsa", "Sirasa", "Sirsa"): True}
+    aliases, review = resolve([_m("Sirsa"), _m("SIRSA APMC"), _m("Sirasa")], decisions=decisions)
+    assert len({a.canonical_market_id for a in aliases}) == 1
+    assert review == []
+
+
+def test_human_no_overrides_auto_merge():
+    decisions = {_decision_key("Haryana", "Sirsa", "Sirsa", "SIRSA APMC"): False}
+    aliases, _ = resolve([_m("Sirsa"), _m("SIRSA APMC")], decisions=decisions)
+    assert len({a.canonical_market_id for a in aliases}) == 2
+
+
+def test_canonical_name_prefers_clean_spelling():
+    aliases, _ = resolve([_m("SIRSA APMC", 100), _m("Sirsa", 1)])
+    assert {a.canonical_market_name for a in aliases} == {"Sirsa"}
+
+
+def test_ids_are_stable_across_runs():
+    prev = {_m("Sirsa APMC").key: "haryana__sirsa__old-id"}
+    aliases, _ = resolve([_m("Sirsa", 50), _m("Sirsa APMC", 1)], previous=prev)
+    assert {a.canonical_market_id for a in aliases} == {"haryana__sirsa__old-id"}
+
+
+def test_geocode_uses_cache_state_check_and_fallback(tmp_path):
+    calls = []
+
+    def fake_fetch(q):
+        calls.append(q)
+        if q == "Sirsa, Sirsa, Haryana, India":
+            # wrong state first, right state second
+            return [
+                {"lat": "1", "lon": "1", "address": {"state": "Rajasthan"}},
+                {"lat": "29.53", "lon": "75.03", "address": {"state": "Haryana"}},
+            ]
+        if q.startswith("Nowhere,"):
+            return []
+        if q == "Sirsa, Haryana, India":
+            return [{"lat": "29.5", "lon": "75.0", "address": {"state": "Haryana"}}]
+        return []
+
+    markets = [
+        {
+            "canonical_market_id": "a",
+            "canonical_market_name": "Sirsa",
+            "district": "Sirsa",
+            "state": "Haryana",
+        },
+        {
+            "canonical_market_id": "b",
+            "canonical_market_name": "Nowhere",
+            "district": "Sirsa",
+            "state": "Haryana",
+        },
+    ]
+    cache = GeocodeCache(tmp_path / "cache.csv")
+    rows = geocode_markets(markets, cache, fake_fetch)
+    assert rows[0]["lat"] == 29.53 and rows[0]["geocode_confidence"] == "market"
+    assert rows[1]["geocode_confidence"] == "district_centroid" and rows[1]["lat"] == 29.5
+    cache.save()
+
+    calls.clear()
+    rows2 = geocode_markets(markets, GeocodeCache(tmp_path / "cache.csv"), fake_fetch)
+    assert calls == []  # everything served from the cache
+    assert rows2 == rows
+
+
+def test_geocode_limit_keeps_markets_pending(tmp_path):
+    markets = [
+        {
+            "canonical_market_id": str(i),
+            "canonical_market_name": f"M{i}",
+            "district": "D",
+            "state": "S",
+        }
+        for i in range(3)
+    ]
+    rows = geocode_markets(markets, GeocodeCache(tmp_path / "c.csv"), lambda q: [], limit=1)
+    assert len(rows) == 3
+    assert [r["geocode_confidence"] for r in rows] == ["not_found", "pending", "pending"]

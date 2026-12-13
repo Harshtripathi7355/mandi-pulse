@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_agmarknet__prices
+    description: >
+      Typed and standardised Agmarknet records. Text is trimmed with internal whitespace
+      collapsed; *_key columns are upper-cased join keys. Prices are Rs/quintal.
+      Unparseable dates/prices become NULL here and are quarantined downstream.
+    columns:
+      - name: state_key
+        data_tests: [not_null]
+      - name: market_key
+        data_tests: [not_null]
+      - name: commodity_key
+        data_tests: [not_null]
+      - name: ingest_date
+        data_tests: [not_null]
+      - name: arrival_date
+        description: Trade date parsed from the API's dd/mm/yyyy string (NULL if unparseable).
+  - name: stg_market_aliases
+    description: Raw market spelling -> canonical market (entity-resolution output).
+    columns:
+      - name: canonical_market_id
+        data_tests: [not_null]
+  - name: stg_market_geocodes
+    description: Coordinates per canonical market (only rows with coordinates).
+    columns:
+      - name: canonical_market_id
+        data_tests: [unique, not_null]
+      - name: lat
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 6, max_value: 38}
+      - name: lon
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 68, max_value: 98}

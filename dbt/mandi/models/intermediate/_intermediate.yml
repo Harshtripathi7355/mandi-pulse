@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_prices__resolved
+    description: Records with canonical market (entity resolution) and canonical commodity.
+  - name: int_prices__validated
+    description: Hard data-quality rules; failed_rule is NULL when a row passes.
+    columns:
+      - name: failed_rule
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [unparseable_arrival_date, missing_price, non_positive_price,
+                         min_modal_max_order, arrival_after_ingest]
+  - name: int_prices__deduped
+    description: One passing row per grain, latest capture wins.
+    columns:
+      - name: price_key
+        data_tests: [unique, not_null]
+  - name: int_prices__flagged
+    description: Adds the soft anomaly flag vs the trailing 30-day commodity x state median.
+  - name: int_markets
+    description: One row per canonical market with latest attributes and coordinates.
+    columns:
+      - name: canonical_market_id
+        data_tests: [unique, not_null]

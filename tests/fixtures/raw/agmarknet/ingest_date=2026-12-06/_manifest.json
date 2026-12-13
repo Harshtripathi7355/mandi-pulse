@@ -1,0 +1,12 @@
+{
+  "ingest_date": "2026-12-06",
+  "pages": 1,
+  "parts": [
+    "part-000.json.gz"
+  ],
+  "rows": 72,
+  "source": "agmarknet",
+  "status": "success",
+  "synthetic": true,
+  "total_reported": 72
+}

@@ -13,8 +13,8 @@ build/
 dist/
 
 # data (raw snapshots live on the `raw-snapshots` branch, not main)
-data/
-raw/
+/data/
+/raw/
 *.duckdb
 *.duckdb.wal
 
@@ -36,3 +36,4 @@ airflow/plugins/__pycache__/
 Thumbs.db
 .vscode/
 .idea/
+dbt/mandi/.user.yml

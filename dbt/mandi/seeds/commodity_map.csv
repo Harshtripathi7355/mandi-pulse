@@ -1,0 +1,27 @@
+commodity_key,commodity_canonical,commodity_group,msp_crop_key,is_msp_crop
+WHEAT,Wheat,Cereals,wheat,true
+PADDY(DHAN)(COMMON),Paddy (Common),Cereals,paddy_common,true
+PADDY(COMMON),Paddy (Common),Cereals,paddy_common,true
+PADDY(DHAN)(BASMATI),Paddy (Basmati),Cereals,,false
+RICE,Rice,Cereals,,false
+MAIZE,Maize,Cereals,maize,true
+BAJRA(PEARL MILLET/CUMBU),Bajra,Cereals,bajra,true
+JOWAR(SORGHUM),Jowar,Cereals,jowar_hybrid,true
+RAGI (FINGER MILLET),Ragi,Cereals,ragi,true
+BARLEY (JAU),Barley,Cereals,barley,true
+ARHAR (TUR/RED GRAM)(WHOLE),Tur (Arhar),Pulses,tur,true
+GREEN GRAM (MOONG)(WHOLE),Moong,Pulses,moong,true
+BLACK GRAM (URD BEANS)(WHOLE),Urad,Pulses,urad,true
+BENGAL GRAM(GRAM)(WHOLE),Gram,Pulses,gram,true
+LENTIL (MASUR)(WHOLE),Masur,Pulses,masur,true
+GROUNDNUT,Groundnut,Oilseeds,groundnut,true
+SOYABEAN,Soybean,Oilseeds,soybean_yellow,true
+SUNFLOWER,Sunflower Seed,Oilseeds,sunflower_seed,true
+"SESAMUM(SESAME,GINGELLY,TIL)",Sesamum,Oilseeds,sesamum,true
+NIGER SEED (RAMTIL),Nigerseed,Oilseeds,nigerseed,true
+MUSTARD,Mustard,Oilseeds,rapeseed_mustard,true
+SAFFLOWER,Safflower,Oilseeds,safflower,true
+COTTON,Cotton,Fibres,cotton_medium_staple,true
+ONION,Onion,Vegetables,,false
+TOMATO,Tomato,Vegetables,,false
+POTATO,Potato,Vegetables,,false

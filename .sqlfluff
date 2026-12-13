@@ -1,0 +1,13 @@
+[sqlfluff]
+dialect = duckdb
+templater = jinja
+max_line_length = 110
+# Layout/capitalisation are style; keep lint focused on correctness-ish rules.
+exclude_rules = LT01, LT02, LT05, LT09, CP02, AM04, ST06, RF04, ST05, AL09, AM05, ST07, RF02
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+load_macros_from_path = dbt/mandi/macros
+
+[sqlfluff:templater:jinja:context]
+lookback_days = 3

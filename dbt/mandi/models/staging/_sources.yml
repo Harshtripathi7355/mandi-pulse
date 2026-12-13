@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Bronze layer loaded by ingestion/load_raw.py and ingestion/load_reference.py.
+    tables:
+      - name: agmarknet_prices
+        description: Every API record exactly as received (all text) plus lineage columns.
+        loaded_at_field: "cast(_ingest_date as timestamp)"
+        freshness:
+          warn_after: {count: 2, period: day}
+          error_after: {count: 4, period: day}
+        columns:
+          - name: _ingest_date
+            description: Date the snapshot was captured (not the arrival date of the trade).
+            data_tests: [not_null]
+          - name: _record_hash
+            description: md5 of the original JSON record.
+      - name: ingest_manifests
+        description: One row per captured snapshot (status, rows, pages, checksum).
+      - name: market_aliases
+        description: Entity-resolution output, raw (state, district, market) -> canonical market.
+      - name: market_geocodes
+        description: Geocoding output per canonical market (Nominatim, cached).
+      - name: dbt_test_results
+        description: dbt test outcomes appended after every build (scripts/record_dbt_results.py).

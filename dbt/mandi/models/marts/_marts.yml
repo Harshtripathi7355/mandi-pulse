@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar spine covering all arrival dates, with agricultural season.
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_commodity
+    description: Canonical commodity x variety x grade, with group and MSP mapping.
+    columns:
+      - name: commodity_sk
+        data_tests: [unique, not_null]
+
+  - name: dim_market
+    description: SCD Type 2 market dimension (one row per version of a canonical market).
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [market_id_canonical, valid_from]
+    columns:
+      - name: market_sk
+        data_tests: [unique, not_null]
+
+  - name: fct_mandi_price_daily
+    description: >
+      Daily mandi prices (Rs/quintal). Grain: arrival_date x canonical market x commodity x
+      variety x grade. Incremental (delete+insert on price_key) with a lookback window.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [arrival_date, market_id_canonical, commodity_sk]
+    columns:
+      - name: price_key
+        data_tests: [unique, not_null]
+      - name: market_sk
+        description: Version of the market current when the row was built.
+        data_tests: [not_null]
+      - name: commodity_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_commodity')
+                field: commodity_sk
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: modal_price
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+
+  - name: quarantine_prices
+    description: Rows that failed a hard rule (with failed_rule and detected_at). Never deleted.
+    columns:
+      - name: failed_rule
+        data_tests: [not_null]
+
+  - name: mart_nearby_better_price
+    description: >
+      Best market within the radius for each date x market x commodity, net of an assumed
+      transport cost. net_gain > 0 means the farmer would likely earn more by travelling.
+  - name: mart_below_msp
+    description: >
+      Share of trades below MSP by state x commodity x month. Indicator only: MSP is defined
+      for FAQ grade, mandi trades include all qualities.
+    columns:
+      - name: pct_below_msp
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+  - name: mart_price_dispersion
+    description: Coefficient of variation of modal prices across markets (state x day).
+  - name: mart_data_health_daily
+    description: Pipeline health per snapshot (volume, quarantine, freshness, tests).
+    columns:
+      - name: ingest_date
+        data_tests: [not_null]

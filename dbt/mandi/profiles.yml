@@ -1,0 +1,11 @@
+mandi:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('MANDI_DUCKDB_PATH', '../../data/warehouse/mandi.duckdb') }}"
+      threads: 4
+    ci:
+      type: duckdb
+      path: "{{ env_var('MANDI_DUCKDB_PATH', '../../data/ci/mandi_ci.duckdb') }}"
+      threads: 4

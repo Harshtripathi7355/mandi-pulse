@@ -70,6 +70,35 @@ CREATE TABLE IF NOT EXISTS raw.ingest_manifests (
     manifest_json  VARCHAR,
     _loaded_at     TIMESTAMP
 );
+-- Entity-resolution output: every raw (state, district, market) -> canonical market.
+CREATE TABLE IF NOT EXISTS raw.market_aliases (
+    state                 VARCHAR,
+    district              VARCHAR,
+    market                VARCHAR,
+    canonical_market_id   VARCHAR,
+    canonical_market_name VARCHAR,
+    method                VARCHAR,
+    score                 DOUBLE
+);
+-- Geocoding cache output, keyed by canonical market.
+CREATE TABLE IF NOT EXISTS raw.market_geocodes (
+    canonical_market_id VARCHAR,
+    lat                 DOUBLE,
+    lon                 DOUBLE,
+    geocode_confidence  VARCHAR,
+    geocode_query       VARCHAR
+);
+-- dbt test outcomes, appended after every `dbt build` (scripts/record_dbt_results.py).
+CREATE TABLE IF NOT EXISTS raw.dbt_test_results (
+    run_id        VARCHAR,
+    run_started_at TIMESTAMP,
+    run_date      DATE,
+    unique_id     VARCHAR,
+    test_name     VARCHAR,
+    status        VARCHAR,
+    failures      INTEGER,
+    severity      VARCHAR
+);
 """
 
 

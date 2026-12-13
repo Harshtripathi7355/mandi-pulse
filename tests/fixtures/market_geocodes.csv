@@ -1,0 +1,16 @@
+state,district,market,lat,lon,geocode_confidence
+Haryana,Sirsa,Sirsa,29.534,75.029,fixture
+Haryana,Sirsa,SIRSA APMC,29.534,75.029,fixture
+Haryana,Sirsa,Sirasa,29.534,75.029,fixture
+Haryana,Sirsa,Ellenabad,29.453,74.66,fixture
+Haryana,Sirsa,Kalanwali,29.836,74.971,fixture
+Haryana,Fatehabad,Fatehabad,29.515,75.455,fixture
+Haryana,Fatehabad,Fatehabad (F&V),29.515,75.455,fixture
+Haryana,Hisar,Hisar,29.149,75.721,fixture
+Maharashtra,Nashik,Lasalgaon,20.15,74.233,fixture
+Maharashtra,Nashik,Lasalgaon(Niphad),20.15,74.233,fixture
+Maharashtra,Nashik,Pimpalgaon,20.169,73.988,fixture
+Maharashtra,Nashik,Nashik,19.997,73.79,fixture
+Madhya Pradesh,Indore,Indore,22.719,75.857,fixture
+Madhya Pradesh,Dewas,Dewas,22.966,76.051,fixture
+Madhya Pradesh,Ujjain,Ujjain,23.179,75.785,fixture

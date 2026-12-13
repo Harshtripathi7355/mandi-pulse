@@ -1,0 +1,55 @@
+name: mandi
+version: "0.1.0"
+config-version: 2
+profile: mandi
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Incremental fact: re-process this many days of ingests on every run (late-arriving updates).
+  lookback_days: 3
+  # "Better price nearby" search radius in km.
+  nearby_radius_km: 50
+  # ASSUMPTION (see docs/assumptions.md): road freight cost, Rs per quintal per km.
+  transport_cost_per_qtl_km: 0.25
+  # Anomaly rule: modal price this many times above/below the trailing 30-day median.
+  anomaly_ratio: 5
+  # Price dispersion: minimum markets for a coefficient of variation to be reported.
+  dispersion_min_markets: 3
+
+models:
+  mandi:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  mandi:
+    +schema: seeds
+    msp:
+      +column_types:
+        msp_per_quintal: double
+        valid_from: date
+        valid_to: date
+    commodity_map:
+      +column_types:
+        is_msp_crop: boolean
+
+snapshots:
+  mandi:
+    +target_schema: snapshots
+
+flags:
+  send_anonymous_usage_stats: false

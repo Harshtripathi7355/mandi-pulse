@@ -1,0 +1,12 @@
+snapshots:
+  - name: snap_markets
+    description: >
+      SCD Type 2 history of canonical market attributes. When Agmarknet moves a market to a
+      different district/state (or geocoding improves), a new version row is opened and the
+      old one is closed, so past facts keep the attributes they had.
+    relation: ref('int_markets')
+    config:
+      unique_key: canonical_market_id
+      strategy: check
+      check_cols: [market_name_canonical, district_name, state_name, lat, lon]
+      hard_deletes: ignore
