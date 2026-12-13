@@ -9,6 +9,7 @@ on:
         description: "data.gov.in resource id"
         required: true
         default: "9ef84268-d588-465a-a308-a864a43d0070"
+  # A push touching this file re-runs it (e.g. after the API key secret is added).
   push:
     branches: [main]
     paths: [".github/workflows/api_recon.yml"]

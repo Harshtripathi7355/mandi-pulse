@@ -18,6 +18,7 @@ on:
         description: "Ingest date (YYYY-MM-DD). Empty = today in IST."
         required: false
         default: ""
+  # A push touching this file re-runs it (e.g. after the API key secret is added).
   push:
     branches: [main]
     paths:
