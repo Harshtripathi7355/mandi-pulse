@@ -1,0 +1,38 @@
+# secrets
+.env
+*.env.local
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# data (raw snapshots live on the `raw-snapshots` branch, not main)
+data/
+raw/
+*.duckdb
+*.duckdb.wal
+
+# dbt
+dbt/mandi/target/
+dbt/mandi/dbt_packages/
+dbt/mandi/logs/
+logs/
+
+# airflow
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# notebooks
+.ipynb_checkpoints/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,55 @@
+[project]
+name = "mandi-pulse"
+version = "0.1.0"
+description = "Mandi Price Intelligence: a historical, entity-resolved warehouse of Agmarknet mandi prices."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "httpx>=0.27",
+    "tenacity>=8.2",
+    "duckdb>=1.1",
+    "python-dotenv>=1.0",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "rapidfuzz>=3.9",
+]
+
+[project.optional-dependencies]
+dbt = [
+    "dbt-core>=1.9,<1.11",
+    "dbt-duckdb>=1.9,<1.11",
+]
+app = [
+    "streamlit>=1.38",
+    "pydeck>=0.9",
+    "plotly>=5.22",
+]
+dev = [
+    "pytest>=8",
+    "respx>=0.21",
+    "ruff>=0.6",
+    "sqlfluff>=3.1",
+    "pre-commit>=3.7",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ingestion", "entity_resolution", "app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["dbt/mandi/dbt_packages", "dbt/mandi/target", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["ingestion/tests", "entity_resolution/tests", "tests"]
+addopts = "-q"

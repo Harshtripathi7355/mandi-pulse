@@ -1,0 +1,100 @@
+name: daily-snapshot
+
+# Always-on capture of the data.gov.in "Current Daily Price" API.
+# The API keeps no history, so every day that is not captured is lost.
+# Snapshots are committed to the orphan branch `raw-snapshots`
+# (layout: agmarknet/ingest_date=YYYY-MM-DD/part-000.json.gz + _manifest.json),
+# keeping `main` free of data commits.
+
+on:
+  schedule:
+    # Two runs a day (IST = UTC+5:30). Both write the same ingest_date partition; the
+    # later run overwrites the earlier one, and an empty response never overwrites.
+    - cron: "17 7 * * *"    # 12:47 IST
+    - cron: "43 16 * * *"   # 22:13 IST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Ingest date (YYYY-MM-DD). Empty = today in IST."
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily_snapshot.yml"
+      - "ingestion/agmarknet_client.py"
+      - "ingestion/snapshot.py"
+      - "ingestion/raw_zone.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Check secret
+        run: |
+          if [ -z "$DATA_GOV_IN_API_KEY" ]; then
+            echo "::error::Repository secret DATA_GOV_IN_API_KEY is not set (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - name: Check out raw-snapshots branch
+        env:
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          if git ls-remote --exit-code --heads "$REPO_URL" raw-snapshots >/dev/null; then
+            git clone --depth 1 --branch raw-snapshots "$REPO_URL" data/raw
+          else
+            mkdir -p data/raw
+            git -C data/raw init -b raw-snapshots
+            git -C data/raw remote add origin "$REPO_URL"
+            printf '# raw-snapshots\n\nDaily raw captures written by the daily-snapshot workflow. Do not edit by hand.\n' > data/raw/README.md
+          fi
+
+      - name: Capture snapshot
+        id: snap
+        run: |
+          python -m ingestion.snapshot --raw-dir data/raw ${{ inputs.date && format('--date {0}', inputs.date) || '' }} | tee snapshot.log
+
+      - name: Commit snapshot
+        if: always() && steps.snap.outcome == 'success'
+        run: |
+          cd data/raw
+          git config user.name "mandi-pulse-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change in snapshot."
+            exit 0
+          fi
+          git commit -m "snapshot: $(ls -d agmarknet/ingest_date=* | tail -1 | cut -d= -f2) $(tail -1 ../../snapshot.log)"
+          for i in 1 2 3 4; do
+            git push origin raw-snapshots && break
+            sleep $((i * 10))
+            git pull --rebase origin raw-snapshots || true
+          done
+
+      - name: Job summary
+        if: always()
+        run: |
+          echo "### Snapshot" >> "$GITHUB_STEP_SUMMARY"
+          tail -5 snapshot.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no log" >> "$GITHUB_STEP_SUMMARY"
