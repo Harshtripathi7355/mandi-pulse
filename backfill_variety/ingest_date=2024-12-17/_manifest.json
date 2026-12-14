@@ -1,0 +1,32 @@
+{
+  "backfill_for_arrival_date": "2024-12-17",
+  "checksum_sha256": "b1e839f2d1767aa0fac2e81fb0b845c81fb408f7ad00168ad558ddcfac91793a",
+  "filters": {
+    "commodity_field": "Commodity",
+    "date_field": "Arrival_Date",
+    "date_format": "%d/%m/%Y"
+  },
+  "finished_at": "2026-12-14T07:20:05.240189+00:00",
+  "ingest_date": "2024-12-17",
+  "pages": 9,
+  "parts": [
+    "part-000.json.gz"
+  ],
+  "resource_id": "35985678-0d79-46b4-9ed6-6f13308a1d24",
+  "rows": 4118,
+  "rows_per_commodity": {
+    "Cotton": 215,
+    "Mustard": 176,
+    "Onion": 796,
+    "Paddy(Common)": 0,
+    "Paddy(Dhan)(Common)": 473,
+    "Potato": 760,
+    "Soyabean": 355,
+    "Tomato": 756,
+    "Wheat": 587
+  },
+  "source": "backfill_variety",
+  "started_at": "2026-12-14T07:18:52.737100+00:00",
+  "status": "success",
+  "total_reported": 4118
+}
