@@ -9,9 +9,9 @@
 [![ci](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![daily-snapshot](../../actions/workflows/daily_snapshot.yml/badge.svg)](../../actions/workflows/daily_snapshot.yml)
 
-**Status (Dec 2026):** the full pipeline is built and tested end to end on synthetic fixtures;
-daily capture of the real API is wired up. The numbers in [Key numbers](#key-numbers) are
-filled in only from real captured data, so they are empty until history accumulates.
+**Status (Dec 2026):** the full pipeline has run end to end on real data: 1 Jan 2024 to
+16 Dec 2026, backfilled from the historical data.gov.in resource plus daily captures. See
+[Key numbers](#key-numbers).
 
 ---
 
@@ -118,24 +118,24 @@ quality, `python -m entity_resolution.evaluate sample` writes ~200 pairs to labe
 
 ## Key numbers
 
-Measured from real captures only. Filled in as history accumulates (see
-`docs/data_profile.md`).
+Measured on the real data, full run of 17 Dec 2026 (history 2024-01-01 to 2026-12-16).
 
 | Metric | Value |
 |---|---|
-| Rows processed | – |
-| Days of history captured | – |
-| Raw market names → canonical markets | – |
+| Rows processed | 3,819,782 raw → 3,680,851 in `fct_mandi_price_daily` |
+| Days of history captured | 1,081 |
+| Raw market names → canonical markets | 7,165 → 4,095 (2,171 pairs queued for human review) |
 | Entity-resolution precision / recall / F1 (labelled pairs) | – |
 | dbt models / tests | 17 models · 1 snapshot · 37 data tests (incl. 3 singular) |
-| Rows quarantined | – |
-| Pipeline runtime | – |
+| Rows quarantined | 15,938 |
+| Markets geocoded (market / district centroid / none) | 2,666 / 1,194 / 235 |
+| Pipeline runtime (laptop, full history) | load 4 min · ER 11 s · dbt build 9 min · export 14 s; first geocoding run 41 min (Nominatim 1 req/s, cached after) |
 
 ## Limitations
 
-* History starts on the day capture started; earlier data needs a backfill from the historical
-  data.gov.in resource or Agmarknet reports (not done yet).
-* "Net gain" uses an **unverified placeholder** transport cost (docs/assumptions.md).
+* History starts on 1 Jan 2024 (backfilled from the historical data.gov.in resource); earlier
+  years are not loaded.
+* "Net gain" uses an approximate, sourced transport cost of Rs 0.7 per quintal per km (docs/assumptions.md); loading, mandi fees and the return trip are not included.
 * Below-MSP is an indicator: MSP is defined for FAQ grade, mandi trades include all qualities.
 * Geocoding with Nominatim is approximate; markets that fall back to the district centroid are
   marked `geocode_confidence = district_centroid`.
