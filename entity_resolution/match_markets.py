@@ -88,6 +88,11 @@ class Pair:
     market_a: str
     market_b: str
     score: float
+    # why the pair was not merged automatically: "spelling" (fuzzy score in the review band),
+    # "yard_type" or "numbering" (capped at QUALIFIER_CAP: usually two different yards)
+    reason: str = "spelling"
+    rows_a: int = 0
+    rows_b: int = 0
 
 
 # Upper bound for pairs whose yard-type qualifiers or numbering differ on one side only: they
@@ -109,6 +114,15 @@ def score(a: str, b: str) -> float:
     if num_a != num_b or market_qualifiers(a) != market_qualifiers(b):
         s = min(s, QUALIFIER_CAP)
     return s
+
+
+def review_reason(a: str, b: str) -> str:
+    """Why a review-band pair was not merged: numbering, yard type, or only spelling."""
+    if numeral_tokens(a) != numeral_tokens(b):
+        return "numbering"
+    if market_qualifiers(a) != market_qualifiers(b):
+        return "yard_type"
+    return "spelling"
 
 
 class _UnionFind:
@@ -224,9 +238,10 @@ def resolve(
     decisions = decisions or {}
     previous = previous or {}
 
-    # merge exact duplicates (same key) by summing rows
+    # merge exact duplicates (same key) by summing rows; sorted so that the spelling kept for
+    # names differing only in case ("JASDAN APMC" / "Jasdan APMC") does not depend on input order
     merged: dict[tuple, RawMarket] = {}
-    for m in markets:
+    for m in sorted(markets, key=lambda m: (m.key, m.market, m.state, m.district)):
         if m.key in merged:
             old = merged[m.key]
             merged[m.key] = RawMarket(old.state, old.district, old.market, old.n_rows + m.n_rows)
@@ -239,7 +254,6 @@ def resolve(
 
     uf = _UnionFind(merged)
     best_score: dict[tuple, float] = collections.defaultdict(float)
-    method_of: dict[tuple, str] = {}
     candidates: list[tuple[RawMarket, RawMarket, float]] = []
     for members in blocks.values():
         members.sort(key=lambda m: m.key)
@@ -259,12 +273,20 @@ def resolve(
         if uf.find(a.key) != uf.find(b.key):
             uf.union(a.key, b.key)
             for m in (a, b):
-                method_of.setdefault(m.key, "district_merge")
                 best_score[m.key] = max(best_score[m.key], 100.0)
 
     # only ask a human about pairs that did not end up merged transitively
     review_pairs = [
-        Pair(a.state, a.district, a.market, b.market, sc)
+        Pair(
+            a.state,
+            a.district,
+            a.market,
+            b.market,
+            sc,
+            review_reason(a.market, b.market),
+            a.n_rows,
+            b.n_rows,
+        )
         for a, b, sc in candidates
         if uf.find(a.key) != uf.find(b.key)
     ]
@@ -296,8 +318,8 @@ def resolve(
                 method = "singleton"
             elif m is rep:
                 method = "representative"
-            elif m.key in method_of and best_score.get(m.key, 0) >= 100:
-                method = method_of[m.key]
+            elif m.block != rep.block:  # linked through a renamed or split district
+                method = "district_merge"
             else:
                 method = "fuzzy_merge"
             aliases.append(
@@ -312,7 +334,8 @@ def resolve(
                 )
             )
     aliases.sort(key=lambda a: (a.state, a.district, a.market))
-    review_pairs.sort(key=lambda p: (-p.score, p.state, p.district))
+    # spelling variants first: they are the pairs most likely to be the same market
+    review_pairs.sort(key=lambda p: (p.reason != "spelling", -p.score, p.state, p.district))
     return aliases, review_pairs
 
 
@@ -383,9 +406,33 @@ def write_outputs(aliases: list[Alias], pairs: list[Pair], out_dir: Path) -> Non
             )
     with open(out_dir / "review_queue.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["state", "district", "market_a", "market_b", "score", "decision"])
+        w.writerow(
+            [
+                "state",
+                "district",
+                "market_a",
+                "market_b",
+                "score",
+                "reason",
+                "rows_a",
+                "rows_b",
+                "decision",
+            ]
+        )
         for p in pairs:
-            w.writerow([p.state, p.district, p.market_a, p.market_b, p.score, ""])
+            w.writerow(
+                [
+                    p.state,
+                    p.district,
+                    p.market_a,
+                    p.market_b,
+                    p.score,
+                    p.reason,
+                    p.rows_a,
+                    p.rows_b,
+                    "",
+                ]
+            )
 
 
 def main(argv: list[str] | None = None) -> int:

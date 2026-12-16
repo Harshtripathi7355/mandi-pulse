@@ -154,6 +154,15 @@ def test_auto_merge_review_and_singletons():
     }
 
 
+def test_review_queue_reason_and_order():
+    _, review = resolve([_m("Bhopal", 50), _m("Bhopal(F&V)", 5), _m("Sirsa", 9), _m("Sirasa", 2)])
+    assert [(p.reason, p.market_a, p.market_b) for p in review] == [
+        ("spelling", "Sirasa", "Sirsa"),
+        ("yard_type", "Bhopal", "Bhopal(F&V)"),
+    ]
+    assert (review[0].rows_a, review[0].rows_b) == (2, 9)
+
+
 def test_review_queue_skips_pairs_merged_transitively():
     decisions = {_decision_key("Haryana", "Sirsa", "Sirasa", "Sirsa"): True}
     aliases, review = resolve([_m("Sirsa"), _m("SIRSA APMC"), _m("Sirasa")], decisions=decisions)
@@ -267,3 +276,18 @@ def test_evaluation_metrics_and_sampling():
     sample = sample_pairs(pairs, 4)
     assert len(sample) == 4
     assert sample == sorted(sample, key=lambda p: -p[2])
+
+
+def test_output_does_not_depend_on_input_order():
+    markets = [
+        _m("JASDAN APMC", 3, "Gujarat", "Rajkot"),
+        _m("Jasdan APMC", 3, "Gujarat", "Rajkot"),
+        _m("Jasdan", 9, "Gujarat", "Rajkot"),
+        _m("Gokak", 1, "Karnataka", "Belgaum"),
+        _m("Athani", 1, "Karnataka", "Belgaum"),
+        _m("Gokak APMC", 1, "Karnataka", "Belagavi"),
+        _m("Athani", 1, "Karnataka", "Belagavi"),
+    ]
+    first = resolve(markets)
+    assert resolve(list(reversed(markets))) == first
+    assert resolve(markets[3:] + markets[:3]) == first
