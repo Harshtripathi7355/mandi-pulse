@@ -2,14 +2,16 @@
 
 Pipeline
 --------
-1. **Blocking** – only names within the same (state, district) are compared; this keeps the
-   comparison count to sum(n_d^2) over districts instead of n^2 over India.
+1. **Blocking** – only names within the same (state, district) are fuzzy-compared; this keeps
+   the comparison count to sum(n_d^2) over districts instead of n^2 over India.
 2. **Scoring** – on normalised names (normalize.py): exact normalised match = 100, else
    ``0.6 * token_sort_ratio + 0.4 * partial_ratio`` (rapidfuzz).
 3. **Decisions** – score >= ``auto`` merges; ``review`` <= score < ``auto`` goes to the review
    queue; lower stays separate. Human decisions in ``review_decisions.csv`` (Y/N) override.
-4. **Clustering** – union-find over merge edges.
-5. **Stable ids** – a cluster keeps the canonical id its members had in the previous run, so ids
+4. **Renamed districts** – an exact-match pass across districts of one state links the same
+   market under a renamed or carved-out district (``district_merges``).
+5. **Clustering** – union-find over merge edges.
+6. **Stable ids** – a cluster keeps the canonical id its members had in the previous run, so ids
    do not churn when a new spelling becomes the most frequent one.
 
 Usage::
@@ -154,6 +156,63 @@ def load_previous(path: Path) -> dict[tuple[str, str, str], str]:
         }
 
 
+# Two districts of one state are treated as the same area (a rename, or a district carved out
+# of another) when at least this many market names match exactly after normalisation.
+MIN_SHARED_DISTRICT_NAMES = 2
+
+
+def _signature(m: RawMarket) -> tuple | None:
+    """Exact-match key for the cross-district pass: normalised name, yard type and numbering."""
+    name = normalize_market_name(m.market)
+    if not name:
+        return None
+    return (m.block[0], name, market_qualifiers(m.market), numeral_tokens(m.market))
+
+
+def district_merges(
+    markets: list[RawMarket],
+    decisions: dict[tuple, bool] | None = None,
+    min_shared: int = MIN_SHARED_DISTRICT_NAMES,
+) -> list[tuple[RawMarket, RawMarket]]:
+    """Pairs of the same market recorded under two districts of the same state.
+
+    Blocking on district splits a market's history when its district is renamed ("Belgaum" ->
+    "Belagavi") or carved out ("Raigarh" -> "Sarangarh Bilaigarh"). Two districts are linked
+    only if they share at least ``min_shared`` exactly matching market names, so one common
+    town name in two unrelated districts is never enough. Within linked districts, only exact
+    matches (same normalised name, yard type and numbering) are merged. A human "N" decision
+    with ``district`` written as ``"<district a>|<district b>"`` vetoes a pair.
+    """
+    decisions = decisions or {}
+    by_sig: dict[tuple, dict[str, list[RawMarket]]] = collections.defaultdict(
+        lambda: collections.defaultdict(list)
+    )
+    for m in markets:
+        sig = _signature(m)
+        if sig is not None:
+            by_sig[sig][m.block[1]].append(m)
+
+    shared: collections.Counter = collections.Counter()
+    for districts in by_sig.values():
+        for d1, d2 in combinations(sorted(districts), 2):
+            shared[(d1, d2)] += 1
+
+    pairs: list[tuple[RawMarket, RawMarket]] = []
+    for districts in by_sig.values():
+        for d1, d2 in combinations(sorted(districts), 2):
+            if shared[(d1, d2)] < min_shared:
+                continue
+            for a in districts[d1]:
+                for b in districts[d2]:
+                    vetoed = any(
+                        decisions.get(_decision_key(a.state, pair, a.market, b.market)) is False
+                        for pair in (f"{d1}|{d2}", f"{d2}|{d1}")
+                    )
+                    if not vetoed:
+                        pairs.append((a, b))
+    return pairs
+
+
 def resolve(
     markets: list[RawMarket],
     *,
@@ -178,13 +237,12 @@ def resolve(
     for m in merged.values():
         blocks[m.block].append(m)
 
-    aliases: list[Alias] = []
-    review_pairs: list[Pair] = []
+    uf = _UnionFind(merged)
+    best_score: dict[tuple, float] = collections.defaultdict(float)
+    method_of: dict[tuple, str] = {}
+    candidates: list[tuple[RawMarket, RawMarket, float]] = []
     for members in blocks.values():
         members.sort(key=lambda m: m.key)
-        uf = _UnionFind(m.key for m in members)
-        best_score: dict[tuple, float] = collections.defaultdict(float)
-        candidates: list[tuple[RawMarket, RawMarket, float]] = []
         for a, b in combinations(members, 2):
             s = score(a.market, b.market)
             decided = decisions.get(_decision_key(a.state, a.district, a.market, b.market))
@@ -195,52 +253,64 @@ def resolve(
             elif decided is None and s >= review:
                 candidates.append((a, b, s))
 
-        # only ask a human about pairs that did not end up merged transitively
-        review_pairs.extend(
-            Pair(a.state, a.district, a.market, b.market, sc)
-            for a, b, sc in candidates
-            if uf.find(a.key) != uf.find(b.key)
+    # Second pass: the same market under a renamed or newly carved-out district
+    # ("Belgaum" -> "Belagavi", "Raigarh" -> "Sarangarh Bilaigarh").
+    for a, b in district_merges(list(merged.values()), decisions):
+        if uf.find(a.key) != uf.find(b.key):
+            uf.union(a.key, b.key)
+            for m in (a, b):
+                method_of.setdefault(m.key, "district_merge")
+                best_score[m.key] = max(best_score[m.key], 100.0)
+
+    # only ask a human about pairs that did not end up merged transitively
+    review_pairs = [
+        Pair(a.state, a.district, a.market, b.market, sc)
+        for a, b, sc in candidates
+        if uf.find(a.key) != uf.find(b.key)
+    ]
+
+    clusters: dict[tuple, list[RawMarket]] = collections.defaultdict(list)
+    for key in sorted(merged):
+        clusters[uf.find(key)].append(merged[key])
+
+    aliases: list[Alias] = []
+    used_ids: set[str] = set()
+    for cluster in sorted(clusters.values(), key=lambda c: min(m.key for m in c)):
+        # canonical display name: prefer a spelling without boilerplate (APMC, F&V ...),
+        # then the most rows, then the shortest, then alphabetical
+        rep = sorted(
+            cluster,
+            key=lambda m: (has_boilerplate(m.market), -m.n_rows, len(m.market), m.market),
+        )[0]
+        canon_name = display_name(" ".join(rep.market.split()))
+        prev_ids = collections.Counter(previous[m.key] for m in cluster if m.key in previous)
+        canon_id = next(
+            (pid for pid, _ in prev_ids.most_common() if pid not in used_ids),
+            market_id(rep.state, rep.district, canon_name),
         )
-
-        clusters: dict[tuple, list[RawMarket]] = collections.defaultdict(list)
-        for m in members:
-            clusters[uf.find(m.key)].append(m)
-
-        used_ids: set[str] = set()
-        for cluster in sorted(clusters.values(), key=lambda c: min(m.key for m in c)):
-            # canonical display name: prefer a spelling without boilerplate (APMC, F&V ...),
-            # then the most rows, then the shortest, then alphabetical
-            rep = sorted(
-                cluster,
-                key=lambda m: (has_boilerplate(m.market), -m.n_rows, len(m.market), m.market),
-            )[0]
-            canon_name = display_name(" ".join(rep.market.split()))
-            prev_ids = collections.Counter(previous[m.key] for m in cluster if m.key in previous)
-            canon_id = next(
-                (pid for pid, _ in prev_ids.most_common() if pid not in used_ids),
-                market_id(rep.state, rep.district, canon_name),
-            )
-            if canon_id in used_ids:  # e.g. a previous cluster was split by a "N" decision
-                canon_id = market_id(rep.state, rep.district, rep.market)
-            used_ids.add(canon_id)
-            for m in cluster:
-                if len(cluster) == 1:
-                    method = "singleton"
-                elif m is rep:
-                    method = "representative"
-                else:
-                    method = "fuzzy_merge"
-                aliases.append(
-                    Alias(
-                        state=m.state,
-                        district=m.district,
-                        market=m.market,
-                        canonical_market_id=canon_id,
-                        canonical_market_name=canon_name,
-                        method=method,
-                        score=best_score.get(m.key, 100.0),
-                    )
+        if canon_id in used_ids:  # e.g. a previous cluster was split by a "N" decision
+            canon_id = market_id(rep.state, rep.district, rep.market)
+        used_ids.add(canon_id)
+        for m in cluster:
+            if len(cluster) == 1:
+                method = "singleton"
+            elif m is rep:
+                method = "representative"
+            elif m.key in method_of and best_score.get(m.key, 0) >= 100:
+                method = method_of[m.key]
+            else:
+                method = "fuzzy_merge"
+            aliases.append(
+                Alias(
+                    state=m.state,
+                    district=m.district,
+                    market=m.market,
+                    canonical_market_id=canon_id,
+                    canonical_market_name=canon_name,
+                    method=method,
+                    score=best_score.get(m.key, 100.0),
                 )
+            )
     aliases.sort(key=lambda a: (a.state, a.district, a.market))
     review_pairs.sort(key=lambda p: (-p.score, p.state, p.district))
     return aliases, review_pairs

@@ -77,6 +77,62 @@ def test_blocking_never_merges_across_districts():
     assert len({a.canonical_market_id for a in aliases}) == 2
 
 
+def test_renamed_district_links_same_markets():
+    # Belgaum was renamed Belagavi: the same mandis appear under both district names
+    old = [_m(x, 5, "Karnataka", "Belgaum") for x in ("Gokak APMC", "Athani", "Bailahongal")]
+    new = [_m(x, 5, "Karnataka", "Belagavi") for x in ("Gokak", "Athani APMC", "Nippani")]
+    aliases, review = resolve(old + new)
+    ids = {(a.district, a.market): a.canonical_market_id for a in aliases}
+    assert ids[("Belgaum", "Gokak APMC")] == ids[("Belagavi", "Gokak")]
+    assert ids[("Belgaum", "Athani")] == ids[("Belagavi", "Athani APMC")]
+    # names found in one district only stay separate
+    assert len(set(ids.values())) == 4
+    methods = {(a.district, a.market): a.method for a in aliases}
+    assert "district_merge" in {methods[("Belgaum", "Gokak APMC")], methods[("Belagavi", "Gokak")]}
+    assert review == []
+
+
+def test_district_merge_needs_shared_names_yard_type_and_numbering():
+    # one common town name is not enough to link two districts
+    aliases, _ = resolve([_m("Rampur", 1, "UP", "A"), _m("Rampur", 1, "UP", "B")])
+    assert len({a.canonical_market_id for a in aliases}) == 2
+    # linked districts, but different yard type or numbering: never merged across districts
+    markets = [
+        _m("Gokak", 1, "K", "Belgaum"),
+        _m("Athani", 1, "K", "Belgaum"),
+        _m("Nandgad(F&V)", 1, "K", "Belgaum"),
+        _m("Kudchi I", 1, "K", "Belgaum"),
+        _m("Gokak", 1, "K", "Belagavi"),
+        _m("Athani", 1, "K", "Belagavi"),
+        _m("Nandgad", 1, "K", "Belagavi"),
+        _m("Kudchi II", 1, "K", "Belagavi"),
+    ]
+    aliases, _ = resolve(markets)
+    assert len({a.canonical_market_id for a in aliases}) == 6
+    # different states are never linked
+    aliases, _ = resolve(
+        [_m(x, 1, "S1", "D") for x in ("Gokak", "Athani")]
+        + [_m(x, 1, "S2", "D") for x in ("Gokak", "Athani")]
+    )
+    assert len({a.canonical_market_id for a in aliases}) == 4
+
+
+def test_district_merge_veto_and_stable_ids():
+    markets = [
+        _m("Gokak", 9, "Karnataka", "Belgaum"),
+        _m("Athani", 1, "Karnataka", "Belgaum"),
+        _m("Gokak", 1, "Karnataka", "Belagavi"),
+        _m("Athani", 1, "Karnataka", "Belagavi"),
+    ]
+    veto = {_decision_key("Karnataka", "Belagavi|Belgaum", "Athani", "Athani"): False}
+    aliases, _ = resolve(markets, decisions=veto)
+    assert len({a.canonical_market_id for a in aliases}) == 3
+    prev = {_m("Gokak", 1, "Karnataka", "Belagavi").key: "karnataka__belagavi__gokak"}
+    aliases, _ = resolve(markets, previous=prev)
+    gokak = {a.canonical_market_id for a in aliases if a.market == "Gokak"}
+    assert gokak == {"karnataka__belagavi__gokak"}
+
+
 def test_state_names_seed_unifies_source_spellings():
     # the daily API says "Keralam", the historical resource "Kerala": one block, one state
     names = load_state_names()
