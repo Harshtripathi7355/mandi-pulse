@@ -15,7 +15,20 @@ Sections still marked _pending_ have not been measured yet.
 - [x] Price distribution per commodity (one day)
 - [x] Historical resource: id, filter support, coverage
 - [ ] Rate limits: none hit so far (see "Access" for hung requests)
-- [ ] Terms of use (Government Open Data License – India) and exact attribution text
+- [x] Terms of use (Government Open Data License – India) and exact attribution text (below)
+
+## Licence and attribution (2026-12-16)
+
+The data.gov.in resources are published under the Government Open Data License – India
+(GODL-India, notified in the Gazette of India; licence page
+https://data.gov.in/government-open-data-license-india). Its attribution clause, as quoted on the
+OpenStreetMap wiki page "Open Geospatial Data from Government of India" (data.gov.in itself
+refuses connections from outside India, so the gazette PDF was not opened here): *"The user must
+acknowledge the provider, source, and license of data by explicitly publishing the attribution
+statement"*, including the DOI, URL or URI of the data concerned. The README's "Data sources &
+attribution" section names the provider (Directorate of Marketing & Inspection), the source
+(data.gov.in), the licence and the URL of both resources. Check the wording against the gazette
+PDF from a machine in India before publishing the app.
 
 ## Access (2026-12-13)
 
@@ -138,8 +151,9 @@ Seasons still running (2026-27) cover only the months up to 2026-12-13.
 ## Entity resolution on the full history (2026-12-16)
 
 7,164 raw (state, district, market) names resolve to **3,785 canonical markets**:
-2,953 spellings merged inside their district (mostly `X` vs `X APMC` vs `APMC X`), 426 linked
-across districts, 2,171 pairs left for human review.
+2,996 spellings merged inside their district (mostly `X` vs `X APMC` vs `APMC X`), 383 linked
+across districts, 2,171 pairs left for human review (1,213 spelling variants, 938 different yard
+types, 20 different numbering; the queue lists spelling variants first).
 
 The history showed a problem one day of data could not: **districts change.** 351 market names
 appeared under two districts of the same state, because the district was renamed

@@ -101,7 +101,8 @@ Other targets: `make ingest` (capture now), `make geocode` (Nominatim, cached, 1
 `make docs` (dbt docs site), `make backfill`. On Windows every target is available as
 `.\tasks.ps1 <target>`.
 
-Entity-resolution workflow: `make er` writes `entity_resolution/output/review_queue.csv`;
+Entity-resolution workflow: `make er` writes `entity_resolution/output/review_queue.csv`
+(spelling variants first; `reason` says why a pair was not merged automatically);
 copy decided rows (Y/N) into `entity_resolution/review_decisions.csv` and re-run. Markets whose
 district was renamed or split are linked automatically (ADR-004); to undo one such link, add a
 row with `district` set to `<district a>|<district b>` (no spaces around `|`) and decision `N`. To measure
@@ -148,7 +149,11 @@ first daily capture). Details in [docs/data_profile.md](docs/data_profile.md).
 
 ## Data sources & attribution
 
-* Agmarknet daily prices – Directorate of Marketing & Inspection, via
-  [data.gov.in](https://data.gov.in) (Government Open Data License – India).
+* Agmarknet prices – Directorate of Marketing & Inspection, via [data.gov.in](https://data.gov.in),
+  licensed under the [Government Open Data License – India](https://data.gov.in/government-open-data-license-india)
+  (GODL-India). Resources used: "Current Daily Price of Various Commodities from Various
+  Markets (Mandi)", https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070, and
+  "Variety-wise Daily Market Prices Data of Commodity",
+  https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24.
 * Minimum Support Prices – CACP / PIB press releases.
 * Geocoding and map tiles – © OpenStreetMap contributors (Nominatim, used within its usage policy).
