@@ -55,7 +55,7 @@ def check_api_health() -> dict:
 
 
 def sync_raw_snapshots() -> str:
-    """Pull the always-on GitHub Actions captures (branch raw-snapshots) into the raw zone."""
+    """Pull the captures pushed to branch raw-snapshots into the raw zone."""
     target = raw_dir()
     if target.exists() and any(target.iterdir()) and not (target / ".git").exists():
         msg = f"{target} holds local captures (not a raw-snapshots checkout); sync skipped"
@@ -82,7 +82,7 @@ def sync_raw_snapshots() -> str:
 
 
 def extract_snapshot(ds: str) -> str:
-    """Capture the API for ``ds`` unless the GitHub Actions collector already did.
+    """Capture the API for ``ds`` unless the scheduled capture already did.
 
     The API only serves the current window, so a capture is only attempted when ``ds`` is the
     current IST date; for past dates (backfills) the partition must already exist.

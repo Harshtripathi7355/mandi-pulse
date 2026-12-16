@@ -15,7 +15,20 @@ Sections still marked _pending_ have not been measured yet.
 - [x] Price distribution per commodity (one day)
 - [x] Historical resource: id, filter support, coverage
 - [ ] Rate limits: none hit so far (see "Access" for hung requests)
-- [ ] Terms of use (Government Open Data License – India) and exact attribution text
+- [x] Terms of use (Government Open Data License – India) and exact attribution text (below)
+
+## Licence and attribution (2026-12-16)
+
+The data.gov.in resources are published under the Government Open Data License – India
+(GODL-India, notified in the Gazette of India; licence page
+https://data.gov.in/government-open-data-license-india). Its attribution clause, as quoted on the
+OpenStreetMap wiki page "Open Geospatial Data from Government of India" (data.gov.in itself
+refuses connections from outside India, so the gazette PDF was not opened here): *"The user must
+acknowledge the provider, source, and license of data by explicitly publishing the attribution
+statement"*, including the DOI, URL or URI of the data concerned. The README's "Data sources &
+attribution" section names the provider (Directorate of Marketing & Inspection), the source
+(data.gov.in), the licence and the URL of both resources. Check the wording against the gazette
+PDF from a machine in India before publishing the app.
 
 ## Access (2026-12-13)
 
@@ -89,4 +102,72 @@ Grade, Market, Max_Price, Min_Price, Modal_Price, State, Variety`; filters on `C
 2026-12-10, 711 for 2026-12-11), so it can also fill days the daily capture missed.
 
 Backfill scope (plan, Phase 1): Wheat, Paddy (both spellings), Onion, Tomato, Potato,
-Soybean, Mustard, Cotton, 2024-01-01 to 2026-12-12. Results: _pending (backfill running)_.
+Soybean, Mustard, Cotton, 2024-01-01 to 2026-12-12.
+
+## Backfill results (measured 2026-12-16)
+
+The backfill finished on 2026-12-14: 1,077 daily partitions on `raw-snapshots`
+(`backfill_variety/`), no day missing.
+
+| Commodity (as the source spells it) | Rows | Days | States | Market names |
+|---|---|---|---|---|
+| Onion | 735,949 | 1,077 | 30 | 2,893 |
+| Wheat | 702,995 | 1,077 | 18 | 3,061 |
+| Potato | 700,201 | 1,077 | 31 | 2,702 |
+| Tomato | 693,447 | 1,077 | 30 | 2,880 |
+| Soyabean | 260,028 | 1,077 | 14 | 1,656 |
+| Mustard | 225,745 | 1,077 | 18 | 1,621 |
+| Paddy(Dhan)(Common) | 203,496 | 676 | 22 | 1,213 |
+| Paddy(Common) | 179,954 | 407 | 24 | 1,595 |
+| Cotton | 100,582 | 1,077 | 13 | 977 |
+| **Total** | **3,802,397** | 1,077 | | 7,215 (state, district, market) |
+
+Rows per day: median 3,635, lowest 855 (2024-03-24), highest 8,405. The paddy spelling
+switches from `Paddy(Dhan)(Common)` to `Paddy(Common)` partway through; the commodity map seed
+treats both as one crop.
+
+Through the whole pipeline (backfill plus the 2026-12-13 daily capture, 3,811,411 raw rows):
+
+| Step | Rows |
+|---|---|
+| Quarantined: `min <= modal <= max` violated | 13,946 |
+| Quarantined: price missing or <= 0 | 1,992 |
+| Collapsed as duplicates of the same grain (latest capture wins) | 135,464 |
+| Fact rows (`fct_mandi_price_daily`) | 3,660,009 |
+| Flagged as price anomalies (5x the trailing 30-day median) | 9,901 |
+
+Share of trades below MSP (all grades, so an indicator only; see assumptions.md):
+
+| Crop | Season | Trades | Below MSP |
+|---|---|---|---|
+| Wheat | RMS 2023-24 / 2024-25 / 2025-26 / 2026-27 | 33,470 / 189,956 / 218,314 / 218,346 | 2.4% / 3.5% / 23.2% / 65.3% |
+| Paddy (Common) | KMS 2023-24 / 2024-25 / 2025-26 / 2026-27 | 75,579 / 110,708 / 124,595 / 55,729 | 38.9% / 43.1% / 47.1% / 34.6% |
+| Soybean | KMS 2023-24 / 2024-25 / 2025-26 / 2026-27 | 50,631 / 84,107 / 79,187 / 23,129 | 88.7% / 97.9% / 52.4% / 7.8% |
+| Mustard | RMS 2023-24 / 2024-25 / 2025-26 / 2026-27 | 17,508 / 71,121 / 74,640 / 52,621 | 74.6% / 57.8% / 28.0% / 9.4% |
+| Cotton | KMS 2023-24 / 2024-25 / 2025-26 / 2026-27 | 18,257 / 33,846 / 32,302 / 13,843 | 32.3% / 49.9% / 64.4% / 11.7% |
+
+Seasons still running (2026-27) cover only the months up to 2026-12-13.
+
+## Entity resolution on the full history (2026-12-16)
+
+7,164 raw (state, district, market) names resolve to **3,785 canonical markets**:
+2,996 spellings merged inside their district (mostly `X` vs `X APMC` vs `APMC X`), 383 linked
+across districts, 2,171 pairs left for human review (1,213 spelling variants, 938 different yard
+types, 20 different numbering; the queue lists spelling variants first).
+
+The history showed a problem one day of data could not: **districts change.** 351 market names
+appeared under two districts of the same state, because the district was renamed
+(Belgaum -> Belagavi, Ahmednagar -> Ahilyanagar, Hoshangabad -> Narmadapuram), spelled two ways
+(Sholapur / Solapur, Jalana / Jalna), or carved out of another (Raigarh -> Sarangarh Bilaigarh,
+Medak -> Siddipet). Blocking on district gave each half its own canonical id, so a market's
+price history was cut in two at the change. The matcher now links two districts when they share
+at least 2 exactly matching market names, and merges only exact matches (same name, yard type
+and numbering) between them. 327 canonical markets now carry history from two or more district
+names, and the canonical market count fell from 4,095 to 3,785. Every linked district pair was
+checked by hand; a few turned out to be source errors rather than renames (Ghazipur
+markets labelled Hapur, Khammam markets labelled Mahbubnagar), and merging those is also right.
+See ADR-004.
+
+Most of the 2,171 review pairs are the same town with a different yard type (`Bhopal` vs
+`Bhopal(F&V)`, `Hosur` vs `Hosur(Uzhavar Sandhai)`), which are capped at 90 on purpose and are
+usually different yards.

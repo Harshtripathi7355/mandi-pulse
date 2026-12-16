@@ -48,17 +48,23 @@ Caveats:
 
 ## MSP values
 
-`seeds/msp.csv` holds KMS 2024-25 to 2026-27 and RMS 2024-25 to 2026-27: 69 rows covering 17
-kharif keys x 3 years and 6 rabi keys x 3 years. On 2026-12-13 **all 69 values were verified**
-against tables published by the Press Information Bureau. No value needed correcting. The
+`seeds/msp.csv` holds KMS 2023-24 to 2026-27 and RMS 2023-24 to 2027-28: 98 rows covering 17
+kharif keys x 4 years and 6 rabi keys x 5 years. On 2026-12-13 **the 69 values for 2024-25 to
+2026-27 were verified** against tables published by the Press Information Bureau. On 2026-12-16
+the 23 values for 2023-24 (which give the backfill, starting 2024-01-01, MSP coverage from its
+first day) and the 6 values for RMS 2027-28 were added and verified the same way. No value needed
+correcting. The
 `source` column of each row names the PIB document the value was read from, plus the CCEA press
 release that announced it.
 
 | Season(s) | Value read from (PIB, Government of India) | CCEA press release |
 |---|---|---|
+| KMS 2023-24 | Note "Significant increase in Minimum Support Price", 29 Feb 2024, column "2023-24*": https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/feb/doc2024229315101.pdf; cross-checked against the press release table | PRID 1930443 (7 Jun 2023) |
+| RMS 2023-24 | The CCEA press release table itself (the Feb 2024 note lists rabi 2024-25 only) | PRID 1868761 (18 Oct 2022) |
 | KMS 2024-25, RMS 2024-25 | Research Unit explainer "A Consistent Increase in MSP", 21 Jun 2024, table "2024-25": https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/jun/doc2024621343301.pdf | KMS: PRID 2026698 (19 Jun 2024); RMS: PRID 1968731 (18 Oct 2023) |
 | KMS 2025-26, RMS 2025-26, RMS 2026-27 | Backgrounder "MSP: From Safety Net to Self-Sufficiency", Oct 2025, tables "MSP 2026-27 / 2025-26" (rabi) and "MSP 2025-26 / 2024-25" (kharif): https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/oct/doc20251010662401.pdf | KMS: PRID 2131983 (28 May 2025); RMS 2025-26: PRID 2065310 (16 Oct 2024); RMS 2026-27: PRID 2173566 (1 Oct 2025) |
 | KMS 2026-27 (and RMS 2026-27 again) | Backgrounder "Empowering India's Annadatas", 5 Jun 2026, table "Minimum Support Prices for all Kharif Crops for Marketing Season 2026-27": https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202665884101.pdf | PRID 2260617 (13 May 2026) |
+| RMS 2027-28 | The CCEA press release table itself; the same values appear in PRID 2316956, and its "RMS 2026-27" column matches the seed | PRID 2316941 (30 Sep 2026) |
 
 The press releases are at `https://www.pib.gov.in/PressReleasePage.aspx?PRID=<id>`. pib.gov.in
 returned HTTP 403 to the automated fetcher used here, so the release pages themselves were not
@@ -77,6 +83,5 @@ its MSP announced 13 May 2026, and marketed from Oct 2026. Variants: paddy commo
 jowar hybrid vs maldandi, and cotton medium vs long staple are separate keys. Each one matches
 the corresponding row of the PIB tables.
 
-Not yet in the seed: RMS 2027-28 (Cabinet approval reported 30 Sep 2026, valid from 1 Apr 2027).
-Arrivals after 2027-03-31 (rabi) and 2027-09-30 (kharif) get no MSP match until new rows are
-added.
+Not yet in the seed: KMS 2027-28 (usually announced in May or June). Kharif arrivals after
+2027-09-30 and rabi arrivals after 2028-03-31 get no MSP match until new rows are added.
