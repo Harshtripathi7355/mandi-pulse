@@ -80,6 +80,7 @@ mart_nearby_better_price · mart_below_msp · mart_price_dispersion · mart_data
 | > 10% of a day quarantined | pipeline | Airflow `quality_gate` fails, alert |
 | source freshness > 2 days / > 4 days | pipeline | dbt source freshness warn / error |
 | unseen market name | info | counted in data health, ER review queue |
+| no daily capture for more than 2 days | app | Data health tab shows a red warning |
 
 ## How to run
 
@@ -113,7 +114,7 @@ quality, `python -m entity_resolution.evaluate sample` writes ~200 pairs to labe
 
 * **pytest**: API client (pagination, retries on 429/5xx/transport errors, error envelopes),
   raw-zone idempotency, loader, entity resolution, geocoding cache/fallback, DAG structure and
-  task gates.
+  task gates, and the app's capture-age and test-run checks.
 * **dbt tests**: uniqueness of the grain, relationships, accepted ranges, row conservation,
   hard rules on the fact, anomaly warnings.
 * **End to end** (`scripts/e2e_fixtures.sh`, in CI): the whole pipeline runs twice on a
@@ -140,6 +141,8 @@ first daily capture). Details in [docs/data_profile.md](docs/data_profile.md).
 
 * History before 2024-01-01, and crops outside the 8 backfilled ones before the first daily
   capture (2026-12-13), is not loaded yet.
+* Capture depends on one laptop in India being on. Days it misses are lost for good; the Data
+  health tab warns once no daily capture has arrived for more than 2 days.
 * 1,742 canonical markets have no coordinates yet (run `make geocode` from a machine that can
   reach Nominatim), so they are missing from the "nearby" comparison.
 * "Net gain" uses an **unverified placeholder** transport cost (docs/assumptions.md).

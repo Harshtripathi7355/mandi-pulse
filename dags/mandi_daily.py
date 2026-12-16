@@ -6,8 +6,9 @@
         -> record_dbt_results -> refresh_health_mart -> quality_gate -> export_app_data
         -> notify_success
 
-Capture is split from processing (ADR-003): GitHub Actions captures the API twice a day even
-when no machine is on; this DAG pulls those captures and does everything else, including
+Capture is split from processing (ADR-003): a scheduled job on a machine in India (or an
+Indian self-hosted Actions runner) pushes captures to the raw-snapshots branch; this DAG pulls
+those captures and does everything else, including
 idempotent backfills (`airflow dags backfill mandi_daily -s 2026-12-01 -e 2026-12-10`).
 """
 
@@ -56,7 +57,7 @@ default_args = {
 with DAG(
     dag_id="mandi_daily",
     description="Agmarknet mandi prices: capture check, load, entity resolution, dbt, gates",
-    # 23:30 IST, after the 22:13 IST GitHub Actions capture
+    # 23:30 IST, after the evening capture
     schedule="30 23 * * *",
     # early enough that backfills of any captured date are possible; catchup stays off
     start_date=pendulum.datetime(2026, 12, 1, tz=IST),

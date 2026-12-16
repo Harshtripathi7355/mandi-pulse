@@ -11,12 +11,18 @@ The app reads marts only – never raw tables.
 from __future__ import annotations
 
 import os
+import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from health_checks import MAX_CAPTURE_AGE_DAYS, capture_age, latest_test_run  # noqa: E402
 
 DATA_DIR = Path(os.environ.get("MANDI_APP_DATA_DIR", Path(__file__).resolve().parent / "data"))
 DEMO = os.environ.get("MANDI_APP_DEMO") == "1"
@@ -65,11 +71,12 @@ if DEMO:
     st.warning("DEMO MODE: the numbers below come from SYNTHETIC test fixtures, not real data.")
 
 health = load("mart_data_health_daily")
+TODAY = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+capture = capture_age(health, TODAY)
 if not health.empty:
-    last = health.sort_values("ingest_date").iloc[-1]
+    latest = capture.latest or pd.to_datetime(health["ingest_date"]).max().date()
     st.caption(
-        f"Latest capture: **{pd.to_datetime(last['ingest_date']).date()}** · "
-        f"{int(last['rows_ingested']):,} rows · {len(health)} days of history"
+        f"Latest daily capture: **{latest}** · {health['ingest_date'].nunique():,} days of history"
     )
 
 farmer_tab, analyst_tab, health_tab, about_tab = st.tabs(
@@ -247,8 +254,24 @@ with health_tab:
         h = health.sort_values("ingest_date").copy()
         h["ingest_date"] = pd.to_datetime(h["ingest_date"])
         last = h.iloc[-1]
+        if capture.stale and not DEMO:
+            since = (
+                f"No daily capture since {capture.latest} ({capture.age_days} days)."
+                if capture.latest
+                else "No daily capture has been loaded yet."
+            )
+            st.error(
+                f"{since} The API keeps no history, so each missed day is lost. Capture has "
+                "to run from an Indian IP address: check the scheduled task on the capture "
+                "machine and its `data/capture.log` (docs/capture_from_india.md)."
+            )
         k = st.columns(4)
-        k[0].metric("Rows in latest capture", f"{int(last['rows_ingested']):,}")
+        k[0].metric(
+            "Days since daily capture",
+            "–" if capture.age_days is None else capture.age_days,
+            help=f"Today ({TODAY}, IST) minus the newest daily capture; "
+            f"more than {MAX_CAPTURE_AGE_DAYS} means the capture has stopped",
+        )
         k[1].metric(
             "Quarantined (latest)",
             f"{int(last['rows_quarantined']):,}",
@@ -260,15 +283,29 @@ with health_tab:
             "–" if pd.isna(lag) else f"{int(lag)} days",
             help="Capture date minus newest arrival date in the capture",
         )
-        failed = last.get("tests_failed")
-        k[3].metric("dbt tests failed (latest run)", "–" if pd.isna(failed) else int(failed))
+        tests = load("dbt_test_results")
+        run = latest_test_run(tests)
+        k[3].metric(
+            "dbt tests failed (latest run)",
+            "–" if run is None else run.failed,
+            help=None
+            if run is None
+            else f"Run on {run.run_date}: {run.passed} passed, {run.warned} warned, "
+            f"{run.failed} failed or errored, of {run.total}",
+        )
 
+        h["source_label"] = (
+            h["source"]
+            .map({"agmarknet": "daily capture", "backfill_variety": "historical backfill"})
+            .fillna(h["source"])
+        )
         fig = px.bar(
             h,
             x="ingest_date",
             y="rows_ingested",
-            color_discrete_sequence=SERIES[:1],
-            labels={"rows_ingested": "rows captured", "ingest_date": ""},
+            color="source_label",
+            color_discrete_sequence=SERIES[:2],
+            labels={"rows_ingested": "rows captured", "ingest_date": "", "source_label": ""},
         )
         st.plotly_chart(style(fig, 300), width="stretch")
 
@@ -283,8 +320,8 @@ with health_tab:
         fig.update_traces(line_width=2, marker_size=8)
         st.plotly_chart(style(fig, 260), width="stretch")
 
-        tests = load("dbt_test_results")
         if not tests.empty:
+            tests = tests.copy()
             tests["run_date"] = pd.to_datetime(tests["run_date"]).dt.strftime("%Y-%m-%d")
             agg = tests.groupby(["run_date", "status"]).size().reset_index(name="n")
             fig = px.bar(
@@ -310,9 +347,11 @@ with about_tab:
     st.markdown(
         """
 **What this is.** The data.gov.in *Current Daily Price* API only serves the current window,
-so a GitHub Actions job captures it twice a day and this project builds the history the API
-does not keep. A dbt + DuckDB warehouse cleans it, an entity-resolution step merges spelling
-variants of the same mandi, and the marts behind this app answer three questions:
+so a scheduled job on a machine in India captures it every day (the API refuses foreign IP
+addresses) and this project builds the history the API does not keep; almost three years
+before the first capture were backfilled from the historical resource. A dbt + DuckDB
+warehouse cleans it, an entity-resolution step merges spelling variants of the same mandi,
+and the marts behind this app answer three questions:
 where nearby could a farmer sell for more, how often do crops trade below MSP, and how
 healthy is the data.
 
