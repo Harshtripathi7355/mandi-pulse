@@ -14,7 +14,7 @@ function Run([string]$cmd) {
     Invoke-Expression $cmd
     if ($LASTEXITCODE -ne 0) { throw "failed: $cmd" }
 }
-function Dbt([string]$dbtArgs) {
+function Invoke-Dbt([string]$dbtArgs) {
     Push-Location $DbtDir
     try { Run "dbt $dbtArgs --profiles-dir ." } finally { Pop-Location }
 }
@@ -36,9 +36,9 @@ $targets = [ordered]@{
     "geocode"   = { Run "python -m entity_resolution.geocode" }
     "reference" = { Run "python -m ingestion.load_reference" }
     "dbt"       = {
-        Dbt "deps"; Dbt "build"
+        Invoke-Dbt "deps"; Invoke-Dbt "build"
         Run "python scripts/record_dbt_results.py"
-        Dbt "run --select mart_data_health_daily"
+        Invoke-Dbt "run --select mart_data_health_daily"
     }
     "export"    = { Run "python scripts/export_app_data.py" }
     "build"     = { foreach ($t in "load", "er", "reference", "dbt", "export") { & $targets[$t] } }
@@ -47,7 +47,7 @@ $targets = [ordered]@{
     "lint"      = { Run "ruff check ."; Run "ruff format --check ."; Run "sqlfluff lint dbt/mandi/models dbt/mandi/tests" }
     "e2e"       = { Run "bash scripts/e2e_fixtures.sh" }
     "app"       = { Run "streamlit run app/streamlit_app.py" }
-    "docs"      = { Dbt "docs generate"; Dbt "docs serve" }
+    "docs"      = { Invoke-Dbt "docs generate"; Invoke-Dbt "docs serve" }
     "up"        = { Run "docker compose up -d --build" }
     "down"      = { Run "docker compose down" }
 }
