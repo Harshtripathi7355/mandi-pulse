@@ -9,9 +9,10 @@
 [![ci](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![daily-snapshot](../../actions/workflows/daily_snapshot.yml/badge.svg)](../../actions/workflows/daily_snapshot.yml)
 
-**Status (Dec 2026):** the full pipeline is built and tested end to end on synthetic fixtures;
-daily capture of the real API is wired up. The numbers in [Key numbers](#key-numbers) are
-filled in only from real captured data, so they are empty until history accumulates.
+**Status (Dec 2026):** the full pipeline is built and tested end to end on synthetic fixtures,
+and has run on the real data: almost three years of history (Jan 2024 to Dec 2026) backfilled
+from the historical data.gov.in resource, plus the daily captures. The numbers in
+[Key numbers](#key-numbers) come from that real run.
 
 ---
 
@@ -101,7 +102,9 @@ Other targets: `make ingest` (capture now), `make geocode` (Nominatim, cached, 1
 `.\tasks.ps1 <target>`.
 
 Entity-resolution workflow: `make er` writes `entity_resolution/output/review_queue.csv`;
-copy decided rows (Y/N) into `entity_resolution/review_decisions.csv` and re-run. To measure
+copy decided rows (Y/N) into `entity_resolution/review_decisions.csv` and re-run. Markets whose
+district was renamed or split are linked automatically (ADR-004); to undo one such link, add a
+row with `district` set to `<district a>|<district b>` (no spaces around `|`) and decision `N`. To measure
 quality, `python -m entity_resolution.evaluate sample` writes ~200 pairs to label and
 `python -m entity_resolution.evaluate score` reports precision / recall / F1.
 
@@ -118,23 +121,26 @@ quality, `python -m entity_resolution.evaluate sample` writes ~200 pairs to labe
 
 ## Key numbers
 
-Measured from real captures only. Filled in as history accumulates (see
-`docs/data_profile.md`).
+Measured from real data on 2026-12-16 (raw zone: 1,077 backfilled days for 8 crops plus the
+first daily capture). Details in [docs/data_profile.md](docs/data_profile.md).
 
 | Metric | Value |
 |---|---|
-| Rows processed | – |
-| Days of history captured | – |
-| Raw market names → canonical markets | – |
-| Entity-resolution precision / recall / F1 (labelled pairs) | – |
-| dbt models / tests | 17 models · 1 snapshot · 37 data tests (incl. 3 singular) |
-| Rows quarantined | – |
-| Pipeline runtime | – |
+| Rows processed | 3,811,411 raw rows → 3,660,009 fact rows (135,464 duplicates collapsed) |
+| Days of history captured | 1,078 (2024-01-01 to 2026-12-13) |
+| Raw market names → canonical markets | 7,164 → 3,785 (47% fewer), 2,171 pairs waiting for review |
+| Entity-resolution precision / recall / F1 (labelled pairs) | – (needs the ~200 hand-labelled pairs) |
+| dbt models / tests | 17 models · 1 snapshot · 38 data tests (incl. 4 singular) |
+| Rows quarantined | 15,938 (0.42%): 13,946 `min ≤ modal ≤ max` violated, 1,992 price ≤ 0 |
+| Markets with coordinates | 2,043 of 3,785 (1,488 market level, 555 district centroid) |
+| Pipeline runtime | 3 min 20 s for a full rebuild (`make build`, 4-core cloud VM) |
 
 ## Limitations
 
-* History starts on the day capture started; earlier data needs a backfill from the historical
-  data.gov.in resource or Agmarknet reports (not done yet).
+* History before 2024-01-01, and crops outside the 8 backfilled ones before the first daily
+  capture (2026-12-13), is not loaded yet.
+* 1,742 canonical markets have no coordinates yet (run `make geocode` from a machine that can
+  reach Nominatim), so they are missing from the "nearby" comparison.
 * "Net gain" uses an **unverified placeholder** transport cost (docs/assumptions.md).
 * Below-MSP is an indicator: MSP is defined for FAQ grade, mandi trades include all qualities.
 * Geocoding with Nominatim is approximate; markets that fall back to the district centroid are
