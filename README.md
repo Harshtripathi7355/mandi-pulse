@@ -145,7 +145,10 @@ first daily capture). Details in [docs/data_profile.md](docs/data_profile.md).
   health tab warns once no daily capture has arrived for more than 2 days.
 * 1,742 canonical markets have no coordinates yet (run `make geocode` from a machine that can
   reach Nominatim), so they are missing from the "nearby" comparison.
-* "Net gain" uses an **unverified placeholder** transport cost (docs/assumptions.md).
+* "Net gain" uses one transport cost for everyone, Rs 0.7 per quintal per km, sourced but
+  approximate: published figures for short farm trips run from about Rs 0.55 to Rs 3.6
+  (docs/assumptions.md). The Kisaan view also shows the break-even cost, above which the
+  trip stops paying.
 * Below-MSP is an indicator: MSP is defined for FAQ grade, mandi trades include all qualities.
 * Geocoding with Nominatim is approximate; markets that fall back to the district centroid are
   marked `geocode_confidence = district_centroid`.

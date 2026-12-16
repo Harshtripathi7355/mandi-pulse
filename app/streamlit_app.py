@@ -119,6 +119,14 @@ with farmer_tab:
             f"km within {int(latest['radius_km'])} km (see docs/assumptions.md). Same variety "
             f"({latest['variety']}) and grade ({latest['grade']}) only."
         )
+        gap = latest["best_nearby_modal"] - latest["own_modal"]
+        if gap > 0 and latest["distance_km"] > 0:
+            st.caption(
+                f"Break-even: the trip pays as long as moving one quintal costs less than "
+                f"**Rs {gap / latest['distance_km']:,.2f} per km** (a price gap of Rs {gap:,.0f} "
+                f"over {latest['distance_km']:.0f} km). Published costs for short farm trips run "
+                "from about Rs 0.55 to Rs 3.6 per quintal per km."
+            )
 
         markets = load("dim_market")
         if not markets.empty:
