@@ -144,6 +144,24 @@ schtasks /Delete /TN "mandi-pulse capture 1" /F
 schtasks /Delete /TN "mandi-pulse capture 2" /F
 ```
 
+### Last result codes
+
+`LastTaskResult` is the exit code of `cmd.exe`, so it reports how the run ended, not whether the
+capture wrote rows. Always read `data\capture.log` as well: it ends each successful run with
+`status=success rows=... pages=...` followed by `pushed to raw-snapshots`.
+
+| Value | Hex | Means |
+|---|---|---|
+| 0 | `0x0` | Ran to the end |
+| 3221225786 | `0xC000013A` | Terminated (Ctrl+C, the console window closed, logging off during a run) |
+| 267009 | `0x41301` | Still running |
+| 267011 | `0x41303` | Has not run yet since it was registered |
+
+A terminated or failed run needs no repair. The capture always fetches *today* in IST and
+rewrites that day's file, so the next scheduled run, or `Start-ScheduledTask`, catches up and the
+day ends up complete. Only a day that no run ever covered needs
+`python -m ingestion.backfill_historical run --start <day> --end <day> --raw-dir data\raw`.
+
 Read the log:
 
 ```powershell
