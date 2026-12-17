@@ -84,6 +84,7 @@ query,found,lat,lon,state,display_name
 "Alangulam, Tenkasi, Tamil Nadu, India",1,8.8597260,77.4882218,Tamil Nadu,"Alangulam, Tenkasi, Tamil Nadu, India"
 "Alappuzha, Alappuzha, Kerala, India",1,9.4846528,76.3223403,Kerala,"Alappuzha, Railway Station Road, Kunnumpuram, Vattappally, Zakariya Bazar, Alappuzha, Ambalappuzha, Alappuzha, Kerala, 688001, India"
 "Alappuzha, Kerala, India",1,9.5003416,76.4123364,Kerala,"Alappuzha, Kerala, India"
+"Alengad Vfpck, Thirssur, Kerala, India",0,,,,
 "Aler, Nalgonda, Telangana, India",0,,,,
 "Aler, Yadadri Bhuvanagiri, Telangana, India",1,17.6456262,79.0488953,Telangana,"Aler, WARANGAL HIGHWAY, Aleru, Alair mandal, Yadadri Bhuvanagiri, Telangana, 508101, India"
 "Alibagh, Raigad, Maharashtra, India",0,,,,
@@ -96,6 +97,7 @@ query,found,lat,lon,state,display_name
 "Allahabad, Prayagraj, Uttar Pradesh, India",1,25.4381302,81.8338005,Uttar Pradesh,"Prayagraj, Allahabad, Prayagraj, Uttar Pradesh, 211001, India"
 "Alluri Sitharama Raju, Andhra Pradesh, India",1,18.0591962,82.6749006,Andhra Pradesh,"Alluri Sitharama Raju District, Andhra Pradesh, India"
 "Alot, Ratlam, Madhya Pradesh, India",1,23.7642192,75.5608869,Madhya Pradesh,"Alot, Alot Tahsil, Ratlam, Madhya Pradesh, India"
+"Alur, Kurnool, Andhra Pradesh, India",1,15.4276919,77.2578260,Andhra Pradesh,"Alur Mandal, Kurnool District, Andhra Pradesh, India"
 "Aluva, Ernakulam, Kerala, India",1,10.1077682,76.3568532,Kerala,"Aluva, Ernakulam, Kerala, 683101, India"
 "Alwal Rbz, Hyderabad, Telangana, India",0,,,,
 "Alwar, Alwar, Rajasthan, India",1,27.5645949,76.6132248,Rajasthan,"Alwar, Alwar Tehsil, Alwar, Rajasthan, India"
@@ -119,6 +121,7 @@ query,found,lat,lon,state,display_name
 "Ambagarh Chowki, Mohla Manpur Ambagarh Chouki, Chhattisgarh, India",0,,,,
 "Ambagarh Chowki, Rajnandgaon, Chhattisgarh, India",1,20.7779872,80.7425466,Chhattisgarh,"Government Hospital, Ambagarh Chowki, Ambagarh Chauki, Ambagarh Tahsil, Rajnandgaon, Chhattisgarh, 491665, India"
 "Ambaha, Morena, Madhya Pradesh, India",0,,,,
+"Ambajipeta, Dr B R A Konaseema, Andhra Pradesh, India",0,,,,
 "Ambala Cantt, Ambala, Haryana, India",1,30.3663493,76.8200483,Haryana,"Ambala Cantt, Ambala, Haryana, India"
 "Ambala City, Ambala, Haryana, India",1,30.3780749,76.7646449,Haryana,"Ambala City, Manav Chowk, Ambala, Ambala Cantt, Ambala, Haryana, 134002, India"
 "Ambasamudram Rm, Tirunelveli, Tamil Nadu, India",1,8.7038876,77.4475461,Tamil Nadu,"Ambasamudram, Tirunelveli, Tamil Nadu, 627401, India"
@@ -165,6 +168,7 @@ query,found,lat,lon,state,display_name
 "Andimadam Rm, Ariyalur, Tamil Nadu, India",1,11.3357062,79.3747352,Tamil Nadu,"Andimadam, Ariyalur, Tamil Nadu, 621803, India"
 "Andimadom, Ariyalur, Tamil Nadu, India",0,,,,
 "Andipatti, Theni, Tamil Nadu, India",1,9.8033616,77.5269013,Tamil Nadu,"Andipatti, Theni, Tamil Nadu, India"
+"Angadippuram Vfpck, Malappuram, Kerala, India",0,,,,
 "Angamaly, Ernakulam, Kerala, India",1,10.1910284,76.3874109,Kerala,"Angamaly, Aluva, Ernakulam, Kerala, 683572, India"
 "Angaura, Angul, Odisha, India",0,,,,
 "Angul, Angul, Odisha, India",1,20.8602508,85.1021043,Odisha,"Angul, Angul - Talcher Road, Angul, Anugul, Angul, Odisha, 759122, India"
@@ -190,6 +194,7 @@ query,found,lat,lon,state,display_name
 "Anyara, Thiruvananthapuram, Kerala, India",0,,,,
 "Apmckhedbrahma, Sabarkantha, Gujarat, India",0,,,,
 "Arakalgud, Hassan, Karnataka, India",1,12.7628914,76.0628490,Karnataka,"Government Hospital Arakalgud, SH8, Arkalgud, Arakalagudu taluk, Hassan, Karnataka, 573102, India"
+"Araku Valley, Alluri Sitharama Raju, Andhra Pradesh, India",1,18.3234420,82.8805825,Andhra Pradesh,"Araku Valley, Araku Valley Mandal, Alluri Sitharama Raju District, Andhra Pradesh, 531149, India"
 "Aralamoodu, Thiruvananthapuram, Kerala, India",0,,,,
 "Arang, Raipur, Chhattisgarh, India",1,21.1986343,81.9659898,Chhattisgarh,"Arang, Arang Tahsil, Raipur, Chhattisgarh, 493441, India"
 "Arani Rm, Thiruvannamalai, Tamil Nadu, India",0,,,,
@@ -211,6 +216,7 @@ query,found,lat,lon,state,display_name
 "Arur, Dharmapuri, Tamil Nadu, India",0,,,,
 "Arvi, Wardha, Maharashtra, India",1,20.9361501,78.2892169,Maharashtra,"Arvi, Wardha, Maharashtra, India"
 "Arwal, Arwal, Bihar, India",1,25.2368774,84.6738490,Bihar,"Arwal, Bihar, India"
+"Arwm Muvattupuzha, Ernakulam, Kerala, India",0,,,,
 "Asandh, Karnal, Haryana, India",1,29.5212674,76.6034570,Haryana,"Asandh, Assandh, Karnal, Haryana, 132039, India"
 "Asansol, Paschim Bardhaman, West Bengal, India",1,23.6868640,86.9745586,West Bengal,"Asansol, Asansol Kulti Township, Paschim Bardhaman, West Bengal, India"
 "Ashahipora, Anantnag, Jammu and Kashmir, India",0,,,,
@@ -372,6 +378,7 @@ query,found,lat,lon,state,display_name
 "Bangalore, Karnataka, India",1,12.9767936,77.5900820,Karnataka,"Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India"
 "Bangarmau, Unnao, Uttar Pradesh, India",1,26.8916447,80.2150600,Uttar Pradesh,"Bangarmau, Safipur, Unnao, Uttar Pradesh, 241500, India"
 "Bangarpet, Kolar, Karnataka, India",1,12.9882200,78.1812561,Karnataka,"Bangarapete, Bangarapet taluk, Kolar, Karnataka, 563114, India"
+"Bangarupalyam, Chittor, Andhra Pradesh, India",0,,,,
 "Banglagarh, Darrang, Assam, India",0,,,,
 "Bankhedi, Hoshangabad, Madhya Pradesh, India",1,22.7703771,78.5370983,Madhya Pradesh,"CHC Bankhedi, SH67, Bankheri, Bachawani, Bankhedi Tahsil, Narmadapuram, Madhya Pradesh, 461990, India"
 "Bankhedi, Narmadapuram, Madhya Pradesh, India",1,22.7747128,78.5334440,Madhya Pradesh,"Bankhedi, SH67, Bankheri, Bachawani, Bankhedi Tahsil, Narmadapuram, Madhya Pradesh, India"
@@ -539,6 +546,7 @@ query,found,lat,lon,state,display_name
 "Bharamgarh, Bijapur, Chhattisgarh, India",0,,,,
 "Bharatpur, Bharatpur, Rajasthan, India",1,27.2154447,77.4986962,Rajasthan,"Bharatpur, Bharatpur Tehsil, Bharatpur, Rajasthan, 321001, India"
 "Bharatpur, Rajasthan, India",1,27.0246959,77.2920116,Rajasthan,"Bharatpur, Rajasthan, India"
+"Bharnanganam Vfpck, Kottayam, Kerala, India",0,,,,
 "Bharthna, Etawah, Uttar Pradesh, India",0,,,,
 "Bharuasumerpur, Hamirpur, Uttar Pradesh, India",0,,,,
 "Bharuch, Bharuch, Gujarat, India",1,21.7080427,72.9956936,Gujarat,"Bharuch, Bharuch Taluka, Bharuch, Gujarat, India"
@@ -609,6 +617,7 @@ query,found,lat,lon,state,display_name
 "Bihariganj, Madhepura, Bihar, India",1,25.7409879,86.9757854,Bihar,"Bihariganj, Madhepura, Bihar, India"
 "Biharsharif, Nalanda, Bihar, India",1,25.2035118,85.5260910,Bihar,"Nalanda college Biharsharif, MDR, Bihar Sharif, Bihar, Nalanda, Bihar, 803101, India"
 "Bihiya, Bhojpur, Bihar, India",1,25.5586379,84.4488679,Bihar,"Bihiya, SH102, Behea, Jagdishpur, Bhojpur, Bihar, 802154, India"
+"Bihpur, Bhagalpur, Bihar, India",1,25.3943585,86.9372558,Bihar,"Bihpur, Bhagalpur, Bihar, India"
 "Bihta, Patna, Bihar, India",1,25.5610370,84.8723411,Bihar,"Bihta, SH78, Shahwajpur, Bihta, Patna, Bihar, 801103, India"
 "Bijapur, Bijapur, Chhattisgarh, India",1,18.7781038,80.8989275,Chhattisgarh,"Bijapur Tahsil, Bijapur, Chhattisgarh, 494444, India"
 "Bijapur, Bijapur, Karnataka, India",1,16.8269911,75.7175387,Karnataka,"Vijayapura, Bijapur Taluk, Vijayapura, Karnataka, 586101, India"
@@ -662,6 +671,7 @@ query,found,lat,lon,state,display_name
 "Bisoli, Badaun, Uttar Pradesh, India",0,,,,
 "Biswanath Chairaili, Sonitpur, Assam, India",0,,,,
 "Boath, Adilabad, Telangana, India",1,19.3603340,78.2793388,Telangana,"Boath mandal, Adilabad, Telangana, 504304, India"
+"Bobbili, Vijayanagaram, Andhra Pradesh, India",1,18.5748202,83.3522594,Andhra Pradesh,"Bobbili, Bobbili Mandal, Vizianagaram District, Andhra Pradesh, 535558, India"
 "Bodeliu, Chhota Udaipur, Gujarat, India",0,,,,
 "Bodhan, Nizamabad, Telangana, India",1,18.6536941,77.8936802,Telangana,"Bodhan, Bodhan mandal, Nizamabad, Telangana, 503185, India"
 "Bodinayakanur, Theni, Tamil Nadu, India",1,10.0324451,77.3504870,Tamil Nadu,"Bodinayakanur, Theni, Tamil Nadu, India"
@@ -774,6 +784,7 @@ query,found,lat,lon,state,display_name
 "Chavakkad, Thirssur, Kerala, India",0,,,,
 "Cheeka, Kaithal, Haryana, India",1,30.0480950,76.3338623,Haryana,"Cheeka, Guhla, Kaithal, Haryana, 136034, India"
 "Cheema, Sangrur, Punjab, India",1,30.1005325,75.6815153,Punjab,"Cheema Mandi, Sunam Tahsil, Sangrur, Punjab, 148029, India"
+"Chelakkara Vfpck, Thirssur, Kerala, India",0,,,,
 "Chelakkara, Thirssur, Kerala, India",0,,,,
 "Chengalpattu, Kancheepuram, Tamil Nadu, India",1,12.9215057,79.6804134,Tamil Nadu,"Sadras - Chengalpattu - Kancheepuram - Arakkonam - Tiruthani Road, Injampakkam, Chennai Metropolitan Area, Kancheepuram, Kanchipuram, Tamil Nadu, India"
 "Chengalpattu, Tamil Nadu, India",1,12.6840886,79.9836371,Tamil Nadu,"Chengalpattu, Chennai Metropolitan Area, Chengalpattu, Tamil Nadu, 603001, India"
@@ -818,6 +829,7 @@ query,found,lat,lon,state,display_name
 "Chikkaballapur, Karnataka, India",1,13.0993764,77.3887290,Karnataka,"Nelamangala - Chikkaballapur Highway, Nelamangala, Nelamangala taluk, Bengaluru North, Karnataka, 562123, India"
 "Chikkamagalore, Chikmagalur, Karnataka, India",0,,,,
 "Chikkamagaluru, Chikkamagaluru, Karnataka, India",1,13.3180140,75.7738743,Karnataka,"Chikkamagaluru, Chikkamagaluru taluku, Chikkamagaluru, Karnataka, 577101, India"
+"Chikli, Valsad, Gujarat, India",0,,,,
 "Chikmagalur, Karnataka, India",1,13.3180140,75.7738743,Karnataka,"Chikkamagaluru, Chikkamagaluru taluku, Chikkamagaluru, Karnataka, 577101, India"
 "Chilakaluripet, Palnadu, Andhra Pradesh, India",1,16.0949502,80.1658779,Andhra Pradesh,"Chilakaluripet, Chilakaluripet Mandal, Palnadu District, Andhra Pradesh, 522616, India"
 "Chimur, Chandrapur, Maharashtra, India",1,20.4942258,79.3738250,Maharashtra,"Chimur, Chimur Taluka, Chandrapur, Maharashtra, 442903, India"
@@ -829,10 +841,12 @@ query,found,lat,lon,state,display_name
 "Chinnamanur, Theni, Tamil Nadu, India",1,9.8415861,77.3849422,Tamil Nadu,"Chinnamanur, Uthamapalayam, Theni, Tamil Nadu, 625515, India"
 "Chinnasalem, Villupuram, Tamil Nadu, India",1,11.6167688,78.8454721,Tamil Nadu,"Faith Center Church - IGL, Ammaiyagaram, IGL Church, Ammaiyagaram, Chinnasalem T.K, Villupuram D.T, Salem Villupuram, Chinnasalem, Kallakkurichi, Kallakurichi, Tamil Nadu, 606201, India"
 "Chinnoar, Adilabad, Telangana, India",0,,,,
+"Chintalapudi, Eluru, Andhra Pradesh, India",1,17.0687339,80.9848668,Andhra Pradesh,"Chintalapudi, Chintalapudi Mandal, Eluru District, Andhra Pradesh, 534460, India"
 "Chintamani, Chikkaballapur, Karnataka, India",1,13.3979258,78.0533166,Karnataka,"Dhanush Hospital, Chintamani, Filter Bed Road, Chintamani, Chintamani taluk, Chikkaballapura, Karnataka, 563125, India"
 "Chintamani, Kolar, Karnataka, India",0,,,,
 "Chintapally, Alluri Sitharama Raju, Andhra Pradesh, India",0,,,,
 "Chintapally, Visakhapatnam, Andhra Pradesh, India",0,,,,
+"Chipurupalli, Vijayanagaram, Andhra Pradesh, India",1,18.3234341,83.5737985,Andhra Pradesh,"GBR Government Polytechnic , Chipurupalli, Vizianagaram - Palakonda Road, Yallayapeta, Ullivalasa, Cheepurupalle Mandal, Vizianagaram District, Andhra Pradesh, 535128, India"
 "Chirala, Bapatla, Andhra Pradesh, India",1,15.8309139,80.3543618,Andhra Pradesh,"Chirala, R9J3+4F, Station road, Chirala Urban, Chirala, Chirala Mandal, Prakasam District, Andhra Pradesh, 523155, India"
 "Chirawa, Jhunjhunu, Rajasthan, India",1,28.2234034,75.6503350,Rajasthan,"Chirawa, SH13, Chirawa, Chirawa Tehsil, Jhunjhunu, Rajasthan, 333026, India"
 "Chirawa, Jhunjunu, Rajasthan, India",0,,,,
@@ -840,6 +854,7 @@ query,found,lat,lon,state,display_name
 "Chithode, Erode, Tamil Nadu, India",1,11.3954841,77.6580812,Tamil Nadu,"Chithode, Erode, Tamil Nadu, 638102, India"
 "Chitradurga, Chitradurga, Karnataka, India",1,14.2266443,76.4005122,Karnataka,"Chitradurga, Chitradurga taluku, Chitradurga, Karnataka, 577501, India"
 "Chitrakut, Uttar Pradesh, India",1,25.2173874,80.9236326,Uttar Pradesh,"Chitrakut Dham Karwi, Station road, Chitrakoot Dham, Karwi, Chitrakoot, Uttar Pradesh, 210205, India"
+"Chittoor, Chittor, Andhra Pradesh, India",0,,,,
 "Chittor, Andhra Pradesh, India",1,13.2162432,79.1050786,Andhra Pradesh,"chittor OFC station, Chittoor - Puttur Road, Chittoor Urban, Thota palem, Chittoor, Chittoor Mandal, Chittoor District, Andhra Pradesh, 517001, India"
 "Chittorgarh, Chittorgarh, Rajasthan, India",1,24.8837157,74.6244155,Rajasthan,"Chittorgarh, Chittaurgarh Tehsil, Chittorgarh, Rajasthan, 312001, India"
 "Chittorgarh, Rajasthan, India",1,24.7171578,74.4718129,Rajasthan,"Chittorgarh, Rajasthan, India"
@@ -929,6 +944,7 @@ query,found,lat,lon,state,display_name
 "Dehri, Rohtas, Bihar, India",1,24.9258862,84.1728723,Bihar,"Dehri, Rohtas, Bihar, India"
 "Dei, Bundi, Rajasthan, India",1,25.6767282,75.9442913,Rajasthan,"Dei, Nainwa Tehsil, Bundi, Rajasthan, 323802, India"
 "Delhi, Delhi, India",1,28.6664535,77.2169781,Delhi,"Delhi, Old Delhi, Delhi, India"
+"Denduluru, Eluru, Andhra Pradesh, India",1,16.7817255,81.1807255,Andhra Pradesh,"Denduluru, Denduluru - Pangidigudem Road, Apparaopalem, Denduluru Mandal, Eluru District, Andhra Pradesh, 534432, India"
 "Denkanikottai, Krishnagiri, Tamil Nadu, India",1,12.5128321,77.7611230,Tamil Nadu,"Denkanikottai, Krishnagiri, Tamil Nadu, India"
 "Deoband, Saharanpur, Uttar Pradesh, India",1,29.7226695,77.6712233,Uttar Pradesh,"Deoband, Saharanpur, Uttar Pradesh, India"
 "Deogarh, Deogarh, Odisha, India",1,21.5358375,84.7244434,Odisha,"Deogarh, Debagarh, Odisha, 768108, India"
@@ -1065,6 +1081,7 @@ query,found,lat,lon,state,display_name
 "Dudhi, Sonbhadra, Uttar Pradesh, India",1,24.1148157,83.0141220,Uttar Pradesh,"Dudhi, Sonbhadra, Uttar Pradesh, India"
 "Dudu, Dudu, Rajasthan, India",1,26.6811224,75.2320764,Rajasthan,"Dudu, Dudu Tehsil, Jaipur, Rajasthan, 303008, India"
 "Dudu, Jaipur, Rajasthan, India",1,26.6811224,75.2320764,Rajasthan,"Dudu, Dudu Tehsil, Jaipur, Rajasthan, 303008, India"
+"Duggirala, Guntur, Andhra Pradesh, India",1,16.3289190,80.6238497,Andhra Pradesh,"Duggirala, MDR0143, Duggirala, Duggirala Mandal, Guntur District, Andhra Pradesh, 522330, India"
 "Dumal, Puri, Odisha, India",0,,,,
 "Dumarao, Buxar, Bihar, India",0,,,,
 "Dungarpur, Dungarpur, Rajasthan, India",1,23.8538893,73.7087177,Rajasthan,"Dungarpur, Dungarpur Tehsil, Dungarpur, Rajasthan, 314001, India"
@@ -1078,9 +1095,12 @@ query,found,lat,lon,state,display_name
 "East Godavari, Andhra Pradesh, India",1,16.9956639,81.7154378,Andhra Pradesh,"East Godavari District, Andhra Pradesh, India"
 "Eathamozhi, Nagercoil, Tamil Nadu, India",0,,,,
 "Echoda, Adilabad, Telangana, India",1,19.4307005,78.4487993,Telangana,"Echoda-I, Old NH7, Lambdi Thanda, Ichoda, Ichoda mandal, Adilabad, Telangana, 504307, India"
+"Edackattuvayal Vfpck, Ernakulam, Kerala, India",0,,,,
+"Edamon Vfpck, Kollam, Kerala, India",0,,,,
 "Edapadi, Salem, Tamil Nadu, India",1,11.5847174,77.8380351,Tamil Nadu,"Government Hospital, Edapadi, Magudanchavadi - Edappadi - Komarapalayam Road, Chinnanatchiyur, Edappadi, Salem, Tamil Nadu, 637101, India"
 "Edappadi, Salem, Tamil Nadu, India",1,11.5838413,77.8347612,Tamil Nadu,"Edappadi, Salem, Tamil Nadu, 637101, India"
 "Egra Contai, Medinipur, West Bengal, India",0,,,,
+"Elamkulam Vfpck, Malappuram, Kerala, India",0,,,,
 "Elampillai, Salem, Tamil Nadu, India",1,11.6048762,78.0070010,Tamil Nadu,"Elampillai, Salem South, Salem, Tamil Nadu, 637502, India"
 "Ellanabad, Sirsa, Haryana, India",0,,,,
 "Ellanthakunta, Rajanna Siricilla, Telangana, India",1,18.3145042,78.9547102,Telangana,"ELLANTHAKUNTA-3, Illanthakunta, Illanthakunta mandal, Rajanna Sircilla, Telangana, 505402, India"
@@ -1109,6 +1129,7 @@ query,found,lat,lon,state,display_name
 "F G Churian, Gurdaspur, Punjab, India",0,,,,
 "Faizabad, Ayodhya, Uttar Pradesh, India",1,26.7807986,82.1486589,Uttar Pradesh,"Faizabad, Ayodhya, Uttar Pradesh, 224001, India"
 "Falakata, Alipurduar, West Bengal, India",1,26.6007184,89.1280874,West Bengal,"Falakata, Alipurduar, West Bengal, India"
+"Fancy Bazaar, Kamrup, Assam, India",1,26.1799322,91.7362163,Assam,"Fancy Bazaar, Guwahati, Kamrup Metropolitan, Assam, 781001, India"
 "Faridabad, Faridabad, Haryana, India",1,28.4031478,77.3105561,Haryana,"Faridabad, Haryana, 121001, India"
 "Faridkot, Faridkot, Punjab, India",1,30.6729772,74.7517033,Punjab,"Faridkot, Faridkot Tahsil, Faridkot, Punjab, 151203, India"
 "Farukh Nagar, Gurgaon, Haryana, India",1,28.4474356,76.8262064,Haryana,"Rana Clinic, Farukh Nagar, SH15A, Farrukhnagar, Gurgaon, Haryana, 122506, India"
@@ -1131,6 +1152,7 @@ query,found,lat,lon,state,display_name
 "Firozabad, Firozabad, Uttar Pradesh, India",1,27.1527986,78.3991439,Uttar Pradesh,"Firozabad, Uttar Pradesh, 283203, India"
 "Firozepur City, Ferozpur, Punjab, India",0,,,,
 "Fish Poultry And Egg Gazipur, Delhi, Delhi, India",0,,,,
+"Flower Gazipur, Delhi, Delhi, India",0,,,,
 "Forbesganj, Araria, Bihar, India",1,26.3049106,87.2632847,Bihar,"Forbesganj, Araria District, Bihar, 854318, India"
 "Fruit And Gazipur, Delhi, Delhi, India",0,,,,
 "Fruit And Udhampur, Udhampur, Jammu and Kashmir, India",0,,,,
@@ -1145,10 +1167,12 @@ query,found,lat,lon,state,display_name
 "Gadaura, Maharajganj, Uttar Pradesh, India",0,,,,
 "Gadchiroli, Maharashtra, India",1,19.7590704,80.1622807,Maharashtra,"Gadchiroli, Maharashtra, India"
 "Gaddiannaram, Hyderabad, Telangana, India",1,17.3636842,78.5239710,Telangana,"Gaddiannaram, Ward 25 Moosarambagh, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500060, India"
+"Gaddiannaram, Ranga Reddy, Telangana, India",1,17.3636842,78.5239710,Telangana,"Gaddiannaram, Ward 25 Moosarambagh, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500060, India"
 "Gadwal, Jogulamba Gadwal, Telangana, India",1,16.2347032,77.7946371,Telangana,"Gadwal, Gadwal mandal, Jogulamba Gadwal, Telangana, 509125, India"
 "Gadwal, Mahbubnagar, Telangana, India",1,16.2338999,77.8083730,Telangana,"MCH-Mother and child health centre, GADWAL, TGSRTC Gadwal Bus Depot Inner Road, TGSRTC Bus Depot , Gadwal, Gadwal, Gadwal mandal, Jogulamba Gadwal, Telangana, 509125, India"
 "Gairatganj, Raisen, Madhya Pradesh, India",1,23.4101246,78.2212624,Madhya Pradesh,"Gairatganj, Gairatganj Tahsil, Raisen, Madhya Pradesh, 464884, India"
 "Gajanan Krushi Utpanna Bazar Pvt Ltd, Hingoli, Maharashtra, India",0,,,,
+"Gajapathinagaram, Vijayanagaram, Andhra Pradesh, India",1,18.2991873,83.3488837,Andhra Pradesh,"Gajapathinagaram Mandal, Vizianagaram District, Andhra Pradesh, India"
 "Gajol, Malda, West Bengal, India",1,25.2158916,88.1933032,West Bengal,"Gazole, Maldah, West Bengal, 732124, India"
 "Gajsinghpur, Ganganagar, Rajasthan, India",1,29.6576658,73.4404763,Rajasthan,"Gajsinghpur, Padampur Tehsil, Sri Ganganagar, Rajasthan, India"
 "Gajwel, Medak, Telangana, India",1,17.8408500,78.6876681,Telangana,"Community Health Centre, GAJWEL, NH161AA, Gajwel, Pragnapur, Gajwel mandal, Medak, Telangana, 502278, India"
@@ -1223,6 +1247,7 @@ query,found,lat,lon,state,display_name
 "Ghiraur, Mainpuri, Uttar Pradesh, India",0,,,,
 "Ghoti, Nashik, Maharashtra, India",1,19.7167761,73.6244742,Maharashtra,"Ghoti, Igatpuri Subdistrict, Nashik, Maharashtra, 422402, India"
 "Gidam, Dantewada, Chhattisgarh, India",1,18.9754038,81.3971470,Chhattisgarh,"Gidam, Gidam Tahsil, Dantewada, Chhattisgarh, 494441, India"
+"Giddalur, Markapuram, Andhra Pradesh, India",1,15.3784042,78.9265231,Andhra Pradesh,"Giddalur, Giddalur Mandal, Markapuram District, Andhra Pradesh, 523357, India"
 "Giddarbaha, Muktsar, Punjab, India",1,30.2051335,74.6635003,Punjab,"Giddarbaha, Gidderbaha Tahsil, Sri Muktsar Sahib, Punjab, 152100, India"
 "Gingee Rm, Villupuram, Tamil Nadu, India",0,,,,
 "Gingee, Villupuram, Tamil Nadu, India",1,12.1089943,79.2462106,Tamil Nadu,"State Bank of India, Vettavalam to Villupuram road, Vettavalam, Kilpennathur, Tiruvannamalai, Tamil Nadu, 606754, India"
@@ -1257,6 +1282,7 @@ query,found,lat,lon,state,display_name
 "Gooti, Ananthapuramu, Andhra Pradesh, India",0,,,,
 "Gopa, Kendrapara, Odisha, India",0,,,,
 "Gopal Krishna Agro Product Pvt Ltd Tal Jamner Dist Jalgaon, Jalgaon, Maharashtra, India",0,,,,
+"Gopalapuram, East Godavari, Andhra Pradesh, India",1,17.1102125,81.5382890,Andhra Pradesh,"Gopalapuram, Gopalapuram Mandal, East Godavari District, Andhra Pradesh, 534316, India"
 "Gopalavaram, West Godavari, Andhra Pradesh, India",0,,,,
 "Gopalgang, Bihar, India",1,26.4659894,84.4469771,Bihar,"PHC Gopalgang, Gorakhpur–Mehsi-Siliguri Expressway, Gopalganj, Bihar, 851216, India"
 "Gopalganj, Gopalgang, Bihar, India",0,,,,
@@ -1266,6 +1292,7 @@ query,found,lat,lon,state,display_name
 "Gorakhpur, Dindori, Madhya Pradesh, India",1,22.7353050,80.9719194,Madhya Pradesh,"Gorakhpur, Dindori Tahsil, Dindori, Madhya Pradesh, India"
 "Gorakhpur, Gorakhpur, Uttar Pradesh, India",1,26.7600217,83.3668129,Uttar Pradesh,"Gorakhpur, Uttar Pradesh, 273001, India"
 "Gorakhpur, Uttar Pradesh, India",1,26.6677977,83.3642334,Uttar Pradesh,"Gorakhpur, Uttar Pradesh, India"
+"Gorantla, Sri Sathya Sai, Andhra Pradesh, India",1,13.9845633,77.7722579,Andhra Pradesh,"Gorantla, Gorantla Mandal, Sri Sathya Sai District, Andhra Pradesh, 515231, India"
 "Goraya, Jalandhar, Punjab, India",1,31.1208324,75.7787046,Punjab,"Goraya, Phillaur Tahsil, Jalandhar, Punjab, 144409, India"
 "Goregaon, Gondiya, Maharashtra, India",1,21.3493486,80.2069714,Maharashtra,"Goregaon, Goregaon Taluka, Gondiya, Maharashtra, 441800, India"
 "Gosala, Sambalpur, Odisha, India",0,,,,
@@ -1297,7 +1324,9 @@ query,found,lat,lon,state,display_name
 "Gundlupet, Chamarajanagar, Karnataka, India",1,11.8084960,76.6916141,Karnataka,"Gundlupet, Gundlupet taluk, Chamarajanagar, Karnataka, 571111, India"
 "Gundlupet, Chamrajnagar, Karnataka, India",0,,,,
 "Gunpur, Rayagada, Odisha, India",0,,,,
+"Guntakal, Ananthapuramu, Andhra Pradesh, India",0,,,,
 "Guramkonda Sub Of Amc Valmikipuram, Annamayya, Andhra Pradesh, India",0,,,,
+"Gurazala, Palnadu, Andhra Pradesh, India",1,16.5589293,79.6368235,Andhra Pradesh,"Gurazala, Gurazala Mandal, Palnadu District, Andhra Pradesh, 522415, India"
 "Gurdaspur, Gurdaspur, Punjab, India",1,32.0419134,75.4001677,Punjab,"Gurdaspur, Gurdaspur Tahsil, Gurdaspur, Punjab, 143521, India"
 "Gurdaspur, Punjab, India",1,31.9037264,75.2275587,Punjab,"Gurdaspur, Punjab, India"
 "Gurgaon, Gurgaon, Haryana, India",1,28.4646148,77.0299194,Haryana,"Gurgaon, Haryana, 122001, India"
@@ -1330,6 +1359,7 @@ query,found,lat,lon,state,display_name
 "Hamirpur, Himachal Pradesh, India",1,31.6539866,76.5403633,Himachal Pradesh,"Hamirpur, Himachal Pradesh, India"
 "Hamirpur, Uttar Pradesh, India",1,25.7500000,80.0000000,Uttar Pradesh,"Hamirpur, Uttar Pradesh, India"
 "Hanagal, Haveri, Karnataka, India",1,14.7653513,75.1244336,Karnataka,"Hanagalla, Hanagal taluk, Haveri, Karnataka, 581104, India"
+"Handwara Kupwara, Kupwara, Jammu and Kashmir, India",1,34.5296594,74.2298167,Jammu and Kashmir,"All India Radio Kupwara, Sopore-Kupwara-Handwara Highway, Kupwara, Jammu and Kashmir, 193222, India"
 "Hanmakonda, Telangana, India",1,18.0069945,79.5685990,Telangana,"Hanmakonda, NH563, Kakaji Nagar Colony, Laxmipuram, Nakkala Gutta, Hanamkonda, Hanamkonda mandal, Hanumakonda, Telangana, 506371, India"
 "Hanmarkonda, Warangal, Telangana, India",0,,,,
 "Hansi, Hissar, Haryana, India",0,,,,
@@ -1434,6 +1464,7 @@ query,found,lat,lon,state,display_name
 "Illuppur, Pudukkottai, Tamil Nadu, India",1,10.5136995,78.6215544,Tamil Nadu,"Iluppur, Illuppur taluk, Pudukkottai, Tamil Nadu, 622102, India"
 "Imphal East, Manipur, India",1,24.8326698,94.0168859,Manipur,"Imphal East, Manipur, India"
 "Imphal, Imphal West, Manipur, India",1,24.7991162,93.9364419,Manipur,"Imphal, Lamphelpat, Imphal West, Manipur, 795001, India"
+"Inchakkad Vfpck, Kollam, Kerala, India",0,,,,
 "Indapur, Pune, Maharashtra, India",1,18.1125305,74.9238654,Maharashtra,"Indapur, Pune, Maharashtra, India"
 "Indi, Vijayapura, Karnataka, India",1,17.1744599,75.9553764,Karnataka,"Indi, Indi taluku, Vijayapura, Karnataka, 586209, India"
 "Indore, Indore, Madhya Pradesh, India",1,22.7203616,75.8681996,Madhya Pradesh,"Indore, Juni Indore Tahsil, Indore, Madhya Pradesh, 452001, India"
@@ -1458,6 +1489,7 @@ query,found,lat,lon,state,display_name
 "Jagadhri, Yamuna Nagar, Haryana, India",0,,,,
 "Jagalur, Davangere, Karnataka, India",1,14.4806953,75.9314591,Karnataka,"KSRTC Jagalur-Bethur Road Station, SH65, Anekonda, K.B. Extension, Davanagere, Davanagere Taluku, Davanagere, Karnataka, 577001, India"
 "Jagatsinghpur, Jagatsinghpur, Odisha, India",1,20.2327324,86.1624628,Odisha,"Jagatsinghpur Hospital, SVM College Road, Jagatsinghpur, Jagatsinghapur, Odisha, 754103, India"
+"Jagatsinghpur, Odisha, India",1,20.2593872,86.1660878,Odisha,"Jagatsinghpur, Jagatsinghapur, Odisha, 754103, India"
 "Jagdalpur, Bastar, Chhattisgarh, India",1,19.0870758,82.0235715,Chhattisgarh,"Jagdalpur, Jagdalpur Tahsil, Bastar, Chhattisgarh, 494001, India"
 "Jagdamba Agrocare Pvt Ltd Pandharkawada Dist Yeotmal, Yavatmal, Maharashtra, India",0,,,,
 "Jagdamba Agrocare, Yavatmal, Maharashtra, India",0,,,,
@@ -1619,12 +1651,15 @@ query,found,lat,lon,state,display_name
 "K R Pet, Mandya, Karnataka, India",0,,,,
 "Kabirdham, Chhattisgarh, India",1,22.1150085,81.2446944,Chhattisgarh,"Kabirdham, Chhattisgarh, India"
 "Kada, Beed, Maharashtra, India",1,18.8963280,75.0785773,Maharashtra,"Kada, Ashti, Beed, Maharashtra, 414202, India"
+"Kadakkal Vfpck, Kollam, Kerala, India",0,,,,
 "Kadambur Rm, Thoothukudi, Tamil Nadu, India",1,8.9997254,77.8619823,Tamil Nadu,"Kadambur, Kovilpatti, Thoothukudi, Tamil Nadu, 627714, India"
 "Kadambur, Tuticorin, Tamil Nadu, India",0,,,,
 "Kadamtala, North Tripura, Tripura, India",1,24.4439680,92.2072581,Tripura,"Kadamtala, Dharmanagar, North Tripura, Tripura, India"
+"Kadapa, Ysr Kadapa, Andhra Pradesh, India",1,14.4752936,78.8216861,Andhra Pradesh,"Kadapa, Kadapa Mandal, YSR  Kadapa District, Andhra Pradesh, 516001, India"
 "Kadaura, Jalaun, Uttar Pradesh, India",1,25.9867413,79.8379593,Uttar Pradesh,"Kadaura, Kalpi, Jalaun, Uttar Pradesh, 285203, India"
 "Kadayanallur, Tenkasi, Tamil Nadu, India",1,9.0842049,77.3461957,Tamil Nadu,"Kadayanallur, Tenkasi, Tamil Nadu, 627751, India"
 "Kadi, Mehsana, Gujarat, India",1,23.2975610,72.3298990,Gujarat,"Puja Hospital kadi, SH133, Kadi, Kadi Taluka, Mahesana, Gujarat, 382715, India"
+"Kadiri, Sri Sathya Sai, Andhra Pradesh, India",1,14.1082305,78.1610690,Andhra Pradesh,"Kadiri, Kadiri Mandal, Sri Sathya Sai District, Andhra Pradesh, 515591, India"
 "Kadur, Chikkamagaluru, Karnataka, India",1,13.5502511,76.0087022,Karnataka,"Kadur Junction, minor road, Kaduru, Kaduru taluk, Chikkamagaluru, Karnataka, 577548, India"
 "Kadur, Chikmagalur, Karnataka, India",1,13.3315661,75.7908753,Karnataka,"Mudigere-Kadur Road, Jyothi Nagar, Chikkamagaluru, Chikkamagaluru taluku, Chikkamagaluru, Karnataka, 577101, India"
 "Kagaznagar, Adilabad, Telangana, India",0,,,,
@@ -1640,10 +1675,12 @@ query,found,lat,lon,state,display_name
 "Kairana, Shamli, Uttar Pradesh, India",1,29.3944470,77.2052786,Uttar Pradesh,"Kairana, Shamli, Uttar Pradesh, 247774, India"
 "Kaithal, Kaithal, Haryana, India",1,29.7996588,76.3989903,Haryana,"Kaithal, Haryana, 136027, India"
 "Kaithar, Bihar, India",0,,,,
+"Kaithepalam Vfpck, Kottayam, Kerala, India",0,,,,
 "Kakching, Kakching, Manipur, India",1,24.4974827,93.9835543,Manipur,"Kakching, Kakching subdivision, Kakching district, Manipur, 795103, India"
 "Kakinada, Andhra Pradesh, India",1,16.9437385,82.2350607,Andhra Pradesh,"Kakinada, Kakinada Urban Mandal, Kakinada District, Andhra Pradesh, 533001, India"
 "Kakinada, East Godavari, Andhra Pradesh, India",1,16.9174762,82.0280289,Andhra Pradesh,"Kakinada Canal, Biccavolu Mandal, East Godavari District, Andhra Pradesh, India"
 "Kakinada, Kakinada, Andhra Pradesh, India",1,16.9437385,82.2350607,Andhra Pradesh,"Kakinada, Kakinada Urban Mandal, Kakinada District, Andhra Pradesh, 533001, India"
+"Kakkur Vfpck, Kozhikode, Kerala, India",0,,,,
 "Kakni, Surguja, Chhattisgarh, India",0,,,,
 "Kakoi Weekly, Lakhimpur, Assam, India",0,,,,
 "Kalaburagi, Kalaburagi, Karnataka, India",1,17.3310003,76.8334228,Karnataka,"Kalaburagi, Kalaburagi taluku, Kalaburagi, Karnataka, 585101, India"
@@ -1691,6 +1728,7 @@ query,found,lat,lon,state,display_name
 "Kalwakurthy, Nagarkurnool, Telangana, India",1,16.6721316,78.4880729,Telangana,"Kalwakurthy, Kalwakurthy mandal, Nagarkurnool, Telangana, 509324, India"
 "Kalyan, Palghar, Maharashtra, India",0,,,,
 "Kalyan, Thane, Maharashtra, India",1,19.2396742,73.1366482,Maharashtra,"Kalyan, Ambivali, Kalyan-Dombivli, Kalyan Subdistrict, Thane, Maharashtra, 421102, India"
+"Kalyandurg, Ananthapuramu, Andhra Pradesh, India",0,,,,
 "Kalyani, Nadia, West Bengal, India",1,22.9749723,88.4345915,West Bengal,"Kalyani City, Greater Kolkata, Kalyani, Nadia, West Bengal, India"
 "Kalyanpur, Khowai, Tripura, India",1,23.9333092,91.6124314,Tripura,"Kalyanpur, Teliamura, Khowai, Tripura, India"
 "Kama, Bharatpur, Rajasthan, India",0,,,,
@@ -1786,6 +1824,7 @@ query,found,lat,lon,state,display_name
 "Karsiyang, Darjeeling, West Bengal, India",0,,,,
 "Karumanturai, Salem, Tamil Nadu, India",0,,,,
 "Karur, Karur, Tamil Nadu, India",1,10.9596041,78.0807797,Tamil Nadu,"Karur, Tamil Nadu, India"
+"Karuvannur Vfpck, Thirssur, Kerala, India",0,,,,
 "Karvi, Chitrakut, Uttar Pradesh, India",0,,,,
 "Karwar, Karnataka, India",1,14.8121890,74.1323413,Karnataka,"Karwar, Karwar taluk, Uttara Kannada, Karnataka, 581301, India"
 "Karwar, Karwar, Karnataka, India",1,14.8121890,74.1323413,Karnataka,"Karwar, Karwar taluk, Uttara Kannada, Karnataka, 581301, India"
@@ -1831,7 +1870,9 @@ query,found,lat,lon,state,display_name
 "Kedar, Sarangarh Bilaigarh, Chhattisgarh, India",1,21.5696927,82.9821396,Chhattisgarh,"Kedar, Sarangarh Tahsil, Sarangarh-Bilaigarh, Chhattisgarh, India"
 "Keelkattalai, Chengalpattu, Tamil Nadu, India",1,12.9548473,80.1852685,Tamil Nadu,"Keelkattalai, Chennai Metropolitan Area, Pallavaram, Chengalpattu, Tamil Nadu, 600117, India"
 "Keelpennathur, Thiruvannamalai, Tamil Nadu, India",0,,,,
+"Keerampara Vfpck, Ernakulam, Kerala, India",0,,,,
 "Keeranur, Pudukkottai, Tamil Nadu, India",1,10.5733857,78.7842652,Tamil Nadu,"Keeranur, Kulathur taluk, Pudukkottai, Tamil Nadu, 622502, India"
+"Keezhparamba Vfpck, Kozhikode, Kerala, India",0,,,,
 "Kekri, Ajmer, Rajasthan, India",1,25.9742120,75.1545672,Rajasthan,"Kekri, Kekri Tehsil, Ajmer, Rajasthan, 305404, India"
 "Kekri, Kekri, Rajasthan, India",1,25.9742120,75.1545672,Rajasthan,"Kekri, Kekri Tehsil, Ajmer, Rajasthan, 305404, India"
 "Kendrapara, Kendrapara, Odisha, India",1,20.5042089,86.4159937,Odisha,"Kendrapara, Odisha, 754211, India"
@@ -1926,6 +1967,7 @@ query,found,lat,lon,state,display_name
 "Kicchha, Udhamsinghnagar, Uttrakhand, India",0,,,,
 "Kila Raipur, Ludhiana, Punjab, India",1,30.7623119,75.8228676,Punjab,"Kila Raipur, Ludhiana (East) Tahsil, Ludhiana, Punjab, 141201, India"
 "Kille Dharur, Beed, Maharashtra, India",0,,,,
+"Kilmannur Vfpck, Thiruvananthapuram, Kerala, India",0,,,,
 "Kilpennathur, Thiruvannamalai, Tamil Nadu, India",1,12.2498986,79.2194779,Tamil Nadu,"PHC, Kilpennathur, Pondy - Krishnagiri Road (Old NH66), Kilpennathur, Tiruvannamalai, Tamil Nadu, 604601, India"
 "Kilvelur, Nagapattinam, Tamil Nadu, India",1,10.6894330,79.7171793,Tamil Nadu,"Kilvelur, Nagapattinam, Tamil Nadu, India"
 "Kinathukadavu, Coimbatore, Tamil Nadu, India",1,10.8284322,77.0254459,Tamil Nadu,"Kinathukadavu, Kinathukadavu - Kattampatti Road, Kondampatti, Pollachi, Coimbatore, Tamil Nadu, 642109, India"
@@ -1942,6 +1984,7 @@ query,found,lat,lon,state,display_name
 "Kishangarhbas, Alwar, Rajasthan, India",1,27.8174913,76.7271790,Rajasthan,"Government Hospital, Kishangarhbas, MDR25, Kultaipur, Kishangarh Bas, Alwar, Khairthal-Tijara, Rajasthan, 301405, India"
 "Kishangarhbas, Khairthal Tijara, Rajasthan, India",1,27.8174913,76.7271790,Rajasthan,"Government Hospital, Kishangarhbas, MDR25, Kultaipur, Kishangarh Bas, Alwar, Khairthal-Tijara, Rajasthan, 301405, India"
 "Kishunpur, Fatehpur, Uttar Pradesh, India",0,,,,
+"Kizhakkancheri Vfpck, Palakad, Kerala, India",0,,,,
 "Kknagar, Thiruchirappalli, Tamil Nadu, India",0,,,,
 "Kochas, Rohtas, Bihar, India",1,25.2212679,83.9205216,Bihar,"Kochas, Rohtas, Bihar, India"
 "Kodad, Nalgonda, Telangana, India",1,16.9957665,79.9568774,Telangana,"Archana Nursing Home - Kodad, Old NH9, Naya Nagar, Kodada, Kodad mandal, Nalgonda, Telangana, 508206, India"
@@ -1950,6 +1993,7 @@ query,found,lat,lon,state,display_name
 "Kodakandal, Warangal, Telangana, India",0,,,,
 "Kodinar, Gir Somnath, Gujarat, India",1,20.7971703,70.6957211,Gujarat,"Kodinar, SH6, Kodinar, Kodinar Taluka, Gir Somnath, Gujarat, 362715, India"
 "Kodinar, Junagarh, Gujarat, India",0,,,,
+"Kodiyathur Vfpck, Kozhikode, Kerala, India",0,,,,
 "Kodumudi, Erode, Tamil Nadu, India",1,11.1338134,77.8342185,Tamil Nadu,"Kodumudi, Erode, Tamil Nadu, India"
 "Kodumur, Kurnool, Andhra Pradesh, India",1,15.6831702,77.7719739,Andhra Pradesh,"Kodumuru, Kodumur Mandal, Kurnool District, Andhra Pradesh, 518464, India"
 "Kodungalloor, Thirssur, Kerala, India",0,,,,
@@ -1970,6 +2014,7 @@ query,found,lat,lon,state,display_name
 "Kollam, Kollam, Kerala, India",1,8.8870533,76.5906696,Kerala,"Kollam, Kerala, 691001, India"
 "Kollapur, Mahbubnagar, Telangana, India",0,,,,
 "Kollapur, Nagarkurnool, Telangana, India",1,16.1061268,78.3194833,Telangana,"Kollapur, Kollapur mandal, Nagarkurnool, Telangana, 509102, India"
+"Kollayil Vfpck, Thiruvananthapuram, Kerala, India",0,,,,
 "Kollegal, Chamarajanagar, Karnataka, India",1,12.1560966,77.1071726,Karnataka,"Kollegal, Kollegala taluk, Chamarajanagar, Karnataka, 571440, India"
 "Kollegal, Chamrajnagar, Karnataka, India",0,,,,
 "Kollengode Vfpck, Palakad, Kerala, India",0,,,,
@@ -1983,6 +2028,7 @@ query,found,lat,lon,state,display_name
 "Kondotty, Malappuram, Kerala, India",1,11.1457203,75.9643753,Kerala,"Kondotty, Malappuram, Kerala, 673638, India"
 "Konganapuram, Salem, Tamil Nadu, India",1,11.5696580,77.9025476,Tamil Nadu,"Konganapuram, Edappadi, Salem, Tamil Nadu, 637102, India"
 "Konta, Sukma, Chhattisgarh, India",1,17.8110113,81.3830211,Chhattisgarh,"Konta, Konta Tahsil, Sukma, Chhattisgarh, 494114, India"
+"Koovapadi Vfpck, Ernakulam, Kerala, India",0,,,,
 "Kopaganj, Mau, Uttar Pradesh, India",1,26.0205442,83.5685545,Uttar Pradesh,"Kopaganj, Maunath Bhanjan, Mau, Uttar Pradesh, 275305, India"
 "Kopargaon, Ahilyanagar, Maharashtra, India",1,19.8370037,74.4829123,Maharashtra,"Kopargaon, Ahilyanagar District, Maharashtra, India"
 "Kopargaon, Ahmednagar, Maharashtra, India",1,19.8370037,74.4829123,Maharashtra,"Kopargaon, Ahilyanagar District, Maharashtra, India"
@@ -2058,6 +2104,7 @@ query,found,lat,lon,state,display_name
 "Kulai, Dhalai, Tripura, India",1,23.9348874,91.8436762,Tripura,"Kulai Bazar to Raiway Station Road, Ambassa, Ambassa Block, Ambassa, Dhalai, Tripura, 799289, India"
 "Kulasekaram, Nagercoil, Tamil Nadu, India",0,,,,
 "Kulgam, Anantnag, Jammu and Kashmir, India",0,,,,
+"Kulgam, Kulgam, Jammu and Kashmir, India",1,33.6446899,75.0188432,Jammu and Kashmir,"Kulgam, Jammu and Kashmir, India"
 "Kulithalai, Karur, Tamil Nadu, India",1,10.8154548,78.4881255,Tamil Nadu,"Kulithalai, Karur, Tamil Nadu, India"
 "Kullu, Himachal Pradesh, India",1,31.9578974,77.1089232,Himachal Pradesh,"Kullu, Himachal Pradesh, 175101, India"
 "Kullu, Kullu, Himachal Pradesh, India",1,31.9578974,77.1089232,Himachal Pradesh,"Kullu, Himachal Pradesh, 175101, India"
@@ -2072,6 +2119,7 @@ query,found,lat,lon,state,display_name
 "Kumta, Uttara Kannada, Karnataka, India",1,14.4372403,74.4212440,Karnataka,"Kumta, Sirsi - Kumta Highway   ಸಿರ್ಸಿ - ಕುಮಟಾ ಹೆದ್ದಾರಿ, Manaki, Kumata taluk, Uttara Kannada, Karnataka, 581343, India"
 "Kunda, Kabirdham, Chhattisgarh, India",1,22.1169703,81.4811215,Chhattisgarh,"PHC Kunda, NH130A, Mungeli Tahsil, Mungeli, Pandariya Tahsil, Kabirdham, Chhattisgarh, 491559, India"
 "Kundagol, Dharwad, Karnataka, India",1,15.2589648,75.2419706,Karnataka,"Community Health Center Kundagol, SH73, Kundagola, Kundagola taluku, Dharwad, Karnataka, India"
+"Kundapura, Udupi, Karnataka, India",1,13.6133737,74.7286856,Karnataka,"Kundapura, Railway Station Road, Kandhavara, Koni, Kundapura, Udupi, Karnataka, 576211, India"
 "Kundrathur, Kancheepuram, Tamil Nadu, India",1,12.9959652,80.0975672,Tamil Nadu,"PHC, Kundrathur, Perumal Koil Street, Kollacheri, Kundrathur, Chennai Metropolitan Area, Sriperumbudur, Kanchipuram, Tamil Nadu, 600069, India"
 "Kunigal, Tumkur, Karnataka, India",1,13.0259707,77.0314616,Karnataka,"Sri Saptagiri Hospital, Kunigal, SH33, Halgonahalli, Chikkamalalavadi, Kunigal taluk, Tumakuru, Karnataka, 572130, India"
 "Kunjpura, Karnal, Haryana, India",1,29.7161295,77.0802535,Haryana,"Kunjpura, Karnal, Haryana, India"
@@ -2090,6 +2138,8 @@ query,found,lat,lon,state,display_name
 "Kurnool, Kurnool, Andhra Pradesh, India",1,15.8309251,78.0425373,Andhra Pradesh,"Kurnool, Kurnool Mandal, Kurnool District, Andhra Pradesh, 518001, India"
 "Kurud, Dhamtari, Chhattisgarh, India",1,20.8593975,81.7099784,Chhattisgarh,"Kurud, Kurud Tahsil, Dhamtari, Chhattisgarh, 493663, India"
 "Kurukshetra, Haryana, India",1,29.9693747,76.8482787,Haryana,"Kurukshetra, Thanesar, Kurukshetra, Haryana, 136118, India"
+"Kurumassery Vfpck, Ernakulam, Kerala, India",0,,,,
+"Kurupam, Parvathipuram Manyam, Andhra Pradesh, India",1,18.8661101,83.5541837,Andhra Pradesh,"Kurupam, Kurupam Mandal, Parvathipuram Manyam District, Andhra Pradesh, 535524, India"
 "Kuruppanthura, Kottayam, Kerala, India",1,9.7401938,76.5175417,Kerala,"Kuravilangad Kuruppanthura Road, Kuruppanthara, Manjoor, Vaikom, Kottayam, Kerala, 686603, India"
 "Kurwai, Vidisha, Madhya Pradesh, India",1,24.1185386,78.0408203,Madhya Pradesh,"Kurwai, Kurwai Tahsil, Vidisha, Madhya Pradesh, 464224, India"
 "Kushinagar, Kushinagar, Uttar Pradesh, India",1,26.7438272,83.9162322,Uttar Pradesh,"Kushinagar, Kasya, Kushinagar, Uttar Pradesh, 274402, India"
@@ -2170,12 +2220,14 @@ query,found,lat,lon,state,display_name
 "Luxettipet, Mancherial, Telangana, India",1,18.9192283,79.2328067,Telangana,"Luxettipet mandal, Mancherial, Telangana, India"
 "M S Kalpana Agri Commodities Marketing Nagpur, Nagpur, Maharashtra, India",0,,,,
 "Mac Narwal Jammu, Jammu, Jammu and Kashmir, India",0,,,,
+"Mac Shopian, Shopian, Jammu and Kashmir, India",0,,,,
 "Machalpur, Rajgarh, Madhya Pradesh, India",1,24.1295077,76.3121525,Madhya Pradesh,"Machalpur, Jirapur Tahsil, Rajgarh, Madhya Pradesh, India"
 "Macharla, Palnadu, Andhra Pradesh, India",0,,,,
 "Machhiwara, Ludhiana, Punjab, India",1,30.9154607,76.1992887,Punjab,"Machhiwara, Samrala Tahsil, Ludhiana, Punjab, 141115, India"
 "Machilipatnam, Krishna, Andhra Pradesh, India",1,16.1746768,81.1431048,Andhra Pradesh,"Machilipatnam, MDR051, Machilipatnam (M), Machilipatnam, Machilipatnam Mandal, Krishna District, Andhra Pradesh, 521001, India"
 "Machmara, Unokoti, Tripura, India",0,,,,
 "Madagadipet, Pondicherry, Puducherry, India",0,,,,
+"Madakasira, Sri Sathya Sai, Andhra Pradesh, India",1,13.9405457,77.2725880,Andhra Pradesh,"Madakasira, Madakasira Mandal, Sri Sathya Sai District, Andhra Pradesh, 515301, India"
 "Madanapalli, Annamayya, Andhra Pradesh, India",1,13.5821585,78.5315181,Andhra Pradesh,"Madanapalli Sub Station, Krishnagiri - Anantapur Highway;Madanapalle Bypass, Police Residential Quarters, Devareddigaripalle, Kondamaripalle, Madanapalle Mandal, Annamayya, Andhra Pradesh, 517330, India"
 "Madanapalli, Chittor, Andhra Pradesh, India",0,,,,
 "Madanganj Kishangarh, Ajmer, Rajasthan, India",0,,,,
@@ -2250,6 +2302,7 @@ query,found,lat,lon,state,display_name
 "Maksudangarh, Guna, Madhya Pradesh, India",1,24.0668351,77.2431536,Madhya Pradesh,"Maksudangarh, Maksoodangarh Tahsil, Guna, Madhya Pradesh, India"
 "Makthal, Mahbubnagar, Telangana, India",1,16.5033503,77.5128096,Telangana,"Community Health Centre, Makthal, NH167, Makhtal, Makthal mandal, Narayanpet, Telangana, 509208, India"
 "Makthal, Narayanpet, Telangana, India",1,16.5010823,77.5133174,Telangana,"Makthal mandal, Narayanpet, Telangana, 509208, India"
+"Mala Vfpck, Thirssur, Kerala, India",0,,,,
 "Malampuzha Vfpck, Palakad, Kerala, India",0,,,,
 "Malaoud, Ludhiana, Punjab, India",0,,,,
 "Malappuram, Kerala, India",1,11.1065685,76.1101742,Kerala,"Malappuram, Kerala, India"
@@ -2343,6 +2396,7 @@ query,found,lat,lon,state,display_name
 "Mantha, Jalana, Maharashtra, India",1,19.7302305,76.3346934,Maharashtra,"Mantha, Jalna, Maharashtra, India"
 "Mantha, Jalna, Maharashtra, India",1,19.7302305,76.3346934,Maharashtra,"Mantha, Jalna, Maharashtra, India"
 "Manthani, Karimnagar, Telangana, India",0,,,,
+"Manthani, Peddapalli, Telangana, India",1,18.6512469,79.6657710,Telangana,"Manthani, Manthani mandal, Peddapalli, Telangana, 505184, India"
 "Mantralayam, Kurnool, Andhra Pradesh, India",1,15.9413643,77.4236981,Andhra Pradesh,"Mantralayam, Mantralayam Mandal, Kurnool District, Andhra Pradesh, 518345, India"
 "Manubazar, South District, Tripura, India",1,23.0668626,91.6445223,Tripura,"Manubazar Rural Hospital, NH8, Manu Bazar, Satchand, Sabroom, South Tripura, Tripura, 799143, India"
 "Manubazar, South Tripura, Tripura, India",1,23.0668626,91.6445223,Tripura,"Manubazar Rural Hospital, NH8, Manu Bazar, Satchand, Sabroom, South Tripura, Tripura, 799143, India"
@@ -2358,12 +2412,14 @@ query,found,lat,lon,state,display_name
 "Maregoan, Yavatmal, Maharashtra, India",0,,,,
 "Mariani, Jorhat, Assam, India",1,26.6009318,94.3386241,Assam,"Mariani, Jorhat, Assam, India"
 "Markapur, Markapuram, Andhra Pradesh, India",1,15.7406698,79.2698502,Andhra Pradesh,"Markapur, Markapur Mandal, Markapuram District, Andhra Pradesh, 523316, India"
+"Marottichal Vfpck, Thirssur, Kerala, India",0,,,,
 "Maski, Raichur, Karnataka, India",1,15.9752913,76.6227074,Karnataka,"Maski, Maski taluku, Raichur, Karnataka, India"
 "Masli, Dhalai, Tripura, India",0,,,,
 "Masmara, Unokoti, Tripura, India",0,,,,
 "Matar, Kheda, Gujarat, India",1,22.7073839,72.6623162,Gujarat,"Matar, Matar Taluka, Kheda, Gujarat, 387530, India"
 "Mathabhanga, Coochbehar, West Bengal, India",0,,,,
 "Mathura, Mathura, Uttar Pradesh, India",1,27.4955539,77.6855554,Uttar Pradesh,"Mathura, Uttar Pradesh, 281001, India"
+"Mattathur Vfpck, Thirssur, Kerala, India",0,,,,
 "Mau, Chitrakut, Uttar Pradesh, India",0,,,,
 "Mau, Uttar Pradesh, India",1,26.0390905,83.4985846,Uttar Pradesh,"Mau, Uttar Pradesh, India"
 "Mauda, Nagpur, Maharashtra, India",1,21.1438248,79.3955738,Maharashtra,"Mauda, Mauda Taluka, Nagpur, Maharashtra, 441104, India"
@@ -2415,6 +2471,7 @@ query,found,lat,lon,state,display_name
 "Melapalayam, Tirunelveli, Tamil Nadu, India",1,8.7008810,77.7159547,Tamil Nadu,"Melapalayam, Palayamkottai, Tirunelveli, Tamil Nadu, 627005, India"
 "Melur, Madurai, Tamil Nadu, India",1,10.0858443,78.3560235,Tamil Nadu,"Melur, Madurai, Tamil Nadu, India"
 "Memari, Purba Bardhaman, West Bengal, India",1,23.1777293,88.0966249,West Bengal,"Memari, Memari - I, Purba Bardhaman, West Bengal, 713146, India"
+"Merakamudidam, Vijayanagaram, Andhra Pradesh, India",1,18.4114405,83.4621052,Andhra Pradesh,"Merakamudidam, Merakamudidam Mandal, Vizianagaram District, Andhra Pradesh, 535102, India"
 "Merta City, Nagaur, Rajasthan, India",1,26.6480362,74.0335019,Rajasthan,"Merta City, Merta Tehsil, Nagaur, Rajasthan, 341510, India"
 "Metpally, Jagtial, Telangana, India",1,18.8475412,78.6335998,Telangana,"TGSRTC Bus Depot , Metpally, Metpalli, Metpalli mandal, Jagtial, Telangana, 505325, India"
 "Metpally, Karimnagar, Telangana, India",1,18.2773140,79.3650118,Telangana,"Metpally-4, NH563, Veenavanka, Shankarapatnam mandal, Karimnagar, Telangana, 505490, India"
@@ -2453,6 +2510,7 @@ query,found,lat,lon,state,display_name
 "Monday, Nagercoil, Tamil Nadu, India",0,,,,
 "Moochamkundu Vfpck, Palakad, Kerala, India",0,,,,
 "Moodigere, Chikmagalur, Karnataka, India",0,,,,
+"Mookkannur Vfpck, Ernakulam, Kerala, India",0,,,,
 "Moolanur, Erode, Tamil Nadu, India",0,,,,
 "Moonak, Sangrur, Punjab, India",1,29.8200935,75.8912372,Punjab,"Moonak, Moonak Tahsil, Sangrur, Punjab, 148033, India"
 "Moovattupuzha, Ernakulam, Kerala, India",0,,,,
@@ -2470,6 +2528,7 @@ query,found,lat,lon,state,display_name
 "Mothkur, Nalgonda, Telangana, India",1,17.4571997,79.2710325,Telangana,"Primary Health Centre, Mothkur, JB, JATANGI BAVI, Mothkur mandal, Nalgonda, Telangana, 508277, India"
 "Motihari, East Champaran Motihari, Bihar, India",1,26.6506888,84.9114654,Bihar,"Motihari, East Champaran, Bihar, India"
 "Mottagaon, Dhenkanal, Odisha, India",0,,,,
+"Movva, Krishna, Andhra Pradesh, India",1,16.2253146,80.9153783,Andhra Pradesh,"Movva, Movva Mandal, Krishna District, Andhra Pradesh, 521135, India"
 "Mow, Bhind, Madhya Pradesh, India",0,,,,
 "Moynaguri, Jalpaiguri, West Bengal, India",0,,,,
 "Ms Kalpana Agri Commodities Marketing, Nagpur, Maharashtra, India",0,,,,
@@ -2514,6 +2573,7 @@ query,found,lat,lon,state,display_name
 "Muradabad, Sambhal, Uttar Pradesh, India",0,,,,
 "Muradnagar, Ghaziabad, Uttar Pradesh, India",1,28.7733808,77.5033582,Uttar Pradesh,"Muradnagar, Modinagar, Ghaziabad, Uttar Pradesh, 201206, India"
 "Murbad, Thane, Maharashtra, India",1,19.2571180,73.3907493,Maharashtra,"Murbad, Murbad Subdistrict, Thane, Maharashtra, 421401, India"
+"Muriyad Vfpck, Thirssur, Kerala, India",0,,,,
 "Murliganj, Madhepura, Bihar, India",1,25.8764452,86.9369340,Bihar,"Murliganj, Madhepura, Bihar, 852122, India"
 "Murshidabad, West Bengal, India",1,24.1745993,88.2721335,West Bengal,"Murshidabad, Murshidabad Jiaganj, Murshidabad, West Bengal, 742149, India"
 "Murtizapur, Akola, Maharashtra, India",1,20.6919255,77.0170008,Maharashtra,"murtizapur road, Malkapur (Ct), Akola, Maharashtra, 444001, India"
@@ -2552,6 +2612,7 @@ query,found,lat,lon,state,display_name
 "Nagapattinam, Tamil Nadu, India",1,10.6026203,79.7619348,Tamil Nadu,"Nagapattinam, Tamil Nadu, India"
 "Nagar, Bharatpur, Rajasthan, India",1,27.2127919,77.4699379,Rajasthan,"Subhash Nagar, Bharatpur, Bharatpur Tehsil, Bharatpur, Rajasthan, 321001, India"
 "Nagar, Deeg, Rajasthan, India",1,27.4216563,77.1004110,Rajasthan,"Nagar, Nagar Tehsil, Deeg, Rajasthan, 321205, India"
+"Nagaram, Dr B R A Konaseema, Andhra Pradesh, India",0,,,,
 "Nagari, Chittor, Andhra Pradesh, India",0,,,,
 "Nagari, Dhamtari, Chhattisgarh, India",1,20.3502602,81.9580292,Chhattisgarh,"Nagari, Nagri Tahsil, Dhamtari, Chhattisgarh, 493778, India"
 "Nagarkurnool, Mahbubnagar, Telangana, India",1,16.5007831,78.2869976,Telangana,"Fire Station, Nagarkurnool, SH20, Devuni Palem, Nagar_Kurnool mandal, Nagarkurnool, Telangana, 509215, India"
@@ -2602,6 +2663,7 @@ query,found,lat,lon,state,display_name
 "Nandgaon, Nashik, Maharashtra, India",1,20.3094018,74.6597622,Maharashtra,"Nandgaon, SH25, Nandgaon, Nandgaon Taluka, Nashik, Maharashtra, 423106, India"
 "Nandigama, Ntr, Andhra Pradesh, India",1,16.7734733,80.2855279,Andhra Pradesh,"Nandigama, Nandigama Mandal, NTR District, Andhra Pradesh, 521185, India"
 "Nandikotkur, Kurnool, Andhra Pradesh, India",0,,,,
+"Nandikotkur, Nandyal, Andhra Pradesh, India",1,15.8562000,78.2700000,Andhra Pradesh,"Nandikotkur, Nandikotkur Mandal, Nandyal District, Andhra Pradesh, 518401, India"
 "Nandura, Buldhana, Maharashtra, India",1,20.8385687,76.4603069,Maharashtra,"Nandura, NH53, Ward Number 2, Mahamdpur, Nandura, Buldhana, Maharashtra, 443404, India"
 "Nandurbar, Nandurbar, Maharashtra, India",1,21.3737635,74.2445558,Maharashtra,"Nandurbar, Street Havey, Nandurbar, Nandurbar Taluka, Nandurbar, Maharashtra, 425412, India"
 "Nandyal, Andhra Pradesh, India",1,15.4736293,78.4806592,Andhra Pradesh,"Nandyal, Nandyal Mandal, Nandyal District, Andhra Pradesh, 518501, India"
@@ -2750,6 +2812,7 @@ query,found,lat,lon,state,display_name
 "P O Uparhali Guwahati, Kamrup, Assam, India",0,,,,
 "Paatan, Jabalpur, Madhya Pradesh, India",0,,,,
 "Pabiacherra, Unokoti, Tripura, India",0,,,,
+"Pachar Pulwama, Pulwama, Jammu and Kashmir, India",0,,,,
 "Pachaur, Rajgarh, Madhya Pradesh, India",0,,,,
 "Pachora, Jalgaon, Maharashtra, India",1,20.6562576,75.4011092,Maharashtra,"Pachora, Jalgaon, Maharashtra, India"
 "Padampur, Bargarh, Odisha, India",1,20.9993052,83.0632400,Odisha,"Padampur, Padmapur, Bargarh, Odisha, India"
@@ -2762,6 +2825,7 @@ query,found,lat,lon,state,display_name
 "Pahari, Deeg, Rajasthan, India",1,27.7102563,77.0852209,Rajasthan,"Pahari, Pahari Tehsil, Deeg, Rajasthan, 321204, India"
 "Pai, Kaithal, Haryana, India",1,29.7061233,76.5274320,Haryana,"Pai, Fatehpur Pundri, Kaithal, Haryana, 136043, India"
 "Paithan, Chattrapati Sambhajinagar, Maharashtra, India",0,,,,
+"Pakala, Tirupathi, Andhra Pradesh, India",0,,,,
 "Pakhanjur, Kanker, Chhattisgarh, India",1,20.0387175,80.6244334,Chhattisgarh,"Pakhanjur, Pakhanjur Tahsil, Uttar Bastar Kanker, Chhattisgarh, 494776, India"
 "Pala, Kottayam, Kerala, India",1,9.7130742,76.6831302,Kerala,"Pala, Meenachil, Kottayam, Kerala, 686575, India"
 "Palacode, Dharmapuri, Tamil Nadu, India",1,12.3041231,78.0728817,Tamil Nadu,"Palacode, Palakkodu, Dharmapuri, Tamil Nadu, 636808, India"
@@ -2788,6 +2852,7 @@ query,found,lat,lon,state,display_name
 "Pali, Pali, Rajasthan, India",1,25.7682376,73.3275135,Rajasthan,"Pali, Pali Tehsil, Pali, Rajasthan, 306401, India"
 "Paliakala, Lakhimpur, Uttar Pradesh, India",0,,,,
 "Palitana, Bhavnagar, Gujarat, India",1,21.5236104,71.8219597,Gujarat,"Palitana, Palitana Taluka, Bhavnagar, Gujarat, 364270, India"
+"Paliyamangalam Vfpck, Palakad, Kerala, India",0,,,,
 "Palladam Rm, Thiruppur, Tamil Nadu, India",0,,,,
 "Palladam, Coimbatore, Tamil Nadu, India",1,10.9542957,77.0887963,Tamil Nadu,"Palladam - Kochi Road, Kallapalayam, Sulur, Coimbatore, Tamil Nadu, 641016, India"
 "Palladam, Thiruppur, Tamil Nadu, India",0,,,,
@@ -2805,11 +2870,13 @@ query,found,lat,lon,state,display_name
 "Pamarru, Krishna, Andhra Pradesh, India",1,16.3226443,80.9605914,Andhra Pradesh,"Pamarru, Pamarru Mandal, Krishna District, Andhra Pradesh, 521157, India"
 "Pamohi, Kamrup, Assam, India",1,26.1071807,91.6324615,Assam,"Garchuk Pamohi Road, Azara, Kamrup Metropolitan, Assam, 781017, India"
 "Pampady, Kottayam, Kerala, India",1,9.5656334,76.6443645,Kerala,"Pampady, Kottayam, Kerala, 686502, India"
+"Pananchery Vfpck, Thirssur, Kerala, India",0,,,,
 "Panchkul, Panchkula, Haryana, India",0,,,,
 "Panchkula, Haryana, India",1,30.6975401,76.8551066,Haryana,"Panchkula, Haryana, 134108, India"
 "Panchkula, Panchkula, Haryana, India",1,30.6975401,76.8551066,Haryana,"Panchkula, Haryana, 134108, India"
 "Panchmahals, Gujarat, India",0,,,,
 "Panchpedwa, Balrampur, Uttar Pradesh, India",0,,,,
+"Pandalam Vfpck, Pathanamthitta, Kerala, India",0,,,,
 "Pandariya, Kabirdham, Chhattisgarh, India",1,22.2656365,81.4323289,Chhattisgarh,"Pandariya Tahsil, Kabirdham, Chhattisgarh, India"
 "Pandavapura, Mandya, Karnataka, India",1,12.5011414,76.6731501,Karnataka,"Pandavapura, Pandavapura taluk, Mandya, Karnataka, 571434, India"
 "Pandhakawada, Yavatmal, Maharashtra, India",0,,,,
@@ -2845,16 +2912,20 @@ query,found,lat,lon,state,display_name
 "Paranda, Dharashiv, Maharashtra, India",1,18.2683477,75.4507536,Maharashtra,"Paranda, Dharashiv, Maharashtra, 413502, India"
 "Parappanangadi Vfpck, Malappuram, Kerala, India",0,,,,
 "Parappanangadi, Malappuram, Kerala, India",1,11.0507863,75.8640002,Kerala,"Parappanangadi, Palathingal, Tirurangadi, Malappuram, Kerala, India"
+"Parassala Vfpck, Thiruvananthapuram, Kerala, India",0,,,,
 "Parassala, Thiruvananthapuram, Kerala, India",1,8.3428993,77.1547766,Kerala,"Parassala, Neyyattinkara, Thiruvananthapuram, Kerala, 695502, India"
 "Paraswada, Balaghat, Madhya Pradesh, India",1,22.1769511,80.2939157,Madhya Pradesh,"Paraswada, Paraswada Tahsil, Balaghat, Madhya Pradesh, 481556, India"
+"Parathode Vfpck, Kottayam, Kerala, India",0,,,,
 "Parbhani, Maharashtra, India",1,19.2901981,76.6026443,Maharashtra,"Parbhani, Maharashtra, India"
 "Parbhani, Parbhani, Maharashtra, India",1,19.2447104,76.7760840,Maharashtra,"Parbhani, Maharashtra, India"
 "Parchur, Bapatla, Andhra Pradesh, India",1,15.9838408,80.3359897,Andhra Pradesh,"Parchur Mandal, Bapatla District, Andhra Pradesh, 523169, India"
+"Pardi, Valsad, Gujarat, India",1,20.5137936,72.9242196,Gujarat,"Pardi, SH186, Pardi, Pardi Taluka, Valsad, Gujarat, 396020, India"
 "Pargi, Ranga Reddy, Telangana, India",1,17.0703486,78.1862969,Telangana,"Pargi Road, Shadnagar, Farooqnagar mandal, Ranga Reddy, Telangana, 509216, India"
 "Pargi, Vikarabad, Telangana, India",1,17.1685198,77.8797905,Telangana,"Pargi mandal, Vikarabad, Telangana, India"
 "Parikshitgarh, Meerut, Uttar Pradesh, India",1,28.9710700,77.9328020,Uttar Pradesh,"CHC Parikshitgarh, MDR152W, Kithaur, Mawana, Meerut, Uttar Pradesh, 250406, India"
 "Parimpore Srinagar, Srinagar, Jammu and Kashmir, India",0,,,,
 "Parimpore, Srinagar, Jammu and Kashmir, India",0,,,,
+"Pariyaram Vfpck, Thirssur, Kerala, India",0,,,,
 "Parkal, Warangal, Telangana, India",1,18.2008695,79.7016692,Telangana,"Post Partum Unit (PPU), Parkal, Parkal Narlapur Road, Madharam, Parkal mandal, Warangal, Telangana, 506164, India"
 "Parlakhemundi, Gajapati, Odisha, India",1,18.7857240,84.0816192,Odisha,"Parlakhemundi, liveling road, Paralakhemundi Town, Kasturi Nagar, Paralakhemundi, Gajapati, Odisha, 761200, India"
 "Parli Vaijnath, Beed, Maharashtra, India",1,18.8527263,76.5248259,Maharashtra,"Parli-Vaijnath, NH548B, Parli, Beed, Maharashtra, 431515, India"
@@ -2868,6 +2939,7 @@ query,found,lat,lon,state,display_name
 "Partur, Jalna, Maharashtra, India",1,19.4882762,76.2606978,Maharashtra,"Partur, Jalna, Maharashtra, India"
 "Paruthipattu, Thiruvallur, Tamil Nadu, India",1,13.0892692,80.1133630,Tamil Nadu,"Paruthipattu, Avadi, Chennai Metropolitan Area, Avadi, Thiruvallur, Tamil Nadu, 600054, India"
 "Paruthipattu, Thiruvellore, Tamil Nadu, India",0,,,,
+"Parvathipuram, Parvathipuram Manyam, Andhra Pradesh, India",1,18.7831860,83.4278759,Andhra Pradesh,"Parvathipuram, Parvathipuram Mandal, Parvathipuram Manyam District, Andhra Pradesh, 535501, India"
 "Pasighat, East Siang, Arunachal Pradesh, India",1,28.0709226,95.3248586,Arunachal Pradesh,"Bakin Pertin Hospital, Pasighat, NH515, Pasighat, East Siang, East Siang district, Arunachal Pradesh, 791102, India"
 "Patan, Gujarat, India",1,23.7737530,71.6798581,Gujarat,"Patan, Gujarat, India"
 "Patan, Jabalpur, Madhya Pradesh, India",1,23.2830097,79.6945343,Madhya Pradesh,"Patan, Patan Tahsil, Jabalpur, Madhya Pradesh, 483113, India"
@@ -2892,6 +2964,7 @@ query,found,lat,lon,state,display_name
 "Patran, Patiala, Punjab, India",1,29.9554252,76.0516968,Punjab,"Patran, Patran Tahsil, Patiala, Punjab, 147105, India"
 "Pattambi, Palakad, Kerala, India",0,,,,
 "Pattamundai, Kendrapara, Odisha, India",1,20.5626441,86.5908069,Odisha,"Pattamundai, Kendrapara, Odisha, India"
+"Pattazhy North Vfpck, Kollam, Kerala, India",0,,,,
 "Patti, Tarntaran, Punjab, India",0,,,,
 "Pattikonda, Kurnool, Andhra Pradesh, India",1,15.3954238,77.5014036,Andhra Pradesh,"Pattikonda, Pattikonda Mandal, Kurnool District, Andhra Pradesh, 518380, India"
 "Pattukottai, Thanjavur, Tamil Nadu, India",1,10.3880791,79.2651362,Tamil Nadu,"Pattukottai - Peravurani - Aranthangi Road, Ennanivayal, Pillankuli, Pattukkottai, Thanjavur, Tamil Nadu, India"
@@ -2904,6 +2977,7 @@ query,found,lat,lon,state,display_name
 "Pawai, Panna, Madhya Pradesh, India",1,24.2579477,80.1829277,Madhya Pradesh,"Pawai, Pawai Tahsil, Panna, Madhya Pradesh, India"
 "Payagpur, Shravasti, Uttar Pradesh, India",0,,,,
 "Payakaraopeta, Anakapally, Andhra Pradesh, India",0,,,,
+"Payyannur, Kannur, Kerala, India",1,12.1511877,75.2560290,Kerala,"Payyannur, Payyannur Taluk, Kannur, Kerala, India"
 "Pazhayannur Vfpck, Thirssur, Kerala, India",0,,,,
 "Pedana, Krishna, Andhra Pradesh, India",1,16.2608449,81.1522283,Andhra Pradesh,"Pedana, Pedana Mandal, Krishna District, Andhra Pradesh, 521366, India"
 "Peddapalli, Karimnagar, Telangana, India",0,,,,
@@ -2919,6 +2993,7 @@ query,found,lat,lon,state,display_name
 "Pendurthi, Visakhapatnam, Andhra Pradesh, India",1,17.8213580,83.2065820,Andhra Pradesh,"Pendurthi, Pendurthi Mandal, Visakhapatnam District, Andhra Pradesh, 531173, India"
 "Pennagaram, Dharmapuri, Tamil Nadu, India",1,12.1125277,77.8677247,Tamil Nadu,"Pennagaram, Dharmapuri, Tamil Nadu, India"
 "Penugonda, West Godavari, Andhra Pradesh, India",1,16.6605540,81.7502975,Andhra Pradesh,"Government Hospital, Penugonda, Cherukuwada, Near Infant Jesus High School, Penugonda Town, Cherukuvada, Penugonda, Penugonda Mandal, West Godavari District, Andhra Pradesh, 534320, India"
+"Penukonda, Sri Sathya Sai, Andhra Pradesh, India",1,14.0846808,77.5966537,Andhra Pradesh,"Penukonda, Penukonda Mandal, Sri Sathya Sai District, Andhra Pradesh, 515110, India"
 "Perambakkam, Thiruvallur, Tamil Nadu, India",1,13.0377208,79.8133227,Tamil Nadu,"Perambakkam, Chennai Metropolitan Area, Thiruvallur, Tamil Nadu, 631402, India"
 "Perambakkam, Thiruvellore, Tamil Nadu, India",0,,,,
 "Perambalur, Perambalur, Tamil Nadu, India",1,11.2356695,78.8688353,Tamil Nadu,"Perambalur, Tamil Nadu, India"
@@ -2926,6 +3001,8 @@ query,found,lat,lon,state,display_name
 "Perampet, Vellore, Tamil Nadu, India",0,,,,
 "Peravurani, Thanjavur, Tamil Nadu, India",1,10.2857334,79.2006507,Tamil Nadu,"Peravurani, Pattukottai - Peravurani - Aranthangi Road, Peravurani, Thanjavur, Tamil Nadu, 614804, India"
 "Peren, Nagaland, India",1,25.4499691,93.6001738,Nagaland,"Peren, Nagaland, India"
+"Perfect Krishi Pvt Ltd Dist Nashik, Nashik, Maharashtra, India",0,,,,
+"Perfect Krushi Tal Madha Dist Solapur, Solapur, Maharashtra, India",0,,,,
 "Perinthalmanna, Malappuram, Kerala, India",1,10.9909460,76.2299237,Kerala,"Perinthalmanna, Malappuram, Kerala, India"
 "Periyakulam, Theni, Tamil Nadu, India",1,10.1198663,77.5467069,Tamil Nadu,"Periyakulam, Theni, Tamil Nadu, 625604, India"
 "Periyapatna, Mysuru, Karnataka, India",1,12.3372494,76.0988013,Karnataka,"Periyapatna, Piriyapattana taluk, Mysuru District, Karnataka, 571107, India"
@@ -2950,6 +3027,7 @@ query,found,lat,lon,state,display_name
 "Phirangipuram, Guntur, Andhra Pradesh, India",1,16.2923128,80.2618841,Andhra Pradesh,"Phirangipuram, Phirangipuram Mandal, Guntur District, Andhra Pradesh, 522529, India"
 "Pichhour, Shivpuri, Madhya Pradesh, India",0,,,,
 "Pidugurala, Palnadu, Andhra Pradesh, India",0,,,,
+"Piler, Annamayya, Andhra Pradesh, India",1,13.6625987,78.9280785,Andhra Pradesh,"Piler, NH71, Mekalavandlapalle, Pileru, Pileru Mandal, Annamayya, Andhra Pradesh, 517214, India"
 "Pilibanga, Hanumangarh, Rajasthan, India",1,29.4916223,74.0790249,Rajasthan,"Pilibanga, Pilibanga Tehsil, Hanumangarh, Rajasthan, 335803, India"
 "Pilibhit, Pillibhit, Uttar Pradesh, India",0,,,,
 "Pillibhit, Uttar Pradesh, India",0,,,,
@@ -2963,6 +3041,7 @@ query,found,lat,lon,state,display_name
 "Piprai, Ashoknagar, Madhya Pradesh, India",1,24.5107302,77.9648249,Madhya Pradesh,"Piprai, Piprai Tahsil, Ashoknagar, Madhya Pradesh, India"
 "Pipriya, Kabirdham, Chhattisgarh, India",0,,,,
 "Piravam, Ernakulam, Kerala, India",1,9.8777261,76.4873991,Kerala,"Rajadhiraja St. Mary's Jacobite Syrian Cathedral, Piravom, MDR, Mulloorpady, Piravom, Muvattupuzha, Ernakulam, Kerala, 686664, India"
+"Piravanthoor Vfpck, Kollam, Kerala, India",0,,,,
 "Pirda, Mahasamund, Chhattisgarh, India",1,21.3668283,82.7728628,Chhattisgarh,"Pirda, Pithora Tahsil, Mahasamund, Chhattisgarh, India"
 "Piriya Pattana, Mysore, Karnataka, India",0,,,,
 "Piro, Bhojpur, Bihar, India",1,25.3383191,84.3540878,Bihar,"Piro, Bhojpur, Bihar, India"
@@ -2981,6 +3060,7 @@ query,found,lat,lon,state,display_name
 "Pmy Paonta Sahib, Sirmore, Himachal Pradesh, India",0,,,,
 "Pmy Una, Una, Himachal Pradesh, India",0,,,,
 "Pochampalli, Krishnagiri, Tamil Nadu, India",1,12.3478931,78.3766041,Tamil Nadu,"Pochampalli, Krishnagiri, Tamil Nadu, India"
+"Podili, Markapuram, Andhra Pradesh, India",1,15.6060134,79.6114995,Andhra Pradesh,"Podili, Podili Mandal, Markapuram District, Andhra Pradesh, 523240, India"
 "Pohari, Shivpuri, Madhya Pradesh, India",1,25.5401891,77.3641395,Madhya Pradesh,"Pohari, Pohri Tahsil, Shivpuri, Madhya Pradesh, 473775, India"
 "Polavaram, Andhra Pradesh, India",1,17.6184957,81.6331211,Andhra Pradesh,"Polavaram District, Andhra Pradesh, India"
 "Polavaram, Eluru, Andhra Pradesh, India",1,17.2467444,81.6439120,Andhra Pradesh,"Polavaram, Polavaram Mandal, Eluru District, Andhra Pradesh, 534315, India"
@@ -3018,6 +3098,7 @@ query,found,lat,lon,state,display_name
 "Prayagraj, Prayagraj, Uttar Pradesh, India",1,25.4381302,81.8338005,Uttar Pradesh,"Prayagraj, Allahabad, Prayagraj, Uttar Pradesh, 211001, India"
 "Prayagraj, Uttar Pradesh, India",1,25.4381302,81.8338005,Uttar Pradesh,"Prayagraj, Allahabad, Prayagraj, Uttar Pradesh, 211001, India"
 "Premium Krushi Utpanna Bazar Nashik, Nashik, Maharashtra, India",0,,,,
+"Prichoo Pulwama, Pulwama, Jammu and Kashmir, India",0,,,,
 "Prithvipur, Niwadi, Madhya Pradesh, India",0,,,,
 "Prithvipur, Tikamgarh, Madhya Pradesh, India",1,25.2087003,78.7490451,Madhya Pradesh,"Government Hospital, Prithvipur, NH539, Samariya, Hiranagar, Pirthipur, Prithvipur Tahsil, Tikamgarh, Madhya Pradesh, 472336, India"
 "Proddatur, Cuddapah, Andhra Pradesh, India",0,,,,
@@ -3030,8 +3111,10 @@ query,found,lat,lon,state,display_name
 "Pugal Road, Bikaner, Rajasthan, India",1,28.0283917,73.3176272,Rajasthan,"geomin solution pvt ltd, Junagarh Fort Road, Lalgarh, Bikaner, Bikaner Tehsil, Bikaner, Rajasthan, 334001, India"
 "Pukharayan, Kanpur Dehat, Uttar Pradesh, India",0,,,,
 "Pulgaon, Wardha, Maharashtra, India",1,20.7258046,78.3176198,Maharashtra,"Pulgaon, Deoli, Wardha, Maharashtra, 442302, India"
+"Pulivendala, Ysr Kadapa, Andhra Pradesh, India",0,,,,
 "Pullambadi, Thiruchirappalli, Tamil Nadu, India",0,,,,
 "Pulpally, Wayanad, Kerala, India",1,11.7932652,76.1643871,Kerala,"Pulpally, Sulthanbathery, Wayanad, Kerala, 673579, India"
+"Pulwama, Jammu and Kashmir, India",1,33.9490472,75.0418335,Jammu and Kashmir,"Pulwama, Jammu and Kashmir, India"
 "Punalur, Kollam, Kerala, India",1,9.0174612,76.9264764,Kerala,"Punalur, Kollam, Kerala, 691305, India"
 "Punchaipuliyampatti, Erode, Tamil Nadu, India",0,,,,
 "Pundibari, Coochbehar, West Bengal, India",0,,,,
@@ -3050,10 +3133,14 @@ query,found,lat,lon,state,display_name
 "Puruliya, West Bengal, India",1,23.3333330,86.4166670,West Bengal,"Puruliya, Purulia, West Bengal, 723101, India"
 "Purwa, Unnao, Uttar Pradesh, India",1,26.4863403,80.8367138,Uttar Pradesh,"Purwa, Unnao, Uttar Pradesh, India"
 "Pusad, Yavatmal, Maharashtra, India",1,19.8858198,77.4846120,Maharashtra,"Pusad, Yavatmal, Maharashtra, India"
+"Pusapatirega, Vijayanagaram, Andhra Pradesh, India",1,18.0914739,83.5517750,Andhra Pradesh,"Pusapatirega, Pusapatirega Mandal, Vizianagaram District, Andhra Pradesh, 535204, India"
 "Pusor, Raigarh, Chhattisgarh, India",0,,,,
 "Puthupariyaram Vfpck, Palakad, Kerala, India",0,,,,
 "Puthur Vfpck, Thirssur, Kerala, India",0,,,,
+"Puttaparthi, Sri Sathya Sai, Andhra Pradesh, India",1,14.1636778,77.8124982,Andhra Pradesh,"Puttaparthi, Puttaparthi Mandal, Sri Sathya Sai District, Andhra Pradesh, 515134, India"
+"Puttur, Dakshina Kannada, Karnataka, India",1,12.7632858,75.2018421,Karnataka,"Puttur, Putturu taluk, Dakshina Kannada, Karnataka, 574201, India"
 "Puttur, Mangalore, Karnataka, India",0,,,,
+"Puttur, Tirupathi, Andhra Pradesh, India",0,,,,
 "Puwaha, Shahjahanpur, Uttar Pradesh, India",0,,,,
 "Quadian, Gurdaspur, Punjab, India",0,,,,
 "Quilandy, Kozhikode, Kerala, India",1,11.4615980,75.7020521,Kerala,"Quilandy, Thikkodi, Koyilandi, Kozhikode, Kerala, India"
@@ -3064,6 +3151,7 @@ query,found,lat,lon,state,display_name
 "Raebarelli, Uttar Pradesh, India",1,26.7723970,80.9443626,Uttar Pradesh,"Raebarelli Road, Telibagh, Lucknow, Uttar Pradesh, 226001, India"
 "Raghogarh, Guna, Madhya Pradesh, India",1,24.4407065,77.1950489,Madhya Pradesh,"Raghogarh, Raghogarh Tahsil, Guna, Madhya Pradesh, 473226, India"
 "Raghunathpur, Surguja, Chhattisgarh, India",1,23.0715420,83.3072850,Chhattisgarh,"Primary Health Centre, Raghunathpur, NH43, Lundra Tahsil, Surguja, Chhattisgarh, 497101, India"
+"Rahama, Jagatsinghpur, Odisha, India",0,,,,
 "Rahata, Ahilyanagar, Maharashtra, India",1,19.7170595,74.4799561,Maharashtra,"Rahata, Rahta, Ahilyanagar District, Maharashtra, 423107, India"
 "Rahata, Ahmednagar, Maharashtra, India",1,19.7170595,74.4799561,Maharashtra,"Rahata, Rahta, Ahilyanagar District, Maharashtra, 423107, India"
 "Rahatgarh, Sagar, Madhya Pradesh, India",1,23.7926876,78.3986974,Madhya Pradesh,"Rahatgarh, Rahatgarh Tahsil, Sagar, Madhya Pradesh, India"
@@ -3090,6 +3178,8 @@ query,found,lat,lon,state,display_name
 "Raisingh Nagar, Ganganagar, Rajasthan, India",1,29.5376590,73.4494580,Rajasthan,"CHC Raisingh Nagar, NH911, Raisinghnagar, Raisinghnagar Tehsil, Sri Ganganagar, Rajasthan, 335051, India"
 "Rajahmundry, East Godavari, Andhra Pradesh, India",1,17.0050454,81.7804732,Andhra Pradesh,"Rajamahendravaram, Rajamahendravaram Urban Mandal, East Godavari District, Andhra Pradesh, 533101, India"
 "Rajakkad Vfpck, Idukki, Kerala, India",0,,,,
+"Rajam, Vijayanagaram, Andhra Pradesh, India",1,18.4497559,83.6564679,Andhra Pradesh,"Rajam, Rajam Mandal, Vizianagaram District, Andhra Pradesh, 532127, India"
+"Rajanagaram, East Godavari, Andhra Pradesh, India",1,17.0835404,81.9047936,Andhra Pradesh,"Rajanagaram, Rajanagaram Mandal, East Godavari District, Andhra Pradesh, 533294, India"
 "Rajanna Siricilla, Telangana, India",0,,,,
 "Rajapalayam, Virudhunagar, Tamil Nadu, India",1,9.4031584,77.5182644,Tamil Nadu,"Rajapalayam, Virudhunagar, Tamil Nadu, India"
 "Rajasamand, Rajasthan, India",0,,,,
@@ -3121,6 +3211,7 @@ query,found,lat,lon,state,display_name
 "Ramanathapuram, Ramanathapuram, Tamil Nadu, India",1,9.3588632,78.8375276,Tamil Nadu,"Ramanathapuram, Cochin – Madurai - Dhanushkodi Road (Old NH49), Ramanathapuram, Tamil Nadu, 623504, India"
 "Ramannapet, Nalgonda, Telangana, India",1,16.8260065,79.4965454,Telangana,"Ramannapet, Miryalaguda, Miryalaguda mandal, Nalgonda, Telangana, 508200, India"
 "Ramanujganj, Balrampur, Chhattisgarh, India",1,23.8063780,83.6998108,Chhattisgarh,"Ramanujganj, Ramanujganj Tahsil, Balrampur, Chhattisgarh, 497220, India"
+"Ramapuram Vfpck, Kottayam, Kerala, India",0,,,,
 "Ramdev Krushi Bazaar Digras Road Manora Dist Washim, Yavatmal, Maharashtra, India",0,,,,
 "Ramdev Krushi Bazaar, Yavatmal, Maharashtra, India",0,,,,
 "Ramdurga, Belagavi, Karnataka, India",0,,,,
@@ -3177,6 +3268,7 @@ query,found,lat,lon,state,display_name
 "Rayagada, Odisha, India",1,19.4426698,83.5873053,Odisha,"Rayagada, Odisha, India"
 "Rayagada, Rayagada, Odisha, India",1,19.1753646,83.4106800,Odisha,"Rayagada, NH326, Thumbiguda, Rayagada, Odisha, 765001, India"
 "Rayya, Amritsar, Punjab, India",1,31.5400094,75.2320334,Punjab,"Rayya, Baba Bakala Tahsil, Amritsar, Punjab, 143112, India"
+"Razole, Dr B R A Konaseema, Andhra Pradesh, India",0,,,,
 "Reasi, Udhampur, Jammu and Kashmir, India",1,33.0912325,74.8759611,Jammu and Kashmir,"Reasi Road, Chenani to Panjar, Kaohwal, Reasi, Reasi district, Jammu and Kashmir, 182311, India"
 "Redhills, Thiruvellore, Tamil Nadu, India",0,,,,
 "Rehati, Sehore, Madhya Pradesh, India",0,,,,
@@ -3218,6 +3310,7 @@ query,found,lat,lon,state,display_name
 "Rythu Bazar Erragadda, Hyderabad, Telangana, India",0,,,,
 "Rythu Bazar Falaknuma, Hyderabad, Telangana, India",1,17.3352427,78.4680859,Telangana,"Rythu Bazar, Falaknuma, Falaknuma Road, Madina Nagar, Ward 47 Nawab Saheb Kunta, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500064, India"
 "Rythu Bazar Mehdipatnam, Hyderabad, Telangana, India",1,17.3950891,78.4412339,Telangana,"Rythu Bazar, Mehdipatnam, Golkonda Road, P&T Colony, Mehdipatnam, Ward 73 Vijay Nagar Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India"
+"S R Puram, Chittor, Andhra Pradesh, India",0,,,,
 "Sabalgarh, Morena, Madhya Pradesh, India",1,26.2485682,77.4097285,Madhya Pradesh,"Sabalgarh, Sabalgarh Tahsil, Morena, Madhya Pradesh, India"
 "Sabarkantha, Gujarat, India",1,23.8688505,73.0137840,Gujarat,"Sabarkantha, Gujarat, India"
 "Sadasivpet, Medak, Telangana, India",0,,,,
@@ -3230,6 +3323,7 @@ query,found,lat,lon,state,display_name
 "Safidon, Jind, Haryana, India",1,29.3783150,76.6272830,Haryana,"Safidon, Jind, Haryana, 126112, India"
 "Sagar, Madhya Pradesh, India",1,23.8083076,78.7582540,Madhya Pradesh,"Sagar, Madhya Pradesh, India"
 "Sagar, Sagar, Madhya Pradesh, India",1,23.8417793,78.7466817,Madhya Pradesh,"Sagar, Sagar Nagar Tahsil, Sagar, Madhya Pradesh, 470001, India"
+"Sagar, Shivamogga, Karnataka, India",1,13.9373198,75.5570181,Karnataka,"Sagar Road, Kiadb Auto Complex, Shivamogga, Shivamogga taluk, Shimoga, Karnataka, 577201, India"
 "Saharanpur, Saharanpur, Uttar Pradesh, India",1,29.9637438,77.5427464,Uttar Pradesh,"Saharanpur, Uttar Pradesh, 247001, India"
 "Saharanpur, Uttar Pradesh, India",1,29.9856799,77.5040646,Uttar Pradesh,"Saharanpur, Uttar Pradesh, India"
 "Saharpada, Keonjhar, Odisha, India",0,,,,
@@ -3247,6 +3341,7 @@ query,found,lat,lon,state,display_name
 "Saja, Bemetara, Chhattisgarh, India",1,21.6664117,81.3140055,Chhattisgarh,"Saja, Saja Tahsil, Bemetara, Chhattisgarh, 491993, India"
 "Sajapur, Shajapur, Madhya Pradesh, India",0,,,,
 "Sakaleshpura, Hassan, Karnataka, India",1,12.9434349,75.7862318,Karnataka,"Sakaleshpura, Sakaleshapura taluk, Hassan, Karnataka, 573134, India"
+"Sakhigopal, Puri, Odisha, India",1,19.9427763,85.8160362,Odisha,"Sakhigopal, Sakhigopal Temple Road, Sakhigopal, Satyabadi, Puri, Odisha, 752014, India"
 "Sakra, Mahasamund, Chhattisgarh, India",0,,,,
 "Sakri, Bilaspur, Chhattisgarh, India",0,,,,
 "Sakri, Dhule, Maharashtra, India",1,20.9910829,74.3154391,Maharashtra,"Sakri, Sakri Taluka, Dhule, Maharashtra, 424304, India"
@@ -3369,6 +3464,7 @@ query,found,lat,lon,state,display_name
 "Sawai Madhopur, Swai Madhopur, Rajasthan, India",0,,,,
 "Sayala, Surendranagar, Gujarat, India",0,,,,
 "Sealdah Koley, Kolkata, West Bengal, India",0,,,,
+"Seethathode Vfpck, Pathanamthitta, Kerala, India",0,,,,
 "Segaon, Khargone, Madhya Pradesh, India",1,21.8648965,75.3269645,Madhya Pradesh,"Segaon, Segaon Tahsil, Khargone, Madhya Pradesh, India"
 "Sehjanwa, Gorakhpur, Uttar Pradesh, India",0,,,,
 "Sehora, Jabalpur, Madhya Pradesh, India",0,,,,
@@ -3470,6 +3566,7 @@ query,found,lat,lon,state,display_name
 "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krushi Utpann Bajar Samati Abhona Kalwan, Nashik, Maharashtra, India",0,,,,
 "Shohratgarh, Siddharth Nagar, Uttar Pradesh, India",0,,,,
 "Sholapur, Maharashtra, India",1,17.6699734,75.9008118,Maharashtra,"Solapur, Solapur North, Solapur, Maharashtra, 413001, India"
+"Shopian, Jammu and Kashmir, India",1,33.7188070,74.8333311,Jammu and Kashmir,"Shopian, Jammu and Kashmir, India"
 "Shorapur, Yadgir, Karnataka, India",1,16.5476954,76.7379578,Karnataka,"Shorapur, Yadgir, Karnataka, India"
 "Shorapur, Yadgiri, Karnataka, India",0,,,,
 "Shravasti, Uttar Pradesh, India",1,27.5083429,82.0263569,Uttar Pradesh,"Sravasti, Ikauna, Sharavasti, Uttar Pradesh, India"
@@ -3627,6 +3724,7 @@ query,found,lat,lon,state,display_name
 "Sonpur, Saran, Bihar, India",1,25.6972618,85.1669651,Bihar,"Sonpur Junction, Dr. Br Ambedkar road, Sonepur, Saran, Bihar, 841231, India"
 "Sontoli, Kamrup, Assam, India",1,26.1425108,91.1319667,Assam,"Sontoli, Chamaria, Kamrup, Assam, India"
 "Sooramangalam, Salem, Tamil Nadu, India",0,,,,
+"Sopore, Baramulla, Jammu and Kashmir, India",1,34.2869124,74.4625673,Jammu and Kashmir,"Sopore, Baramulla, Jammu and Kashmir, 193201, India"
 "Sorabha, Shimoga, Karnataka, India",0,,,,
 "Sorabha, Shivamogga, Karnataka, India",0,,,,
 "Soundati, Belagavi, Karnataka, India",0,,,,
@@ -3641,6 +3739,7 @@ query,found,lat,lon,state,display_name
 "Sri Karanpur, Ganganagar, Rajasthan, India",0,,,,
 "Sri Madhopur, Neem Ka Thana, Rajasthan, India",1,27.4214056,75.8252784,Rajasthan,"State Bank of India, Neem Ka Thana Road, Ajeetgarh, Sri Madhopur Tehsil, Sikar, Rajasthan, 332701, India"
 "Sri Madhopur, Sikar, Rajasthan, India",1,27.4253618,75.7162222,Rajasthan,"Sri Madhopur Tehsil, Sikar, Rajasthan, India"
+"Sri Sathya Sai, Andhra Pradesh, India",1,14.1497362,77.7829185,Andhra Pradesh,"Sri Sathya Sai Airport, Puttaparthi Road, Kottala, Puttaparthi Mandal, Sri Sathya Sai District, Andhra Pradesh, 515134, India"
 "Sri Vijayanagar, Anupgarh, Rajasthan, India",0,,,,
 "Sri Vijayanagar, Ganganagar, Rajasthan, India",1,29.4052014,73.6033237,Rajasthan,"SBI 7LC, GURUDWARA SAHIB ROAD, 7 LC, Vijayanagar Tehsil, Sri Ganganagar, Rajasthan, 335702, India"
 "Sridungargarh, Bikaner, Rajasthan, India",0,,,,
@@ -3665,6 +3764,7 @@ query,found,lat,lon,state,display_name
 "Sultanpurchilkana, Saharanpur, Uttar Pradesh, India",0,,,,
 "Sulthanbathery Vfpck, Wayanad, Kerala, India",0,,,,
 "Sulur, Coimbatore, Tamil Nadu, India",1,10.9890536,77.1014971,Tamil Nadu,"Sulur, Coimbatore, Tamil Nadu, India"
+"Sulya, Dakshina Kannada, Karnataka, India",1,12.5576644,75.3907575,Karnataka,"Sulya, Sulya taluk, Dakshina Kannada, Karnataka, 574239, India"
 "Sumerganj, Bundi, Rajasthan, India",1,25.7282616,76.2327904,Rajasthan,"Indragarh Sumerganj Mandi, MDR130;131, Mahapura, Sumerganj Mandi, Indargarh Tehsil, Bundi, Rajasthan, 323614, India"
 "Sumerpur, Pali, Rajasthan, India",1,25.1538056,73.0816488,Rajasthan,"Sumerpur, Sumerpur Tehsil, Pali, Rajasthan, 306902, India"
 "Sunam, Sangrur, Punjab, India",1,30.1340040,75.8062777,Punjab,"Sunam, Sunam Tahsil, Sangrur, Punjab, 148028, India"
@@ -3696,6 +3796,7 @@ query,found,lat,lon,state,display_name
 "Taal, Ratlam, Madhya Pradesh, India",0,,,,
 "Tadepalligudem, West Godavari, Andhra Pradesh, India",1,16.8102437,81.5265920,Andhra Pradesh,"Tadepalligudem, Tadepalligudem - Eluru Road, Tadepalligudem Urban, Venkatasubbayya Colony, Tadepallegudem, Tadepalligudem Mandal, West Godavari District, Andhra Pradesh, 534101, India"
 "Tadikonda, Guntur, Andhra Pradesh, India",1,16.4183389,80.4546278,Andhra Pradesh,"Tadikonda, Tadikonda Mandal, Guntur District, Andhra Pradesh, 522236, India"
+"Tadipatri, Ananthapuramu, Andhra Pradesh, India",0,,,,
 "Tadkalas, Parbhani, Maharashtra, India",1,19.1313030,76.9442401,Maharashtra,"Tadkalas, Purna, Parbhani, Maharashtra, 431402, India"
 "Tajpur, Samastipur, Bihar, India",1,25.8594772,85.6613318,Bihar,"Tajpur, Samastipur, Bihar, India"
 "Takhatpur, Bilaspur, Chhattisgarh, India",1,22.1305461,81.8690378,Chhattisgarh,"Takhatpur, Takhatpur Tahsil, Bilaspur, Chhattisgarh, 495330, India"
@@ -3736,6 +3837,7 @@ query,found,lat,lon,state,display_name
 "Tekari, Gaya, Bihar, India",1,24.9410997,84.8430124,Bihar,"Tekari, Tikari, Gaya, Bihar, 824236, India"
 "Telhara, Akola, Maharashtra, India",1,21.0377518,76.8671322,Maharashtra,"Telhara, Akola, Maharashtra, India"
 "Teliamura, Khowai, Tripura, India",1,23.8499087,91.6714157,Tripura,"Teliamura, Khowai, Tripura, India"
+"Tenakallu, Sri Sathya Sai, Andhra Pradesh, India",0,,,,
 "Tendukheda, Narsinghpur, Madhya Pradesh, India",1,23.1736372,78.8688125,Madhya Pradesh,"Tendukheda, Tendukheda Tahsil, Narsinghpur, Madhya Pradesh, 487337, India"
 "Tendukona, Mahasamund, Chhattisgarh, India",0,,,,
 "Tenkasi, Tamil Nadu, India",1,9.0933908,77.4758373,Tamil Nadu,"Tenkasi, Tamil Nadu, India"
@@ -3744,11 +3846,13 @@ query,found,lat,lon,state,display_name
 "Tenning, Peren, Nagaland, India",0,,,,
 "Thakurganj, Kishanganj, Bihar, India",1,26.4274675,88.1289535,Bihar,"Thakurganj, MDR, Thakurganj, Kishanganj, Bihar, 855116, India"
 "Thalaivasal, Salem, Tamil Nadu, India",1,11.4967211,78.7487620,Tamil Nadu,"Thalaivasal - Veeraganur Road, Veeraganur, Gangavalli, Salem, Tamil Nadu, 636116, India"
+"Thalakulathur Vfpck, Kozhikode, Kerala, India",0,,,,
 "Thalasserry, Kannur, Kerala, India",1,11.7607698,75.4821798,Kerala,"Kerala State Road Transport Bus Depot Thalasserry, conor vayal road, Venus Corner, Koduvalli, Thalassery, Kannur, Kerala, 670101, India"
 "Thalavadi, Erode, Tamil Nadu, India",1,11.7771321,77.0053338,Tamil Nadu,"Talavadi, Thalavadi, Erode, Tamil Nadu, 638461, India"
 "Thalavaipuram, Virudhunagar, Tamil Nadu, India",1,9.3907414,77.5005054,Tamil Nadu,"Thalavaipuram PHC, Tenkasi - Tirumangalam Road to Sholapuram, Pattiyur, Zamin Kollankondan, Rajapalayam, Virudhunagar, Tamil Nadu, 626188, India"
 "Thalavoor Vfpck, Kollam, Kerala, India",0,,,,
 "Thalayolaparambu, Kottayam, Kerala, India",1,9.7855581,76.4474906,Kerala,"Thalayolaparambu, Vaikom, Kottayam, Kerala, 686605, India"
+"Thamarakkulam Vfpck, Alappuzha, Kerala, India",0,,,,
 "Thamarassery, Kozhikode, Kerala, India",1,11.4183747,76.0190597,Kerala,"Thamarassery, Kozhikode, Kerala, India"
 "Thammampati, Salem, Tamil Nadu, India",0,,,,
 "Thammampatti, Salem, Tamil Nadu, India",1,11.4422457,78.4858502,Tamil Nadu,"Thammampatti, Gangavalli, Salem, Tamil Nadu, 636113, India"
@@ -3769,6 +3873,7 @@ query,found,lat,lon,state,display_name
 "The Nilgiris, Tamil Nadu, India",1,11.4000000,76.7000000,Tamil Nadu,"The Nilgiris, Nilgiris, Tamil Nadu, 643001, India"
 "The, Amreli, Gujarat, India",0,,,,
 "Thellar, Thiruvannamalai, Tamil Nadu, India",0,,,,
+"Thengamam Vfpck, Pathanamthitta, Kerala, India",0,,,,
 "Theni, Tamil Nadu, India",1,9.8692558,77.4222974,Tamil Nadu,"Theni, Tamil Nadu, India"
 "Theni, Theni, Tamil Nadu, India",1,10.0108143,77.4810104,Tamil Nadu,"Theni, Tamil Nadu, India"
 "Thenkasi, Tamil Nadu, India",1,10.5459976,79.5972817,Tamil Nadu,"Thenkasi, Ezhilur, Thiruthuraipoondi, Thiruvarur, Tamil Nadu, 614715, India"
@@ -3776,6 +3881,7 @@ query,found,lat,lon,state,display_name
 "Thimiri, Vellore, Tamil Nadu, India",0,,,,
 "Thirssur, Kerala, India",0,,,,
 "Thirthahalli, Shivamogga, Karnataka, India",1,13.6834232,75.2260270,Karnataka,"Agumbe Road, Agricultural Produce Marketing Committee Yard (APMC), Bale Bailu, Tirthahalli, Tirthahalli taluk, Shimoga, Karnataka, 577432, India"
+"Thiruchanur, Tirupathi, Andhra Pradesh, India",0,,,,
 "Thiruchengodu Rm, Namakkal, Tamil Nadu, India",1,11.3645287,77.8893183,Tamil Nadu,"Omalur - Sankari - Thiruchengodu - Paramathi Road, Athipalayam, Tiruchengodu, Tiruchengode, Namakkal, Tamil Nadu, 637211, India"
 "Thiruchirapalli Rm, Thiruchirappalli, Tamil Nadu, India",0,,,,
 "Thiruchirappalli, Tamil Nadu, India",0,,,,
@@ -3793,11 +3899,15 @@ query,found,lat,lon,state,display_name
 "Thirupathur, Vellore, Tamil Nadu, India",1,12.8792499,79.0170255,Tamil Nadu,"Abdullapuram - Asanampattu - Alangayam - Thirupathur Road, Sileri, Vellore, Tamil Nadu, 632101, India"
 "Thirupoondi, Nagapattinam, Tamil Nadu, India",1,10.6266397,79.8113179,Tamil Nadu,"Thirupoondi, Kilvelur, Nagapattinam, Tamil Nadu, 611110, India"
 "Thiruppananthal, Thanjavur, Tamil Nadu, India",1,11.0209636,79.4800937,Tamil Nadu,"Thiruppananthal - Aduthurai Road, Kamarajanagar, Aduturai, Thiruvidaimarudur, Thanjavur, Tamil Nadu, 612101, India"
+"Thiruppur Rm, Thiruppur, Tamil Nadu, India",0,,,,
 "Thiruppur, Tamil Nadu, India",1,10.5538875,78.8480615,Tamil Nadu,"Thiruppur, Pudukkottai, Kulathur taluk, Pudukkottai, Tamil Nadu, 622502, India"
 "Thirupur, Tamil Nadu, India",1,12.9217450,80.1375926,Tamil Nadu,"Thirupur Kumaran Park, Selaiyur, Tambaram, Chennai Metropolitan Area, Tambaram, Chengalpattu, Tamil Nadu, 600073, India"
 "Thirurrangadi, Malappuram, Kerala, India",0,,,,
+"Thiruvali Vfpck, Malappuram, Kerala, India",0,,,,
 "Thiruvallur Rm, Thiruvallur, Tamil Nadu, India",1,13.1954052,80.1782240,Tamil Nadu,"Singaperumalkoil - Sriperumbudur - Thiruvallur - Red Hills Road, Padiyanallur, Red Hills, Chennai Metropolitan Area, Ponneri, Thiruvallur, Tamil Nadu, 600052, India"
+"Thiruvambady Vfpck, Kozhikode, Kerala, India",0,,,,
 "Thiruvananthapuram, Kerala, India",1,8.4882267,76.9475510,Kerala,"Thiruvananthapuram, Kerala, 695001, India"
+"Thiruvaniyoor Vfpck, Ernakulam, Kerala, India",0,,,,
 "Thiruvannamalai, Tamil Nadu, India",1,9.5398670,77.6197904,Tamil Nadu,"Thiruvannamalai, Srivilliputhur, Virudhunagar, Tamil Nadu, 625125, India"
 "Thiruvannamalai, Thiruvannamalai, Tamil Nadu, India",1,9.5268502,77.6257087,Tamil Nadu,"Srivilliputhur - Thiruvannamalai Road, Srivilliputhur Municipality, Thiruvannamalai, Srivilliputhur, Virudhunagar, Tamil Nadu, 626125, India"
 "Thiruvarur, Tamil Nadu, India",1,10.6878621,79.4979437,Tamil Nadu,"Thiruvarur, Tamil Nadu, India"
@@ -3947,6 +4057,7 @@ query,found,lat,lon,state,display_name
 "Upmandi Bhanupratappur, Kanker, Chhattisgarh, India",0,,,,
 "Upmandi Sitapur, Surguja, Chhattisgarh, India",0,,,,
 "Urlivas Hanumangarh, Hanumangarh, Rajasthan, India",0,,,,
+"Urvakonda, Ananthapuramu, Andhra Pradesh, India",0,,,,
 "Usilampatti Rm, Madurai, Tamil Nadu, India",1,9.9648653,77.7898611,Tamil Nadu,"Usilampatti, Madurai, Tamil Nadu, 625532, India"
 "Usilampatti, Madurai, Tamil Nadu, India",1,9.9706372,77.7939864,Tamil Nadu,"Usilampatti, Vathalagundu - Peraiyur - Kariyapatti - Thiruchuli - Kamuthi - Sayalkudi Road, Usilampatti, Madurai, Tamil Nadu, 625532, India"
 "Usilampatty, Madurai, Tamil Nadu, India",0,,,,
@@ -3984,6 +4095,7 @@ query,found,lat,lon,state,display_name
 "Vaishali, Bihar, India",1,25.7491703,85.3972164,Bihar,"Vaishali, Bihar, India"
 "Vakadu, Nellore, Andhra Pradesh, India",1,14.0008077,80.0663835,Andhra Pradesh,"Government Hospital,Vakadu, MDR064, Vakudu Urban, Pallipalem, Gollapalem, Vakadu Mandal, Sri Potti Sri Ramulu Nellore District, Andhra Pradesh, 524415, India"
 "Vakadu, Tirupathi, Andhra Pradesh, India",0,,,,
+"Valakom Vfpck, Kollam, Kerala, India",0,,,,
 "Valangaiman Rm, Tiruvarur, Tamil Nadu, India",0,,,,
 "Valangaiman, Thiruvarur, Tamil Nadu, India",1,10.8561507,79.3570411,Tamil Nadu,"Valangaiman, Thiruvarur, Tamil Nadu, India"
 "Valathi, Villupuram, Tamil Nadu, India",0,,,,
@@ -3993,6 +4105,8 @@ query,found,lat,lon,state,display_name
 "Valliyur Rm, Tirunelveli, Tamil Nadu, India",0,,,,
 "Valmikipuram, Annamayya, Andhra Pradesh, India",1,13.6573509,78.6974067,Andhra Pradesh,"Valmikipuram Mandal, Annamayya, Andhra Pradesh, India"
 "Valod, Surat, Gujarat, India",1,21.0487688,73.2638318,Gujarat,"CHC, Valod, SH187, Valod, Valod Taluka, Surat, Gujarat, 394640, India"
+"Valsad, Gujarat, India",1,20.4321957,73.1409893,Gujarat,"Valsad, Gujarat, India"
+"Valsad, Valsad, Gujarat, India",1,20.6067767,72.9272881,Gujarat,"Valsad, Valsad Taluka, Valsad, Gujarat, 396001, India"
 "Vamanapuram, Thiruvananthapuram, Kerala, India",1,8.7218833,76.8980032,Kerala,"Vamanapuram, Nedumangad, Thiruvananthapuram, Kerala, 695606, India"
 "Vanapuram, Thiruvannamalai, Tamil Nadu, India",0,,,,
 "Vanasthalipuram Rbz, Ranga Reddy, Telangana, India",0,,,,
@@ -4002,15 +4116,18 @@ query,found,lat,lon,state,display_name
 "Vani, Yavatmal, Maharashtra, India",1,20.0956901,78.9863578,Maharashtra,"Warora Wani Road, Sawarla, Wani, Yavatmal, Maharashtra, India"
 "Vaniyambadi Rm, Thirupathur, Tamil Nadu, India",0,,,,
 "Vaniyambadi, Vellore, Tamil Nadu, India",1,12.8536448,78.9625597,Tamil Nadu,"Vāniyambādi, Vellore, Tamil Nadu, 632101, India"
+"Vaniyamkulam Vfpck, Palakad, Kerala, India",0,,,,
 "Vaniyampadi, Thirupathur, Tamil Nadu, India",0,,,,
 "Vankaner, Morbi, Gujarat, India",0,,,,
 "Vantamamidi, Medak, Telangana, India",0,,,,
 "Vantamamidi, Siddipet, Telangana, India",0,,,,
 "Varanasi, Varanasi, Uttar Pradesh, India",1,25.3356491,83.0076292,Uttar Pradesh,"Varanasi, Sadar, Varanasi, Uttar Pradesh, 221001, India"
+"Varandarappilly Vfpck, Thirssur, Kerala, India",0,,,,
 "Varaseoni, Balaghat, Madhya Pradesh, India",0,,,,
 "Varipaal, Kanpur, Uttar Pradesh, India",0,,,,
 "Varora, Chandrapur, Maharashtra, India",1,20.3245584,79.0068514,Maharashtra,"Warora Taluka, Chandrapur, Maharashtra, India"
 "Varud, Amarawati, Maharashtra, India",0,,,,
+"Vasai, Palghar, Maharashtra, India",1,19.3428238,72.8054410,Maharashtra,"Vasai, Pachu Bandar, Vasai-Virar, Vasai Subdistrict, Palghar, Maharashtra, 401200, India"
 "Vasai, Thane, Maharashtra, India",1,19.2859046,72.9029410,Maharashtra,"Vasai Creek Bridge Ramp, Kashimira, Versova, Mira-Bhayander, Thane Subdistrict, Thane, Maharashtra, 401107, India"
 "Vashi Mumbai, Mumbai, Maharashtra, India",1,19.0318761,72.8882146,Maharashtra,"Vashi Village, Mahul, M/W Ward, Mumbai Zone 5, Mumbai, Mumbai Suburban District, Maharashtra, 400074, India"
 "Vashim, Maharashtra, India",0,,,,
@@ -4018,6 +4135,7 @@ query,found,lat,lon,state,display_name
 "Vav, Banaskanth, Gujarat, India",0,,,,
 "Vayalapadu, Chittor, Andhra Pradesh, India",0,,,,
 "Vazhapadi, Salem, Tamil Nadu, India",1,11.7056842,78.3573363,Tamil Nadu,"Vazhapadi, Salem, Tamil Nadu, India"
+"Vazhayur Vfpck, Malappuram, Kerala, India",0,,,,
 "Vedachandur, Dindigul, Tamil Nadu, India",1,10.5372480,77.9069188,Tamil Nadu,"Vedachandur, Oddanchatram, Dindigul, Tamil Nadu, India"
 "Vedaranyam, Nagapattinam, Tamil Nadu, India",1,10.4279477,79.7489583,Tamil Nadu,"Vedaranyam, Nagapattinam, Tamil Nadu, India"
 "Vedasandur, Dindigul, Tamil Nadu, India",1,10.5990268,78.0016771,Tamil Nadu,"Vedasandur, Dindigul, Tamil Nadu, India"
@@ -4030,13 +4148,16 @@ query,found,lat,lon,state,display_name
 "Vellore, Vellore, Tamil Nadu, India",1,12.9071753,79.1309695,Tamil Nadu,"Vellore, Tamil Nadu, 632012, India"
 "Veloorkkara Vfpck, Thirssur, Kerala, India",0,,,,
 "Velur, Namakkal, Tamil Nadu, India",1,11.1864537,77.9590200,Tamil Nadu,"Paramathi-Velur, Namakkal, Tamil Nadu, India"
+"Vempally Vfpck, Kottayam, Kerala, India",0,,,,
 "Vemulawada, Karimnagar, Telangana, India",1,18.4179112,79.1133431,Telangana,"Vemulawada Bypass, saptagiri colony, Karimnagar, Karimnagar mandal, Karimnagar, Telangana, 505215, India"
 "Vemulawada, Rajanna Siricilla, Telangana, India",0,,,,
+"Vemuru, Bapatla, Andhra Pradesh, India",1,16.1775335,80.7427306,Andhra Pradesh,"Vemuru, Tenali - Vellaturu Road, Bethelupuram, Vemuru, Vemuru Mandal, Bapatla District, Andhra Pradesh, 522261, India"
 "Vengamedu, Karur, Tamil Nadu, India",1,11.0239850,77.7907031,Tamil Nadu,"vengamedu ricemill, Poondipalayam, Aravakurichi, Karur, Tamil Nadu, India"
 "Vengeri, Kozhikode, Kerala, India",1,11.2918605,75.7881890,Kerala,"Vengeri, Karaparamba, Thadambattuthazham, Kozhikode, Kerala, 673020, India"
 "Venkatagiri, Nellore, Andhra Pradesh, India",1,13.9540361,79.5787874,Andhra Pradesh,"Community Health centre, Venkatagiri, MDR091, Anandhapuram, Mannergunta, Kurjagunta, Venkatagiri Mandal, Sri Potti Sri Ramulu Nellore District, Andhra Pradesh, 524132, India"
 "Venkatagiri, Tirupathi, Andhra Pradesh, India",0,,,,
 "Venkateswarnagar, Nalgonda, Telangana, India",0,,,,
+"Venmony Vfpck, Alappuzha, Kerala, India",0,,,,
 "Veppur, Cuddalore, Tamil Nadu, India",1,11.5512914,79.0747811,Tamil Nadu,"Veppur, Cuddalore, Tamil Nadu, India"
 "Veraval, Gir Somnath, Gujarat, India",1,20.9101099,70.3652790,Gujarat,"Veraval, Patan Veraval Taluka, Gir Somnath, Gujarat, 362265, India"
 "Vettavalam, Thiruvannamalai, Tamil Nadu, India",1,12.1044323,79.2411207,Tamil Nadu,"Vettavalam PHC, Thirukovilur - Vettavalam Road, Vettavalam, Kilpennathur, Tiruvannamalai, Tamil Nadu, 606754, India"
@@ -4044,6 +4165,7 @@ query,found,lat,lon,state,display_name
 "Vidisha, Vidisha, Madhya Pradesh, India",1,23.5208128,77.8063184,Madhya Pradesh,"Vidisha, Vidisha NagarTahsil, Vidisha, Madhya Pradesh, 464001, India"
 "Vijapur, Mehsana, Gujarat, India",1,23.5672098,72.3814210,Gujarat,"Mehsana-Himatnagar Vijapur road, Nagalpur, Mahesana, Mahesana Taluka, Mahesana, Gujarat, 384001, India"
 "Vijayanagara, Karnataka, India",1,14.9428567,76.0448007,Karnataka,"Vijayanagara, Karnataka, India"
+"Vijayanagaram, Vijayanagaram, Andhra Pradesh, India",1,18.1141255,83.4114389,Andhra Pradesh,"Vizianagaram, Vizianagaram Mandal, Vizianagaram District, Andhra Pradesh, 535001, India"
 "Vijayapura, Karnataka, India",1,16.8144150,75.8933856,Karnataka,"Vijayapura, Karnataka, India"
 "Vijayapura, Vijayapura, Karnataka, India",1,16.8269911,75.7175387,Karnataka,"Vijayapura, Bijapur Taluk, Vijayapura, Karnataka, 586101, India"
 "Vijayawada, Ntr, Andhra Pradesh, India",1,16.5191525,80.6238204,Andhra Pradesh,"Vijayawada, Vijayawada Urban Mandal, NTR District, Andhra Pradesh, 520001, India"
@@ -4070,6 +4192,7 @@ query,found,lat,lon,state,display_name
 "Virudhunagar, Virudhunagar, Tamil Nadu, India",1,9.5208936,77.8784564,Tamil Nadu,"Virudhunagar, Tamil Nadu, India"
 "Viruthachalam, Cuddalore, Tamil Nadu, India",0,,,,
 "Visakhapatnam, Andhra Pradesh, India",1,17.6935526,83.2921297,Andhra Pradesh,"Visakhapatnam, Visakhapatnam Urban Mandal, Visakhapatnam District, Andhra Pradesh, 530001, India"
+"Visakhapatnam, Visakhapatnam, Andhra Pradesh, India",1,17.6935526,83.2921297,Andhra Pradesh,"Visakhapatnam, Visakhapatnam Urban Mandal, Visakhapatnam District, Andhra Pradesh, 530001, India"
 "Visavadar, Junagarh, Gujarat, India",0,,,,
 "Vishalpur, Pillibhit, Uttar Pradesh, India",0,,,,
 "Vishrampur, Kondagaon, Chhattisgarh, India",0,,,,
@@ -4123,10 +4246,12 @@ query,found,lat,lon,state,display_name
 "Yellapur, Karwar, Karnataka, India",0,,,,
 "Yellapur, Uttara Kannada, Karnataka, India",1,14.9634438,74.7120788,Karnataka,"Yellapura, Yallapura taluk, Uttara Kannada, Karnataka, 581359, India"
 "Yellareddy, Nizamabad, Telangana, India",1,18.5689251,78.2966061,Telangana,"Yellareddy palli-1, NH44, Lambadi Thanda, Bibipur, Indalwai mandal, Nizamabad, Telangana, 503164, India"
+"Yemmiganur, Kurnool, Andhra Pradesh, India",1,15.7679722,77.4819541,Andhra Pradesh,"Yemmiganur, Yemmiganur Mandal, Kurnool District, Andhra Pradesh, 518360, India"
 "Yeola, Nashik, Maharashtra, India",1,20.0429079,74.4880389,Maharashtra,"Yeola, Yeola Taluka, Nashik, Maharashtra, 423400, India"
 "Yeotmal, Yavatmal, Maharashtra, India",0,,,,
 "Yerragondapalem, Markapuram, Andhra Pradesh, India",1,15.9993268,79.2910492,Andhra Pradesh,"Yerragondapalem Mandal, Markapuram District, Andhra Pradesh, 523327, India"
 "Yerraguntla, Ysr Kadapa, Andhra Pradesh, India",1,14.6435681,78.5338218,Andhra Pradesh,"Yerraguntla, NH67;NH544F, ICL Colony, Yerraguntla, Yerraguntla Mandal, YSR  Kadapa District, Andhra Pradesh, 516309, India"
+"Ysr Kadapa, Andhra Pradesh, India",1,14.5395752,78.6582332,Andhra Pradesh,"YSR  Kadapa District, Andhra Pradesh, India"
 "Yusufpur, Ghazipur, Uttar Pradesh, India",1,25.6364846,83.7474516,Uttar Pradesh,"Yusufpur, SH30A, Mohammadabad, Ghazipur, Uttar Pradesh, 233227, India"
 "Yusufpur, Hapur, Uttar Pradesh, India",0,,,,
 "Zaheerabad, Medak, Telangana, India",1,17.6802284,77.6132436,Telangana,"Area Hospital, Zaheerabad, Pune - Machilipatnam Highway, Allipur, Zahirabad mandal, Medak, Telangana, 502220, India"

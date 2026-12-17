@@ -10,7 +10,7 @@
 [![daily-snapshot](../../actions/workflows/daily_snapshot.yml/badge.svg)](../../actions/workflows/daily_snapshot.yml)
 
 **Status (Dec 2026):** the full pipeline has run end to end on real data: 1 Jan 2024 to
-16 Dec 2026, backfilled from the historical data.gov.in resource plus daily captures. See
+17 Dec 2026, backfilled from the historical data.gov.in resource plus daily captures. See
 [Key numbers](#key-numbers).
 
 ---
@@ -118,17 +118,17 @@ quality, `python -m entity_resolution.evaluate sample` writes ~200 pairs to labe
 
 ## Key numbers
 
-Measured on the real data, full run of 17 Dec 2026 (history 2024-01-01 to 2026-12-16).
+Measured on the real data, full run of 17 Dec 2026 (history 2024-01-01 to 2026-12-17).
 
 | Metric | Value |
 |---|---|
-| Rows processed | 3,819,782 raw → 3,680,851 in `fct_mandi_price_daily` |
-| Days of history captured | 1,081 |
-| Raw market names → canonical markets | 7,165 → 4,095 (2,171 pairs queued for human review) |
+| Rows processed | 3,837,636 raw → 3,697,662 in `fct_mandi_price_daily` |
+| Days of history captured | 1,082 |
+| Raw market names → canonical markets | 7,309 → 4,223 (2,228 pairs queued for human review) |
 | Entity-resolution precision / recall / F1 (labelled pairs) | 0.978 / 0.776 / 0.865 at the auto-merge threshold 92 (200 stratified pairs, `entity_resolution/labelled_pairs.csv`); missed merges score 75–92 and go to the review queue |
 | dbt models / tests | 17 models · 1 snapshot · 37 data tests (incl. 3 singular) |
 | Rows quarantined | 15,938 |
-| Markets geocoded (market / district centroid / none) | 2,666 / 1,194 / 235 |
+| Markets geocoded (market / district centroid / none) | 2,721 / 1,253 / 249 |
 | Pipeline runtime (laptop, full history) | load 4 min · ER 11 s · dbt build 9 min · export 14 s; first geocoding run 41 min (Nominatim 1 req/s, cached after) |
 
 ## Limitations
