@@ -3,11 +3,11 @@
     "created": 1627939168,
     "index_name": "9ef84268-d588-465a-a308-a864a43d0070",
     "title": "Current Daily Price of Various Commodities from Various Markets (Mandi)",
-    "updated": 1797470854,
-    "updated_date": "2026-12-17T01:27:34Z",
+    "updated": 1797508861,
+    "updated_date": "2026-12-17T12:01:01Z",
     "version": "2.2.0"
   },
-  "checksum_sha256": "901c9ba2e4e2ac5f9b42340463a6f30eb42538712db3f1e514efd6e03d98c6bd",
+  "checksum_sha256": "31b662fcaeb73fd0cf69aa7d140430fe3ba0ab9cebaee5317ead8bc5f207d0f4",
   "fields": [
     "state",
     "district",
@@ -20,24 +20,24 @@
     "max_price",
     "modal_price"
   ],
-  "finished_at": "2026-12-17T01:34:53.667099+00:00",
+  "finished_at": "2026-12-17T12:52:26.326259+00:00",
   "ingest_date": "2026-12-17",
-  "pages": 1,
+  "pages": 17,
   "parts": [
     "part-000.json.gz"
   ],
   "profile": {
-    "distinct_commodities": 24,
-    "distinct_markets": 22,
-    "distinct_states": 6,
+    "distinct_commodities": 255,
+    "distinct_markets": 1639,
+    "distinct_states": 27,
     "rows_per_arrival_date": {
-      "17/12/2026": 53
+      "17/12/2026": 16684
     }
   },
   "resource_id": "9ef84268-d588-465a-a308-a864a43d0070",
-  "rows": 53,
+  "rows": 16684,
   "source": "agmarknet",
-  "started_at": "2026-12-17T01:34:51.996598+00:00",
+  "started_at": "2026-12-17T12:51:58.132509+00:00",
   "status": "success",
-  "total_reported": 53
+  "total_reported": 16684
 }
