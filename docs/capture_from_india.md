@@ -27,7 +27,7 @@ captures from the `raw-snapshots` branch.
 
 | Item | Where / how |
 |---|---|
-| Repository | `C:\Users\Mayank Sharma\Desktop\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse` |
+| Repository | `D:\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse` |
 | Python env | `.venv` in the repo, created with `py -3.12 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -e ".[dev,dbt,app]"` |
 | API key | `.env` in the repo (`DATA_GOV_IN_API_KEY=...`), copied from `.env.example`. Never commit it. |
 | git push | Works through Git Credential Manager under the logged-in Windows user |
@@ -64,7 +64,7 @@ safety net. If the laptop is off in the evening, it still leaves a partial snaps
 ### One-time setup (already done on this laptop)
 
 ```powershell
-cd "C:\Users\Mayank Sharma\Desktop\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
+cd "D:\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev,dbt,app]"
 copy .env.example .env        # then put the key after DATA_GOV_IN_API_KEY=
@@ -78,7 +78,7 @@ Run this in a normal (non-admin) PowerShell window as the user who owns the git 
 creates **one task with two daily triggers**:
 
 ```powershell
-$repo = "C:\Users\Mayank Sharma\Desktop\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
+$repo = "D:\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
 $action = New-ScheduledTaskAction -Execute "cmd.exe" `
     -Argument "/c `"$repo\scripts\capture.cmd`"" -WorkingDirectory $repo
 $triggers = @(
@@ -147,7 +147,7 @@ schtasks /Delete /TN "mandi-pulse capture 2" /F
 Read the log:
 
 ```powershell
-$repo = "C:\Users\Mayank Sharma\Desktop\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
+$repo = "D:\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
 Get-Content "$repo\data\capture.log" -Tail 40          # last runs
 Get-Content "$repo\data\capture.log" -Tail 5 -Wait     # follow a run live (Ctrl+C to stop)
 Select-String -Path "$repo\data\capture.log" -Pattern "^====|pushed|status=|Error" | Select-Object -Last 20
@@ -165,7 +165,7 @@ daily captures. It can be refilled later from the historical (variety-wise) reso
 kept current to within a few days:
 
 ```powershell
-cd "C:\Users\Mayank Sharma\Desktop\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
+cd "D:\Harsh Tripathi\Mandi Price Intelligence\mandi-pulse"
 $env:PYTHONIOENCODING = "utf-8"
 .venv\Scripts\python.exe -m ingestion.backfill_historical run --start 2026-12-20 --end 2026-12-20
 ```
