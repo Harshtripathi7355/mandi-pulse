@@ -125,7 +125,7 @@ Measured on the real data, full run of 17 Dec 2026 (history 2024-01-01 to 2026-1
 | Rows processed | 3,819,782 raw → 3,680,851 in `fct_mandi_price_daily` |
 | Days of history captured | 1,081 |
 | Raw market names → canonical markets | 7,165 → 4,095 (2,171 pairs queued for human review) |
-| Entity-resolution precision / recall / F1 (labelled pairs) | – |
+| Entity-resolution precision / recall / F1 (labelled pairs) | 0.978 / 0.776 / 0.865 at the auto-merge threshold 92 (200 stratified pairs, `entity_resolution/labelled_pairs.csv`); missed merges score 75–92 and go to the review queue |
 | dbt models / tests | 17 models · 1 snapshot · 37 data tests (incl. 3 singular) |
 | Rows quarantined | 15,938 |
 | Markets geocoded (market / district centroid / none) | 2,666 / 1,194 / 235 |

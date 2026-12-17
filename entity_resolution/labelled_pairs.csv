@@ -1,0 +1,201 @@
+state,district,market_a,market_b,score,label
+Madhya Pradesh,Balaghat,Khairlangi,Khairlangi APMC,100.0,Y
+Tamil Nadu,Thanjavur,Pattukottai,Pattukottai APMC,100.0,Y
+Maharashtra,Nashik,Lasalgaon(Vinchur),Lasalgaon(Vinchur) APMC,100.0,Y
+Telangana,Karimnagar,Ibrahimpatnam,Ibrahimpatnam APMC,100.0,Y
+Karnataka,Kolar,Bangarpet,Bangarpet APMC,100.0,Y
+Maharashtra,Sangli,Vita,Vita APMC,100.0,Y
+Assam,Tinsukia,Tinsukia APMC,Tinsukia Market,100.0,Y
+Odisha,Ganjam,Bhanjanagar,Bhanjanagar APMC,100.0,Y
+Telangana,Karimnagar,Dharmapuri,Dharmapuri APMC,100.0,Y
+Madhya Pradesh,Sagar,Bina,Bina APMC,100.0,Y
+Kerala,Kozhikode(Calicut),Kallachi,Kallachi Market,100.0,Y
+Kerala,Kozhikode(Calicut),Thamarassery,Thamarassery Market,100.0,Y
+Chattisgarh,Balod,Dondi,Dondi APMC,100.0,Y
+Gujarat,Botad,Botad(Bhabarkot),Botad(Bhabarkot) APMC,100.0,Y
+Maharashtra,Sholapur,Dudhani,Dudhani APMC,100.0,Y
+Uttar Pradesh,Fatehpur,Kishunpur,Kishunpur APMC,100.0,Y
+Punjab,Barnala,Mehal Kalan,Mehal Kalan APMC,100.0,Y
+Maharashtra,Amarawati,Varud,Varud APMC,100.0,Y
+Chattisgarh,Raigarh,Gharghoda,Gharghoda APMC,100.0,Y
+Haryana,Sonipat,Gohana,Gohana APMC,100.0,Y
+Gujarat,Porbandar,Kutiyana,Kutiyana APMC,100.0,Y
+NCT of Delhi,Delhi,Azadpur,Azadpur APMC,100.0,Y
+Madhya Pradesh,Seoni,Lakhnadon,Lakhnadon APMC,100.0,Y
+Chattisgarh,Kabirdham,Pipriya,Pipriya APMC,100.0,Y
+Tamil Nadu,Thiruvannamalai,Vandavasi,Vandavasi APMC,100.0,Y
+Maharashtra,Jalgaon,Chopada,Chopada APMC,100.0,Y
+Rajasthan,Hanumangarh,Hanumangarh,Hanumangarh APMC,100.0,Y
+Maharashtra,Satara,Karad,Karad APMC,100.0,Y
+Madhya Pradesh,Rajgarh,Sarangpur(F&V),Sarangpur(F&V) APMC,100.0,Y
+Madhya Pradesh,Shivpuri,Karera(F&V),Karera(F&V) APMC,100.0,Y
+Maharashtra,Nanded,Naigaon,Naigaon APMC,100.0,Y
+West Bengal,Medinipur(E),Egra/contai,Egra/contai APMC,100.0,Y
+Chattisgarh,Balrampur,Bariya,Bariya APMC,100.0,Y
+Bihar,Bhojpur,Piro,Piro APMC,100.0,Y
+Kerala,Kottayam,Kottayam APMC,Kottayam Market,100.0,Y
+West Bengal,Jalpaiguri,Dhupguri,Dhupguri APMC,100.0,Y
+Maharashtra,Jalgaon,APMC PACHORA,APMC Pachora,100.0,Y
+Gujarat,Banaskanth,Panthawada,Panthawada APMC,100.0,Y
+Gujarat,Surat,Nizar,Nizar APMC,100.0,Y
+Rajasthan,Hanumangarh,Hanumangarh Town APMC,HanumangarhTown APMC,95.4,Y
+Gujarat,Banaskanth,Thara,Tharad,94.55,N
+Madhya Pradesh,Sehore,Aashta(F&V),Ashta (F&V) APMC,94.55,Y
+Madhya Pradesh,Chhindwara,Chhindwara(F&V) APMC,Chindwara(F&V),94.49,Y
+Madhya Pradesh,Balaghat,Paraswada APMC,Praswada,93.8,Y
+Tamil Nadu,Thiruchirappalli,Manachanallur APMC,Manachanallur RM,93.79,Y
+Tamil Nadu,Thiruvannamalai,Vettavalam APMC,Vettavalam RM,92.17,Y
+Maharashtra,Jalgaon,APMC Chopda,Chopada APMC,91.75,Y
+Uttar Pradesh,Shamli,Thanabhavan APMC,Thanabhawan APMC,90.91,Y
+Madhya Pradesh,Indore,Indore APMC,Indore(F&V) APMC,90.0,N
+Gujarat,Mehsana,Vijapur APMC,Vijapur(veg) APMC,90.0,N
+Tamil Nadu,Thiruchirappalli,Lalgudi APMC,Lalgudi(Uzhavar Sandhai ),90.0,N
+Tamil Nadu,Ramanathapuram,Paramakudi,Paramakudi(Uzhavar Sandhai ),90.0,N
+Tamil Nadu,Pudukkottai,Ponnamaravathi RM,Ponnamaravathi(Uzhavar Sandhai),90.0,N
+Madhya Pradesh,Indore,Sanwer APMC,Sanwer(F&V) APMC,90.0,N
+Madhya Pradesh,Gwalior,Dabra,Dabra(F&V) APMC,90.0,N
+Tamil Nadu,Virudhunagar,Virudhunagar,Virudhunagar(Uzhavar Sandhai ),90.0,N
+Madhya Pradesh,Ratlam,Sailana APMC,Sailana(F&V) APMC,90.0,N
+Madhya Pradesh,Dhar,Dhamnod APMC,Dhamnod(F&V),90.0,N
+Madhya Pradesh,Jhabua,Jhabua APMC,Jhabua(F&V),90.0,N
+Madhya Pradesh,Sagar,Rehli APMC,Rehli(F&V) APMC,90.0,N
+Madhya Pradesh,Ujjain,Ujjain APMC,Ujjain(F&V) APMC,90.0,N
+Gujarat,Rajkot,Rajkot APMC,Rajkot(Veg.Sub Yard) APMC,90.0,N
+Tamil Nadu,Cuddalore,Virudhachalam APMC,Viruthachalam(Uzhavar Sandhai ),90.0,N
+Tamil Nadu,Coimbatore,Pollachi APMC,Pollachi(Uzhavar Sandhai ) APMC,90.0,N
+Tamil Nadu,Tirunelveli,Ambasamudram RM,Ambasamudram(Uzhavar Sandhai ),90.0,N
+Madhya Pradesh,Badwani,Sendhwa,Sendhwa(F&V) APMC,90.0,N
+Tamil Nadu,Salem,Vazhapadi,Vazhapadi(Uzhavar Sandhai),90.0,N
+Tamil Nadu,Ramanathapuram,Ramanathapuram APMC,Ramanathapuram(Uzhavar Sandhai ),90.0,N
+Madhya Pradesh,Dhar,Manawar APMC,Manawar(F&V),90.0,N
+Tamil Nadu,Kancheepuram,Kancheepuram RM,Kancheepuram(Uzhavar Sandhai ),90.0,N
+Tamil Nadu,Thiruchirappalli,Manapparai,Manapparai(Uzhavar Sandhai ) APMC,90.0,N
+Madhya Pradesh,Sagar,Khurai,Khurai(F&V) APMC,90.0,N
+Madhya Pradesh,Dhar,Badnawar APMC,Badnawar(F&V),90.0,N
+Tamil Nadu,Namakkal,Namakkal APMC,Namakkal(Uzhavar Sandhai ) APMC,90.0,N
+Tamil Nadu,Vellore,Vellore,Vellore RM,89.41,Y
+Tamil Nadu,Vellore,Katpadi,Katpadi RM,89.41,Y
+West Bengal,Bankura,Bankura Sadar APMC,Indus(Bankura Sadar) APMC,88.75,N
+Maharashtra,Nanded,APMC Mukhed,Mudkhed APMC,88.72,N
+Tamil Nadu,Salem,Athur(Uzhavar Sandhai ) APMC,Kolathur,86.15,N
+Tamil Nadu,Thirupur,Tiruppur (North) (Uzhavar Sandhai ) APMC,Tiruppur (South) (Uzhavar Sandhai ) APMC,85.71,N
+Punjab,Nawanshahr,Nawan Shahar(Mandi Aur),Nawan Shahar(MandiRaho) APMC,83.5,N
+Maharashtra,Ahmednagar,Shrirampur APMC,Shrirampur(Belapur) APMC,82.86,N
+Maharashtra,Nashik,Pimpalgaon,Pimpalgaon Baswant APMC,82.86,Y
+West Bengal,Hooghly,Kalipur(Arambagh Kishak Bazar)APMC,Kalipur(Arambagh)APMC,82.67,Y
+Telangana,Nalgonda,Devarakonda,Devarkonda(Dindi),82.54,N
+Assam,Hojai,Gandhimaidan APMC,"Gandhimaidan SMY, Hojai",82.35,Y
+Tamil Nadu,Ariyalur,Jayamkondam,Jeyankondam (Uzhavar Sandhai ),81.82,N
+Punjab,Tarntaran,Bhikhiwind,Bhikhiwind (Sursingh) APMC,81.38,N
+Punjab,Ludhiana,Sidhwan Bet,Sidhwan Bet (Lodhiwala) APMC,81.25,N
+Punjab,kapurthala,Bhulath (Nadala),Bhulath APMC,80.0,N
+Maharashtra,Buldhana,"Bsk Krishi Bazar Private Limited, Mehkar, Dist Buldhana",BSK Krishi Bazar Private Ltd,80.0,Y
+Haryana,Hissar,Adampur APMC,Adampur(Agroha) APMC,80.0,N
+Madhya Pradesh,Shajapur,Shajapur,Shujalpur(F&V),79.41,N
+Madhya Pradesh,Shajapur,Shajapur,Shujalpur APMC,79.41,N
+Haryana,Sirsa,kalanwali APMC,Kalawali(Odhan) APMC,79.39,N
+Chattisgarh,Raigarh,Raigarh,Sarangarh,79.29,N
+Telangana,Nalgonda,Huzurnagar APMC,Huzurnagar(Matampally) APMC,78.71,N
+Odisha,Kendrapara,Kendrapara APMC,Kendrapara(Marshaghai),78.71,N
+Gujarat,Anand,Khambhat APMC,Khambhat(Veg Yard Khambhat),78.4,N
+Odisha,Rayagada,Rayagada APMC,Rayagada(Muniguda) APMC,78.4,N
+Gujarat,Anand,Khambhat(Grain Market) APMC,Khambhat(Veg Yard Khambhat) APMC,78.4,N
+Punjab,Hoshiarpur,Garh Shankar APMC,GarhShankar (Kotfatuhi),78.26,N
+Punjab,Fatehgarh,Khamano,Khamano (Sanghol) APMC,78.18,N
+Punjab,Fatehgarh,Khamano (Sanghol) APMC,Khamano APMC,78.18,N
+Punjab,Bhatinda,Rampuraphul(Chowke) APMC,Rampuraphul(Nabha Mandi) APMC,78.12,N
+Gujarat,Banaskanth,Deesa,Deesa(Deesa Veg Yard) APMC,77.5,N
+Gujarat,Anand,Anand,"Anand(Veg,Yard,Anand) APMC",77.5,N
+Haryana,Hissar,Hansi APMC,Hansi(Sisai) APMC,77.5,N
+Gujarat,Patan,Patan APMC,"Patan(Veg,Yard Patan)",77.5,N
+Maharashtra,Dhule,APMC Dondaicha,Dondaicha(Sindhkheda) APMC,77.24,N
+Jammu and Kashmir,Udhampur,Fruit and Vegetable Market Udhampur,Udhampur (F&V),76.92,Y
+Rajasthan,Dausa,Madanganj Mandawar,Mandawar APMC,76.92,Y
+Haryana,Sirsa,Dabwali APMC,Dabwali(Chautala) APMC,76.52,N
+Haryana,Panipat,Panipat,Panipat(Baharpur) APMC,76.52,N
+Punjab,Nawanshahr,Nawan Shahar(MandiRaho),Nawanshahar,76.36,N
+Punjab,Barnala,Mehal Kalan,Mehal Kallan (ChananWal),76.36,N
+Himachal Pradesh,Una,PMY Una,Una,76.0,Y
+Maharashtra,Ahmednagar,Rahuri APMC,Rahuri(Vambori) APMC,76.0,N
+Punjab,Jalandhar,Bilga (Talwan ),Bilga APMC,75.29,N
+Gujarat,Sabarkantha,Meghraj APMC,Meghraj(Radlavada),75.0,N
+Telangana,Nalgonda,Miryalaguda APMC,Miryalguda(Rythu Bazar),74.46,N
+Kerala,Thiruvananthapuram,Balarampuram APMC,Vamanapuram,72.85,N
+Rajasthan,Dausa,Madanganj Mahuwa,Mahuwa APMC,72.73,Y
+Punjab,Jalandhar,Jalandhar City(Jalandhar),Jalandhar City(Kartar Pur Dana mandi),72.38,N
+Maharashtra,Amarawati,Chandur Railway,Dhamngaon-Railway,72.02,N
+Tamil Nadu,Namakkal,Paramathivelur(Uzhavar Sandhai ) APMC,Velur,71.58,N
+Telangana,Nalgonda,Devarkonda(Dindi),Devarkonda(Mallepalli),71.51,N
+Chattisgarh,Dhamtari,Belargaon APMC,Risgaon,70.83,N
+Madhya Pradesh,Sheopur,Sheopurbadod APMC,Sheopurkalan(F&V),70.48,N
+Maharashtra,Ahilyanagar,"Prasanna Krushi Market, Tal Parnet, Dist Ahilyanagar","Shree Sairaj Krushi Market, Dist Ahilyanagar",70.31,N
+Gujarat,Surat,Nizar,Nizar(Kukarmuda) APMC,70.0,N
+Maharashtra,Pune,Pune(Manjri) APMC,Pune(Moshi),70.0,N
+Kerala,Kollam,Anchal VFPCK,Chengamanad VFPCK Market,69.97,N
+Maharashtra,Buldhana,APMC Shegaon,Khamgaon,69.09,N
+Tamil Nadu,Salem,Attur APMC,Kolathur,68.92,N
+Maharashtra,Amarawati,Shetkari Khushi Bazar APMC,"Shetkari Krushi Bazar, Roshankheda, Tal Varid, Dist Amravati",68.86,Y
+Maharashtra,Yavatmal,Mahagaon,Ralegaon APMC,68.27,N
+Kerala,Thirssur,Chalakudy,Chavakkad,68.24,N
+Maharashtra,Nashik,APMC Pimpalgaon Baswant,Malegaon,67.31,N
+Madhya Pradesh,Dhar,Dhamnod(F&V) APMC,Dhar,67.01,N
+Tamil Nadu,Dindigul,Vadamadurai,Vedachandur,66.18,N
+Maharashtra,Vashim,Jai Gajanan Krishi Bazar,Krushna Krishi Bazar,66.06,N
+Maharashtra,Amarawati,Anajngaon APMC,Nandgaon Khandeshwar,66.04,N
+Madhya Pradesh,Khandwa,Badwah(F&V),Khandwa,66.01,N
+Tamil Nadu,Sivaganga,Singampunari(Uzhavar Sandhai ),Sivagangai (Uzhavar Sandhai ),64.85,N
+Maharashtra,Parbhani,APMC Pathari,Parbhani,64.62,N
+Maharashtra,Parbhani,APMC Parbhani,APMC Pathari,64.62,N
+Punjab,Sangrur,Amargarh APMC,Bhawanigarh APMC,64.56,N
+Telangana,Karimnagar,Kathalapur APMC,Koratla,63.87,N
+Maharashtra,Amarawati,APMC Chandur Bazar,Chandur Railway,62.73,N
+Tamil Nadu,Villupuram,Thirukovilur APMC,Tiruvennainallur,62.1,N
+Madhya Pradesh,Rajgarh,Jeerapur (F&V) APMC,Sarangpur APMC,61.96,N
+Rajasthan,Baran,Atru APMC,Kawai Salpura - Atru APMC,61.82,N
+Maharashtra,Chattrapati Sambhajinagar,APMC Gangapur,APMC Vaijpur,61.09,N
+Andhra Pradesh,Chittor,Nagari APMC,Punganur,60.95,N
+Chattisgarh,Dhamtari,Dhamtari APMC,Nagari,60.95,N
+Maharashtra,Ahmednagar,Newasa(Ghodegaon) APMC,Shevgaon APMC,60.77,N
+Maharashtra,Ahmednagar,Newasa(Ghodegaon),Shevgaon APMC,60.77,N
+Kerala,Thiruvananthapuram,Aralamoodu APMC,Parassala Market,60.15,N
+Tamil Nadu,Coimbatore,Singanallur(Uzhavar Sandhai ) APMC,Sulur(Uzhavar Sandhai ),60.0,N
+Haryana,Fatehabad,Bhuna APMC,Tohana,59.39,N
+Madhya Pradesh,Shivpuri,Barad (F&V) APMC,Karera(F&V) APMC,56.73,N
+Maharashtra,Solapur,APMC Dudhani,Kurdwadi APMC,54.86,N
+Telangana,Adilabad,Bhainsa APMC,Mancharial APMC,52.85,N
+Punjab,Barnala,Bhadaur(Sehna) APMC,Dhanaula,51.43,N
+Maharashtra,Nanded,Mudkhed,Nanded APMC,49.51,N
+Maharashtra,Buldhana,"Bsk Krishi Bazar Private Limited, Mehkar, Dist Buldhana",Jaykissan Krushi Uttpan Khajgi Bazar,48.31,N
+Madhya Pradesh,Rajgarh,Narsinghgarh,Pachaur,45.26,N
+Rajasthan,Bharatpur,Kama,Nadwai APMC,44.0,N
+Tamil Nadu,Dindigul,Natham,Vadamadurai,42.99,N
+Tamil Nadu,Vellore,Gudiyatham,Thimiri,42.99,N
+Maharashtra,Wardha,Hinganghat,Wardha APMC,42.5,N
+Gujarat,Banaskanth,Panthawada,Thara(Shihori),42.2,N
+Chattisgarh,Mahasamund,Bagbahra,Saraypali APMC,41.18,N
+Madhya Pradesh,Rajgarh,Kurawar APMC,Machalpur,40.28,N
+Andhra Pradesh,Krishna,Gannavaram APMC,Kanchekacherla,39.12,N
+Maharashtra,Nashik,APMC Satana,Shivsiddha Govind Producer Company Limited Sanchal,37.38,N
+Madhya Pradesh,Shajapur,Shajapur(F&V) APMC,Soyatkalan APMC,36.0,N
+Tamil Nadu,Villupuram,Ulundurpettai,Valathi,35.78,N
+Haryana,Hissar,Adampur(Agroha) APMC,Hansi APMC,35.49,N
+Tamil Nadu,Vellore,Arkonam,Katpadi APMC,34.92,N
+Telangana,Karimnagar,Dharmaram,Pudur,34.92,N
+Madhya Pradesh,Badwani,Balwadi APMC,Sendhwa,34.92,N
+Maharashtra,Yavatmal,Kalamb,Mahagaon,33.14,N
+Punjab,Sangrur,Dhuri APMC,Sulargharat,31.0,N
+Tamil Nadu,Villupuram,Gingee RM,Thiruvennainallur,28.85,N
+Madhya Pradesh,Ujjain,Mahidpur(F&V),Tarana,28.57,N
+Maharashtra,Ahmednagar,Karjat(Rashin) APMC,Newasa APMC,27.18,N
+Punjab,Jalandhar,Jalandhar City(Kartar Pur Dana mandi) APMC,Noor Mehal,27.0,N
+Tamil Nadu,Kancheepuram,Chengalpattu APMC,Tiruttani APMC,25.97,N
+Tamil Nadu,Thiruvannamalai,Dusi APMC,Polur(Thiruvannamalai) APMC,25.6,N
+Maharashtra,Pune,APMC Shirur,Pune APMC,25.33,N
+Maharashtra,Chandrapur,APMC Chimur,APMC Savali,21.43,N
+Maharashtra,Yavatmal,Umarkhed APMC,Vani APMC,21.43,N
+Tamil Nadu,Thiruchirappalli,Lalgudi(Uzhavar Sandhai ),Trichy APMC,20.66,N
+Telangana,Medak,Gajwel APMC,Siddipet(Rythu Bazar),19.23,N
+Tamil Nadu,Erode,Gobichettipalayam(Uzhavar Sandhai ),Perundurai(Uzhavar Sandhai ) APMC,18.3,N
+Tamil Nadu,Namakkal,Namakkal,Tiruchengode RM,15.22,N
+Madhya Pradesh,Shajapur,Akodiya(F&V) APMC,Susner,0.0,N
+Kerala,Palakad,Kollengode APMC,Pattambi Market,0.0,N
