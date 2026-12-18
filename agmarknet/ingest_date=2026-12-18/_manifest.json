@@ -1,0 +1,43 @@
+{
+  "api_meta": {
+    "created": 1627939168,
+    "index_name": "9ef84268-d588-465a-a308-a864a43d0070",
+    "title": "Current Daily Price of Various Commodities from Various Markets (Mandi)",
+    "updated": 1797577247,
+    "updated_date": "2026-12-18T07:00:47Z",
+    "version": "2.2.0"
+  },
+  "checksum_sha256": "2976ee6c715582b4cd9382d1e65cd59d3ee839312cd59134d263fedd8a584945",
+  "fields": [
+    "state",
+    "district",
+    "market",
+    "commodity",
+    "variety",
+    "grade",
+    "arrival_date",
+    "min_price",
+    "max_price",
+    "modal_price"
+  ],
+  "finished_at": "2026-12-18T07:17:28.423073+00:00",
+  "ingest_date": "2026-12-18",
+  "pages": 12,
+  "parts": [
+    "part-000.json.gz"
+  ],
+  "profile": {
+    "distinct_commodities": 186,
+    "distinct_markets": 970,
+    "distinct_states": 24,
+    "rows_per_arrival_date": {
+      "18/12/2026": 11021
+    }
+  },
+  "resource_id": "9ef84268-d588-465a-a308-a864a43d0070",
+  "rows": 11021,
+  "source": "agmarknet",
+  "started_at": "2026-12-18T07:17:07.437678+00:00",
+  "status": "success",
+  "total_reported": 11021
+}
