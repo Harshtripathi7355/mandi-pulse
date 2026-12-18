@@ -101,7 +101,11 @@ Other targets: `make ingest` (capture now), `make geocode` (Nominatim, cached, 1
 `.\tasks.ps1 <target>`.
 
 Entity-resolution workflow: `make er` writes `entity_resolution/output/review_queue.csv`;
-copy decided rows (Y/N) into `entity_resolution/review_decisions.csv` and re-run. To measure
+copy decided rows (Y/N) into `entity_resolution/review_decisions.csv` and re-run. The queue's
+`reason` column says why a pair is there and it is sorted on that: `spelling` pairs come first
+because only a decision can merge them, while `qualifier_differs` and `numbering_differs` pairs
+(a yard type or a number on one side only) are capped below the auto threshold and stay separate
+unless a decision overrules them. To measure
 quality, `python -m entity_resolution.evaluate sample` writes ~200 pairs to label and
 `python -m entity_resolution.evaluate score` reports precision / recall / F1.
 

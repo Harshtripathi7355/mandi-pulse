@@ -284,6 +284,20 @@ def read_raw_markets(db_path: Path, state_names: dict[str, str] | None = None) -
     return [RawMarket(standard_state(s, names), d, m, n) for s, d, m, n in rows]
 
 
+def review_reason(a: str, b: str) -> str:
+    """Why a pair needs a human: a yard-type or numbering difference, or only spelling.
+
+    ``qualifier_differs`` and ``numbering_differs`` pairs are capped at ``QUALIFIER_CAP`` and so
+    are never merged on score alone; by the rules in ADR-004 they are separate sites, and a
+    decision is needed only to overrule that. ``spelling`` pairs are the real review work.
+    """
+    if market_qualifiers(a) != market_qualifiers(b):
+        return "qualifier_differs"
+    if numeral_tokens(a) != numeral_tokens(b):
+        return "numbering_differs"
+    return "spelling"
+
+
 def write_outputs(aliases: list[Alias], pairs: list[Pair], out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     with open(out_dir / "market_aliases.csv", "w", newline="", encoding="utf-8") as fh:
@@ -313,9 +327,13 @@ def write_outputs(aliases: list[Alias], pairs: list[Pair], out_dir: Path) -> Non
             )
     with open(out_dir / "review_queue.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["state", "district", "market_a", "market_b", "score", "decision"])
-        for p in pairs:
-            w.writerow([p.state, p.district, p.market_a, p.market_b, p.score, ""])
+        w.writerow(["state", "district", "market_a", "market_b", "score", "reason", "decision"])
+        # Spelling pairs first: those are the ones a decision actually changes.
+        order = {"spelling": 0, "numbering_differs": 1, "qualifier_differs": 2}
+        rows = [(review_reason(p.market_a, p.market_b), p) for p in pairs]
+        rows.sort(key=lambda r: (order[r[0]], -r[1].score, r[1].state, r[1].district))
+        for reason, p in rows:
+            w.writerow([p.state, p.district, p.market_a, p.market_b, p.score, reason, ""])
 
 
 def main(argv: list[str] | None = None) -> int:

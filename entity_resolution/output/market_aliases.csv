@@ -592,7 +592,7 @@ Chattisgarh,Gariyaband,Devbhog APMC,chattisgarh__gariyaband__devbhog,Devbhog,fuz
 Chattisgarh,Gariyaband,Gariyaband,chattisgarh__gariyaband__gariyaband,Gariyaband,representative,100.0
 Chattisgarh,Gariyaband,Gariyaband APMC,chattisgarh__gariyaband__gariyaband,Gariyaband,fuzzy_merge,100.0
 Chattisgarh,Gariyaband,Phingeshwer,chattisgarh__gariyaband__phingeshwer,Phingeshwer,singleton,100.0
-Chattisgarh,Gariyaband,Rajim,chattisgarh__gariyaband__rajim,Rajim,representative,100.0
+Chattisgarh,Gariyaband,RAJIM,chattisgarh__gariyaband__rajim,Rajim,representative,100.0
 Chattisgarh,Gariyaband,Rajim APMC,chattisgarh__gariyaband__rajim,Rajim,fuzzy_merge,100.0
 Chattisgarh,Gourela Pendra Marwahi,Pendraroad APMC,chattisgarh__gourela-pendra-marwahi__pendraroad-apmc,Pendraroad APMC,singleton,100.0
 Chattisgarh,Janjgeer-Champa,Akaltara APMC,chattisgarh__janjgeer-champa__akaltara-apmc,Akaltara APMC,singleton,100.0
@@ -1668,8 +1668,8 @@ Karnataka,Bellary,Hospet APMC,karnataka__bellary__hospet,Hospet,fuzzy_merge,100.
 Karnataka,Bellary,Kampli APMC,karnataka__bellary__kampli-apmc,Kampli APMC,singleton,100.0
 Karnataka,Bellary,Kottur,karnataka__bellary__kottur,Kottur,representative,100.0
 Karnataka,Bellary,Kottur APMC,karnataka__bellary__kottur,Kottur,fuzzy_merge,100.0
+Karnataka,Bellary,SIRGUPPA APMC,karnataka__bellary__sirguppa,Sirguppa,fuzzy_merge,100.0
 Karnataka,Bellary,Sirguppa,karnataka__bellary__sirguppa,Sirguppa,representative,100.0
-Karnataka,Bellary,Sirguppa APMC,karnataka__bellary__sirguppa,Sirguppa,fuzzy_merge,100.0
 Karnataka,Bengaluru,Bengaluru APMC,karnataka__bengaluru__bengaluru-apmc,Bengaluru APMC,singleton,100.0
 Karnataka,Bengaluru,"Binny Mill (F&V), Bengaluru APMC",karnataka__bengaluru__binny-mill-f-v-bengaluru-apmc,"Binny Mill (F&V), Bengaluru APMC",singleton,100.0
 Karnataka,Bengaluru,Binny Mill (FF&V) Bengaluru APMC,karnataka__bengaluru__binny-mill-ff-v-bengaluru-apmc,Binny Mill (Ff&V) Bengaluru APMC,singleton,100.0
@@ -3323,7 +3323,7 @@ Maharashtra,Buldhana,Sindkhed Raja,maharashtra__buldhana__sindkhed-raja,Sindkhed
 Maharashtra,Buldhana,Sindkhed Raja APMC,maharashtra__buldhana__sindkhed-raja,Sindkhed Raja,fuzzy_merge,100.0
 Maharashtra,Chandrapur,APMC Bhadrawati,maharashtra__chandrapur__bhadrawati,Bhadrawati,fuzzy_merge,100.0
 Maharashtra,Chandrapur,APMC Brahmpuri,maharashtra__chandrapur__brahmpuri,Brahmpuri,fuzzy_merge,100.0
-Maharashtra,Chandrapur,APMC Chandrapur,maharashtra__chandrapur__chandrapur,Chandrapur,fuzzy_merge,100.0
+Maharashtra,Chandrapur,APMC CHANDRAPUR,maharashtra__chandrapur__chandrapur,Chandrapur,fuzzy_merge,100.0
 Maharashtra,Chandrapur,APMC Chimur,maharashtra__chandrapur__chimur,Chimur,fuzzy_merge,100.0
 Maharashtra,Chandrapur,APMC Gondpimpri,maharashtra__chandrapur__gondpimpri,Gondpimpri,fuzzy_merge,100.0
 Maharashtra,Chandrapur,APMC Korpana,maharashtra__chandrapur__korpana,Korpana,fuzzy_merge,100.0
@@ -3527,7 +3527,7 @@ Maharashtra,Jalgaon,APMC Chopda,maharashtra__jalgaon__apmc-chopda,APMC Chopda,si
 Maharashtra,Jalgaon,APMC Dharangaon,maharashtra__jalgaon__dharangaon,Dharangaon,fuzzy_merge,100.0
 Maharashtra,Jalgaon,APMC Jalgaon,maharashtra__jalgaon__jalgaon,Jalgaon,fuzzy_merge,100.0
 Maharashtra,Jalgaon,APMC Jamner,maharashtra__jalgaon__jamner,Jamner,fuzzy_merge,100.0
-Maharashtra,Jalgaon,APMC Pachora,maharashtra__jalgaon__pachora,Pachora,fuzzy_merge,100.0
+Maharashtra,Jalgaon,APMC PACHORA,maharashtra__jalgaon__pachora,Pachora,fuzzy_merge,100.0
 Maharashtra,Jalgaon,APMC Parola,maharashtra__jalgaon__parola,Parola,fuzzy_merge,100.0
 Maharashtra,Jalgaon,APMC Raver,maharashtra__jalgaon__raver,Raver,fuzzy_merge,100.0
 Maharashtra,Jalgaon,APMC Yawal,maharashtra__jalgaon__yawal,Yawal,fuzzy_merge,100.0
@@ -3572,7 +3572,7 @@ Maharashtra,Jalna,APMC Jalana,maharashtra__jalna__jalana-apmc,Jalana APMC,fuzzy_
 Maharashtra,Jalna,APMC Mantha,maharashtra__jalna__apmc-mantha,APMC Mantha,representative,100.0
 Maharashtra,Jalna,APMC Partur,maharashtra__jalna__partur-apmc,Partur APMC,fuzzy_merge,100.0
 Maharashtra,Jalna,Ambad (Vadigodri) APMC,maharashtra__jalna__apmc-ambad-vadigodri,APMC Ambad (Vadigodri),fuzzy_merge,100.0
-Maharashtra,Jalna,Bhokardan APMC,maharashtra__jalna__bhokardan-apmc,Bhokardan APMC,representative,100.0
+Maharashtra,Jalna,BHOKARDAN APMC,maharashtra__jalna__bhokardan-apmc,Bhokardan APMC,representative,100.0
 Maharashtra,Jalna,Bhokardan(Pimpalgaon Renu),maharashtra__jalna__bhokardan-pimpalgaon-renu,Bhokardan(Pimpalgaon Renu),representative,100.0
 Maharashtra,Jalna,Bhokardan(Pimpalgaon Renu) APMC,maharashtra__jalna__bhokardan-pimpalgaon-renu,Bhokardan(Pimpalgaon Renu),fuzzy_merge,100.0
 Maharashtra,Jalna,Ghansawangi APMC,maharashtra__jalna__apmc-ghansawangi,APMC Ghansawangi,fuzzy_merge,100.0
@@ -6311,7 +6311,7 @@ Telangana,Khammam,"Pavilion Ground,Khammam,RBZ",telangana__khammam__pavilion-gro
 Telangana,Khammam,"Pavilion Ground,Khammam,RBZ APMC",telangana__khammam__pavilion-ground-khammam-rbz,"Pavilion Ground,Khammam,Rbz",fuzzy_merge,100.0
 Telangana,Khammam,Sathupally APMC,telangana__khammam__sathupally-apmc,Sathupally APMC,singleton,100.0
 Telangana,Khammam,Sattupalli,telangana__khammam__sattupalli,Sattupalli,representative,100.0
-Telangana,Khammam,"Sattupalli (ramalayam),RBZ",telangana__khammam__sattupalli-ramalayam-rbz,"Sattupalli (Ramalayam),Rbz",representative,100.0
+Telangana,Khammam,"Sattupalli (Ramalayam),RBZ",telangana__khammam__sattupalli-ramalayam-rbz,"Sattupalli (Ramalayam),Rbz",representative,100.0
 Telangana,Khammam,"Sattupalli (ramalayam),RBZ APMC",telangana__khammam__sattupalli-ramalayam-rbz,"Sattupalli (Ramalayam),Rbz",fuzzy_merge,100.0
 Telangana,Khammam,Sattupalli APMC,telangana__khammam__sattupalli,Sattupalli,fuzzy_merge,100.0
 Telangana,Khammam,Sattupally APMC,telangana__khammam__sattupally-apmc,Sattupally APMC,singleton,100.0
@@ -6380,7 +6380,7 @@ Telangana,Medak,Sangareddy APMC,telangana__medak__sangareddy,Sangareddy,fuzzy_me
 Telangana,Medak,Siddipet,telangana__medak__siddipet,Siddipet,singleton,100.0
 Telangana,Medak,Siddipet(Rythu Bazar),telangana__medak__siddipet-rythu-bazar,Siddipet(Rythu Bazar),representative,100.0
 Telangana,Medak,Siddipet(Rythu Bazar) APMC,telangana__medak__siddipet-rythu-bazar,Siddipet(Rythu Bazar),fuzzy_merge,100.0
-Telangana,Medak,Thoguta APMC,telangana__medak__thoguta-apmc,Thoguta APMC,singleton,100.0
+Telangana,Medak,THOGUTA APMC,telangana__medak__thoguta-apmc,Thoguta APMC,singleton,100.0
 Telangana,Medak,Togguta APMC,telangana__medak__togguta-apmc,Togguta APMC,singleton,100.0
 Telangana,Medak,Vantamamidi,telangana__medak__vantamamidi,Vantamamidi,representative,100.0
 Telangana,Medak,Vantamamidi APMC,telangana__medak__vantamamidi,Vantamamidi,fuzzy_merge,100.0
@@ -6799,8 +6799,8 @@ Uttar Pradesh,Firozabad,Sirsaganj,uttar-pradesh__firozabad__sirsaganj,Sirsaganj,
 Uttar Pradesh,Firozabad,Sirsaganj APMC,uttar-pradesh__firozabad__sirsaganj,Sirsaganj,fuzzy_merge,100.0
 Uttar Pradesh,Firozabad,Tundla,uttar-pradesh__firozabad__tundla-apmc,Tundla,representative,100.0
 Uttar Pradesh,Firozabad,Tundla APMC,uttar-pradesh__firozabad__tundla-apmc,Tundla,fuzzy_merge,100.0
-Uttar Pradesh,Gautam Budh Nagar,DADRI APMC,uttar-pradesh__gautam-budh-nagar__dadri,Dadri,fuzzy_merge,100.0
 Uttar Pradesh,Gautam Budh Nagar,Dadri,uttar-pradesh__gautam-budh-nagar__dadri,Dadri,representative,100.0
+Uttar Pradesh,Gautam Budh Nagar,Dadri APMC,uttar-pradesh__gautam-budh-nagar__dadri,Dadri,fuzzy_merge,100.0
 Uttar Pradesh,Gautam Budh Nagar,Dankaur,uttar-pradesh__gautam-budh-nagar__dankaur,Dankaur,representative,100.0
 Uttar Pradesh,Gautam Budh Nagar,Dankaur APMC,uttar-pradesh__gautam-budh-nagar__dankaur,Dankaur,fuzzy_merge,100.0
 Uttar Pradesh,Gautam Budh Nagar,Jewar APMC,uttar-pradesh__gautam-budh-nagar__jewar-apmc,Jewar APMC,singleton,100.0
